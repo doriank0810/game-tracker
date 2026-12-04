@@ -1,6 +1,2 @@
 .DS_Store
 private/
-desktop/node_modules/
-desktop/web/
-desktop/build/
-desktop/dist/
