@@ -22,7 +22,10 @@ export function gameUI(gameId) {
       groupQuery: '',
       openCards: new Set(), // disclosure cards opened on a page
       groupFilter: 'all', // picker chip: "all", "starred" or a class
-      ladderView: 'now', // picture group page: "now" (Do now) or "all"
+      ladderView: null, // picture group page: "builds", "now" (Do now) or "all"; null = not picked yet
+      buildRange: null, // Builds tab: the last range picked ("short", "medium", "long"), kept across weapons
+      playFocus: null, // open world Play tab: null ("For you") or an activity id
+      playShown: 6, // open world Play tab: how many suggestions are shown
     };
     games.set(gameId, s);
   }

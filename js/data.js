@@ -1,7 +1,14 @@
 // Loads game content from games/*.json, always asking the network for the
 // newest copy (the service worker falls back to a saved copy offline).
+//
+// entry.game is what every page shows. For an open-world game it is the
+// game as the player may see it at his story stage (js/progress.js
+// visibleGame): nothing gated beyond his stage is in it, so no page can show
+// it by mistake. entry.full is the whole file (only for file reports).
 import { normalizeIndex, normalizeGame } from './content.js';
 import { DEFAULT_ACCENT } from './util.js';
+import { visibleGame } from './progress.js';
+import * as store from './store.js';
 
 const GAMES_DIR = new URL('../games/', import.meta.url);
 const INDEX_URL = new URL('index.json', GAMES_DIR);
@@ -76,7 +83,12 @@ function buildEntry(id, { text, offline }, meta) {
   }
   const { game, errors, warnings } = normalizeGame(raw, id);
   applyMeta(game, meta);
-  return { id, game, errors, warnings, offline, text };
+  const entry = { id, full: game, errors, warnings, offline, text };
+  Object.defineProperty(entry, 'game', {
+    enumerable: true,
+    get: () => visibleGame(entry.full, store.game(id)),
+  });
+  return entry;
 }
 
 export function onUpdate(fn) {
@@ -165,7 +177,7 @@ export function refresh({ force = false } = {}) {
             }
           } else {
             old.offline = res.offline;
-            if (changed.includes('index')) applyMeta(old.game, index?.byId.get(id));
+            if (changed.includes('index')) applyMeta(old.full, index?.byId.get(id));
           }
         } catch {
           /* keep the copy we have */

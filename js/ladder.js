@@ -21,7 +21,18 @@ const PREREQ_RE = /^first\b/i;
 // "**Multiplayer:** text" or "**Multiplayer**: text"
 const LABEL_RE = /^\*\*\s*([^*\n]+?)\s*(?::\s*\*\*|\*\*\s*:)\s*([\s\S]+)$/;
 
-export const hasPictures = (group) => group.items.some((it) => it.image);
+/**
+ * A picture page: some item has a picture. Open world: at least half of the
+ * (unlocked) items have one, and the rest show a placeholder tile; below
+ * half it stays a list that shows the picture when an item is opened.
+ */
+export const hasPictures = (group) =>
+  group.plain
+    ? group.items.length > 0 && group.items.filter((it) => it.image).length * 2 >= group.items.length
+    : group.items.some((it) => it.image);
+
+/** Loadouts: the group (a weapon) has builds or a note saying why it has none. */
+export const hasBuilds = (group) => !!(group.builds?.length || group.buildsNote);
 
 /** { level, levelText, opensAt, prereq, lines: [{ label, text }], rest: [markdown] } (cached). */
 export function readItem(item) {
@@ -59,6 +70,11 @@ export function ladderOf(group) {
   const chain = [];
   const open = [];
   for (const it of group.items) {
+    // Open-world groups are plain lists: no levels, no chain.
+    if (group.plain) {
+      open.push(it);
+      continue;
+    }
     const r = readItem(it);
     if (it.type !== 'check') open.push(it);
     else if (r.level != null) levels.push(it);

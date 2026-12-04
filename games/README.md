@@ -17,6 +17,7 @@ Check your files before publishing:
 
 ```
 node tools/validate.mjs
+node tools/validate.mjs games/<game-id>.json    (one file, even before it's in index.json)
 ```
 
 It uses the same rules as the app and also checks that pictures exist and that
@@ -120,6 +121,7 @@ and settings.
 | `"story"` (default) | Linear games (Inazuma Eleven) | **Next**: the next item big, with its details, clip links and a big **Done** button (with Undo), then the 4 after it, guides in progress and what you ticked this session. **Checklist** (named by `checklist`): every section and group, with search and All / To do / Done. **Guides**: every guide by category, with search. |
 | `"maps"` | Zombies, anything split into maps/areas/regions | **Continue**: the map you're on (the one with the guide you followed last, or the last map opened): a Start/Continue card straight into Follow mode, the map's reference pages ("Session plan"), its walkthroughs in file order as numbered rows (tap = Follow mode), its checklist, and a **Change map** button. **Maps** (named by `picker`): one tile per section, the current one marked; a tile opens that map on top. **Checklist**: the whole checklist. **Guides**: only if some guides belong to no map. The game opens on Continue once you've opened a map, on Maps before that. |
 | `"loadouts"` | Shooters (Modern Warfare 4, Black Ops 2) | **Classes**: the class cards (see below) as tiles with the weapon's picture, or as rows with a "built" tick. **Camos** (named by `checklist`): the checklist group picker, straight away: a search box, filter chips (All, Starred, then one per `class`), the groups as picture tiles under their `class` heading with **stars** (starred groups stay on top), and a **Guides** button for guides whose category equals the checklist name (e.g. the levelling guide). A group whose items have pictures opens as a **picture page** (see "Picture lists" below). **Maps**: guides whose category contains "map" ("By map"); a single page guide is shown right on the tab. **Tips**: the "Start here" guides and any other category. The checklist tab is left out when every checklist item is a "built" tick of a class card (Black Ops 2). |
+| `"openworld"` | Open-world games with a main story (GTA 6) | **Play**: where you are in the story, then up to 6 things worth doing now, picked for your stage and the activities you like, each with a big **Done** and a quiet **Not for me**, and a card saying when to do the next story mission. **Checklist** (named by `checklist`): the group picker, as with loadouts, showing only what's unlocked. **Guides**: unlocked guides by category, with search. Never guessed: write it in the file. See 2c. |
 
 Short form: `"layout": "maps"`. Long form, with options:
 
@@ -208,6 +210,10 @@ thing to do.
 | `note`   | no (group) | One short line under the name on the group page, e.g. `"Max weapon level 72"`. |
 | `tip`    | no (group or item) | On an item: one short line saying where or how to do it (`"Shipment, Hardpoint. Aim at the hill."`), shown under the challenge. On a group: a short markdown tip shown at the top of the group's help pop-up. |
 | `help`   | no (group) | Id of a guide. The group page shows a button with that guide's title; tapping it opens the guide as a pop-up. |
+| `tier`   | no (group) | Loadouts: `"S"`, `"A"`, `"B"`, `"C"` or `"D"`. Shown as a badge on the weapon's picker tile and, as "A tier", next to its `role` on its page. Leave it out for weapons that aren't ranked (launchers, melee). |
+| `role`   | no (group) | Loadouts: one sentence on what the weapon is for, shown under its name. |
+| `builds` | no (group) | Loadouts: the weapon's builds, one per range (see **Builds** below). |
+| `buildsNote` | no (group) | Loadouts: short markdown shown on the Builds tab instead, when the weapon has no builds ("No gunsmith builds for launchers…"). |
 
 Use sections for the big split (Story, Side quests, Collectibles, Camos,
 Easter eggs, Reference…) and groups for chapters, maps, weapons, regions…
@@ -238,12 +244,15 @@ Easter eggs, Reference…) and groups for chapters, maps, weapons, regions…
 When items in a group have an `image`, the group page shows, instead of a
 list of tick boxes:
 
-1. A header: the group's `image` large, its name, `class`, `note`, and
-   done/total with a strip (one cell per item), then the `help` button.
-2. A two-way switch that stays at the top while you scroll: **Do now** and
-   **All camos** (named after the checklist; "Everything" by default). The
-   app remembers which one you used last. Groups without level steps or a
-   chain only have the grid.
+1. A header: the group's `image` large, its name, `class`, `note`, its
+   `tier` and `role` when it has them, and done/total with a strip (one cell
+   per item), then the `help` button.
+2. A switch that stays at the top while you scroll: **Builds** (when the
+   group has `builds` or a `buildsNote`, first and the default), **Do now**
+   and **All camos** (named after the checklist; "Everything" by default).
+   The app remembers which one you used last in that game. Groups without
+   level steps or a chain have no Do now; a weapon with builds but no items
+   yet shows only its builds.
 3. **Do now**: the next level to reach, every unfinished challenge, and the
    next chain item, each as a card with the challenge in big text and a big
    **Done** button. A chain item whose prerequisite isn't met yet shows as
@@ -286,7 +295,51 @@ blank line, `\n\n` in JSON); the markdown itself is shown as written:
 
 A group whose pictured items have no level steps and no chain (e.g. a
 collectibles list with photos) gets the header and the picture grid only.
-Groups without any item pictures keep the normal list.
+Groups without any item pictures keep the normal list (unless they have
+builds: then they get this page, with the Builds tab).
+
+### Builds (loadouts: a weapon's classes)
+
+A weapon group can carry up to three builds, one per range, shown on its
+**Builds** tab with a **Short / Medium / Long** switch (only the ranges that
+exist; the range picked last is kept from one weapon to the next).
+
+```json
+{ "id": "w-m4", "title": "M4 (Assault rifle)", "class": "Assault rifle",
+  "tier": "A", "role": "Easy, consistent all-rounder with the best AR mobility.",
+  "builds": [
+    { "range": "short",
+      "attachments": [
+        { "slot": "Muzzle", "name": "FSS IS40", "level": 54 },
+        { "slot": "Apex", "name": "M4 Hurricane", "level": 72 }
+      ],
+      "why": "The Apex turns the M4 into an SMG; no stock for strafe speed.",
+      "pair": "Quick Fix, Blood Rush, Battle Hardened · Flash + Frag · Portable Radar",
+      "source": { "name": "Exclusive Ace", "url": "https://www.youtube.com/watch?v=MO4oLxeafug&t=725s", "date": "2026-10-31" } }
+  ],
+  "items": [ … ] }
+```
+
+| Field | Required | Meaning |
+|-------|----------|---------|
+| `range` | yes | `"short"`, `"medium"` or `"long"`, at most one build each. Shown short → medium → long whatever the file order. |
+| `attachments` | yes | At least one `{ "slot", "name", "level" }`. `slot` is shown small, `name` big, `level` (whole number, optional) on the right as "Lvl 54". When every attachment has a level, a line says "Everything unlocked at weapon level N" (the highest one). |
+| `why` | no | A short paragraph (inline markdown) on why this build. |
+| `pair` | no | Perks, equipment and so on, under "Run it with". Separate the parts with ` · ` and each part gets its own line. |
+| `source` | no | `{ "name", "url", "date" }`, shown as "Exclusive Ace · 31 Oct 2026". A YouTube `url` plays in the app from its `&t=`; any other `http(s)://` link opens in the browser. `date` as `YYYY-MM-DD` (or `YYYY-MM`). |
+| `derived` | no | `true` when no source published this build and it was adapted from the nearest one: a quiet line says "Adapted from the nearest published build". |
+
+A build with an unknown `range`, a second build for the same range, or no
+valid attachment is left out (the validator counts it as a problem); an
+attachment without `slot` or `name` is left out too. A weapon with no builds
+and a `buildsNote` shows just the note.
+
+At the top of the file, `"builds": { "asOf": "Season 1 Reloaded, update of 2 December 2026" }`
+says how current the builds are: the Builds tab ends with "Builds as of …"
+and a link to the guide with id `builds-notes` (where the sources are
+explained), when there is one. With it, the validator warns about every
+weapon (group of a section where any group has builds or a note) that has
+neither `builds` nor `buildsNote`.
 
 ### How the "Next" list is chosen
 
@@ -303,6 +356,113 @@ a time-limited event, "do this before the boss").
 
 The Up next card names the item's group and how far you are in it
 ("Chapter 3 · 5/21").
+
+### 2c. Open-world games (`"layout": "openworld"`)
+
+An advisor for games like GTA 6. The player says where he is in the main
+story, the app suggests optional things worth doing now, filtered by the
+activities he likes, and tells him when to move the story on.
+
+**Zero story spoilers.** The file never holds a story mission's name, only a
+hash of it, so the app can't show one: the only mission name ever on screen
+is what the player typed himself. Anything that opens later in the story
+(item, group, guide) is left out everywhere (Play, checklist, group pages, the
+⋯ menu's full checklist and guides, search, the home screen) until he gets
+there; only an anonymous count shows ("38 more things appear later in the
+story"). With no stage set, the stage is 0. Keep this in mind when writing
+text: an item open from the start must not mention a later mission or place
+(the validator warns when the text of a `guide:` link shows before its guide
+opens).
+
+```json
+{
+  "id": "gta6",
+  "title": "Grand Theft Auto VI",
+  "layout": { "type": "openworld", "checklist": "Collect" },
+  "story": {
+    "pctHint": "Pause menu › Stats › Story",
+    "missions": [
+      { "h": "qqm0t9sktl", "pct": 4 },
+      { "h": ["2g8jqv1yy8f", "27qjxfn7fw0"], "pct": 9 },
+      { "h": "1cd09o4r4hy" }
+    ]
+  },
+  "activities": [
+    { "id": "races", "title": "Street races" },
+    { "id": "fishing", "title": "Fishing" }
+  ],
+  "sections": [ … ]
+}
+```
+
+| Field | Meaning |
+|-------|---------|
+| `story.missions` | The main story missions **in play order**. `h`: the mission's hash, or an array of hashes (other names the game shows for it). `pct`: the story % once it is done (optional: missing ones are worked out from their neighbours, the last mission being 100). Make the array with the tool below, never by hand. |
+| `story.pctHint` | One line under the % field telling where the game shows the story % (optional). |
+| `activities` | `[{ "id", "title", "pref" }]`: kinds of things to do. The player can say Love / OK / Never to each one in "What I like", and filter Play by one. `pref` (optional, `"love"` or `"no"`) is the starting choice, used until he picks one himself: his own pick, going back to OK included, always wins and is what gets saved. |
+
+Extra fields for **items**:
+
+| Field | Meaning |
+|-------|---------|
+| `after` | Whole number ≥ 0: how many story missions must be done before it shows. `0` or left out = from the start. |
+| `afterPct` | 0 to 100: the story % it needs. With both, both must hold. |
+| `before` | Whole number: it can no longer be done once that many story missions are done. Three missions before, it's marked **Leaving soon** and goes to the top of Play. Once past and not ticked, it leaves Play, search and the lists, and only shows greyed on its group page, under a closed **No longer available (4)** at the bottom (it can still be ticked there). It never counts as work left. |
+| `activity` | Id from `activities` (unknown ids are dropped, with a warning). Items without one only show under "For you". |
+| `value` | `1` don't miss, `2` (default) worth doing, `3` nice to have. |
+| `tip` | One short line saying where it is, shown on the Play card and in lists. |
+| `image` | Shown on the Play card (small) and big in its sheet. A group where **at least half** of the unlocked items have a picture opens as a picture grid (the others get a tile with their initials); below half it's a list and the picture shows when a row is opened. A picture that fails to load (a dead link, a site that refuses) shows the same initials tile, never a broken image. |
+| `guide` | As in any game. On Play, the card's main button becomes the guide (**Follow guide** / **Continue at step N** for a walkthrough, which ticks the item when finished unless `autoComplete` is false; **Open guide** for a page) and Done moves under it. The item's sheet offers the same. A walkthrough he started and hasn't finished shows as one **In progress** row at the top of Play. |
+| `first` | `true` for a quick one-time thing to do before anything else (apply the driving settings). It comes right after pinned and Leaving soon items on Play, in file order, and the 2-per-group rule never pushes it down. Done, "Not for me" and Never work as for any item, and it holds the story back only as much as its `value` does. |
+| `inStory` | `true` for a pickup that can only be grabbed **inside** an upcoming story mission (a unique weapon). Give it `after` (a couple of missions before) and `before` (the mission itself). It never holds the story back and is never among the normal suggestions or filters: Play offers it only behind one closed row under the story card, "Hints for upcoming story missions (2)", which warns that opening it reveals small details of those missions (closed again on every visit). Everywhere else (checklist, group pages, search, full checklist) it is left out until it's ticked; expired and not ticked, it never shows. It never counts in "N more later in the story" or "N new things to do". |
+
+**Groups** and **guides** (pages and walkthroughs) take `after` and `afterPct`
+too. A group's gate applies to all its items. Unlocked guides are listed in the
+Guides tab under their category.
+
+Making the hashes, from a private list that never goes in the repo (one
+mission per line in story order; `|` separates other names the game may show;
+`@12.5` is the story % once it's done; `#` starts a comment):
+
+```
+# missions.txt
+Welcome to Port Verano @4
+The Long Night | Long Night, Part 1 @9
+Glass Houses
+```
+
+```
+node tools/hash-missions.mjs missions.txt
+```
+
+It prints the `"missions": [...]` array to paste into the game file (names are
+never printed). A title starting with "The", "A" or "An" also gets the name
+without it. Matching ignores case, accents, spaces and punctuation ("&" = "and"),
+and the app also tries the typed name without a leading "The"/"A"/"An". The
+hash is cyrb53 (seed 0) of the cleaned-up name, in base 36 (`missionHash` in
+`js/util.js`).
+
+How the Play tab works:
+
+- **Stage**: a story % (decimals are fine) and/or the name of the last story
+  mission he finished. A name that matches sets the position (and the % if he
+  left it empty); a name that doesn't match is never corrected or completed:
+  the app goes by the % alone and says so. **I did it** on the story card
+  moves one mission on (Undo puts it back).
+- **Suggestions**: what's unlocked, still available, not done, not set aside
+  with "Not for me" and not of an activity set to Never. Pinned items first,
+  then Leaving soon (closest `before` first), then `first` items (file
+  order), then don't-miss items (`value` 1) that have a `before` (nearest
+  first, so a missable never drops below something he merely loves), then
+  everything else by score: value 1 = 30, 2 = 20, 3 = 10, +25 when he loves
+  the activity. Among equal scores, items with a `before` come first
+  (nearest first), then file order. Without a filter, at most 2 from the
+  same group among the first 6 (pinned, Leaving soon, `first` and those
+  don't-miss items count but are never pushed down).
+- **"Good time to move the story on"** shows when nothing open is leaving soon
+  and either no don't-miss item is open, or he ticked 3 things since his last
+  stage update, or there's nothing left to suggest. `inStory` pickups are
+  ignored here.
 
 ---
 
@@ -478,7 +638,10 @@ Settings → Export backup file has the same shape:
       "note": "Saved at the inn", "noteAt": 1731664800000,
       "lastPlayed": 1731664800000, "status": null,
       "starred": { "camos/w-m4": 1731664800000 },
-      "lastSection": "der-eisendrache", "lastGuide": "de-bow-guide"
+      "lastSection": "der-eisendrache", "lastGuide": "de-bow-guide",
+      "stage": { "n": 3, "pct": 14, "typed": "Harbor Lights", "at": 1731664800000 },
+      "prefs": { "races": "love", "fishing": "no" },
+      "skipped": { "job-taxi": 1731664800000 }
     }
   }
 }
@@ -488,7 +651,13 @@ Numbers are timestamps (milliseconds). `status: null` means "use the status
 from index.json". `starred` (checklist groups starred in a picker, keyed
 `<sectionId>/<groupId>`), `lastSection` (last map opened) and `lastGuide` (last
 walkthrough followed) were added later and are optional: older saves and
-backups without them load as before, so the schema is still 1.
+backups without them load as before, so the schema is still 1. The same goes
+for the open-world fields: `stage` (`n` story missions done, `pct` the story %
+he typed, either can be `null`; `typed` the mission name as he typed it, at
+most 120 characters; `at` when he set it), `prefs` (activity → `"love"` or
+`"no"`, or `"ok"` when he went back to OK himself; no entry = not chosen,
+so the game file's `pref` applies) and `skipped` (items set aside with "Not
+for me").
 
 The last tab opened in each game is kept separately, in `gameTracker.meta`
 (`"tabs": { "<gameId>": "<tab>" }`, with the last backup date). It is not
@@ -503,3 +672,14 @@ checks, counters, priorities, tags, page guides with tables and pictures,
 `guide:` links, and a walkthrough with placeholder pictures in
 `img/sample-game/`. Remove it from `index.json` (and delete the files) when the
 real games are in.
+
+`sample-openworld.json` is a made-up open-world game ("Port Verano") for
+testing the `openworld` layout: 12 story missions (as hashes), 4 activities, 29
+items in 6 groups (Postcards is a picture grid, Street races one while at
+least half of its open races have a picture, the rest are lists) with gates,
+`before`, values and 3 `inStory` pickups, pictures in `img/sample-openworld/`,
+and 5 guides (2 walkthroughs; one page and one walkthrough gated). It is not in `index.json`;
+add it there to try it. Its mission names, to type in the stage sheet, in
+order: Welcome to Port Verano, The Long Night (or "Long Night, Part 1"), Harbor
+Lights, Cold Call, Salt & Smoke, The Quiet Partner, Glass Houses, Low Tide,
+Double Back, The Last Ferry, Burn Notice, Port Verano Forever.

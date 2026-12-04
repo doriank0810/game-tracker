@@ -6,14 +6,15 @@
 //   - ticking an item also ticks everything that must have come before it
 //     (Gold ticks the military and special camos), with one Undo for all.
 import * as store from '../store.js';
-import * as data from '../data.js';
 import { esc, relTime } from '../util.js';
 import { renderInline } from '../markdown.js';
 import { tally, isDone } from '../progress.js';
-import { gamePage, groupHref, guideHref, openSheet, closeSheet, toast, md, mdCtx, guideSheet, buzz, pulse } from '../ui.js';
+import { gamePage, groupHref, guideHref, openSheet, closeSheet, toast, md, mdCtx, guideSheet, buzz, pulse, picHTML, laterHTML, goneHTML, bindItems } from '../ui.js';
 import { icons } from '../icons.js';
 import { gameUI } from '../state.js';
+import { videoLinkHTML } from '../clip.js';
 import {
+  hasBuilds,
   ladderOf,
   readItem,
   placeOf,
@@ -28,17 +29,8 @@ import {
 
 const reducedMotion = () => !!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-/**
- * A picture in a fixed-size box (the box's shape comes from CSS, so nothing
- * jumps while it loads). Lazy; a missing or broken picture shows `ph`
- * (text) or `phIcon` (an icon's HTML).
- */
-export function picHTML(src, { cls = '', ph = '', alt = '', phIcon = '' } = {}) {
-  const url = src ? data.mediaUrl(src) : null;
-  return `<span class="pic${cls ? ` ${cls}` : ''}${url ? '' : ' is-broken'}"><span class="pic-ph" aria-hidden="true">${phIcon || esc(ph)}</span>${
-    url ? `<img class="pic-img" src="${esc(url)}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false">` : ''
-  }</span>`;
-}
+// The fixed-size picture box lives in js/ui.js; kept exported here for the other views.
+export { picHTML };
 
 /** One small cell per item, grouped like the picture grid (lit = done). */
 export function stripHTML(group, gp, cls = '') {
@@ -54,19 +46,26 @@ export function stripHTML(group, gp, cls = '') {
 
 const isComplete = (gp, g) => g.items.length > 0 && g.items.every((it) => isDone(gp, it));
 
+/** A weapon's tier (S to D) in the same badge as the Classes tab's cards. */
+export const tierHTML = (tier, { cls = '' } = {}) =>
+  tier ? `<span class="tier tier-${tier.toLowerCase()}${cls ? ` ${cls}` : ''}" aria-label="Tier ${tier}">${tier}</span>` : '';
+
 /** Picker tile for a group with a picture (or pictured items). */
 export function groupTileHTML(game, g, gp, { showClass = false } = {}) {
   const t = tally(gp, g.items);
   const on = !!gp.starred[g.key];
   const done = isComplete(gp, g);
   const name = displayTitle(g);
-  const label = `${name}${g.class ? `, ${g.class}` : ''}: ${done ? 'all done' : `${t.done} of ${t.total} done`}`;
+  const label = `${name}${g.class ? `, ${g.class}` : ''}${g.tier ? `, ${g.tier} tier` : ''}${g.items.length ? `: ${done ? 'all done' : `${t.done} of ${t.total} done`}` : ''}`;
+  // Open world: a group without its own picture shows its first item's (only unlocked items are here).
+  const own = g.image || game.layout.type !== 'openworld';
+  const art = own ? g.image : g.items.find((it) => it.image)?.image || '';
   return `<div class="wtile${on ? ' is-starred' : ''}${done ? ' is-complete' : ''}" data-key="${esc(g.key)}">
     <a class="wtile-link" href="${groupHref(game, g)}" aria-label="${esc(label)}">
-      <span class="wtile-art">${picHTML(g.image, { cls: 'pic-wide', ph: initials(name) })}</span>
+      <span class="wtile-art">${picHTML(art, { cls: own ? 'pic-wide' : 'pic-wide pic-cover', ph: initials(name) })}${tierHTML(g.tier, { cls: 'wtile-tier' })}</span>
       <span class="wtile-name">${esc(name)}</span>
       ${showClass && g.class ? `<span class="wtile-class">${esc(g.class)}</span>` : ''}
-      <span class="wtile-foot">${stripHTML(g, gp)}<span class="wtile-n">${done ? `${icons.check}All` : `${t.done}/${t.total}`}</span></span>
+      ${g.items.length ? `<span class="wtile-foot">${stripHTML(g, gp)}<span class="wtile-n">${done ? `${icons.check}All` : `${t.done}/${t.total}`}</span></span>` : ''}
     </a>
     <button type="button" class="star-btn wtile-star" data-act="star" aria-pressed="${on}" aria-label="${on ? 'Unstar' : 'Star'} ${esc(name)}">${icons.star}</button>
   </div>`;
@@ -145,19 +144,97 @@ function nowCardHTML(game, g, { item: it, kind, locked }, gp) {
   </article>`;
 }
 
+// Builds (loadouts): one card per range ------------------------------------------------
+
+const RANGE_LABEL = { short: 'Short', medium: 'Medium', long: 'Long' };
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** "2026-10-31" → "31 Oct 2026", "2026-10" → "Oct 2026"; anything else as written. */
+export function shortDate(s) {
+  const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(String(s || '').trim());
+  if (!m || !MONTHS[Number(m[2]) - 1]) return String(s || '').trim();
+  return `${m[3] ? `${Number(m[3])} ` : ''}${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
+}
+
+/** Where the build comes from: a YouTube video plays here (from its &t=), other links open outside. */
+function sourceHTML(src) {
+  if (!src) return '';
+  const label = [src.name, shortDate(src.date)].filter(Boolean).join(' · ');
+  const clip = src.url ? videoLinkHTML(src.url, esc(label)) : null;
+  if (clip) return `<p class="bld-src">${clip}</p>`;
+  if (src.url) {
+    return `<p class="bld-src"><a class="bld-ext" href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">${icons.external}<span>${esc(label)}</span></a></p>`;
+  }
+  return `<p class="bld-src is-text">${esc(label)}</p>`;
+}
+
+function buildHTML(game, b) {
+  const levels = b.attachments.map((a) => a.level);
+  const allLevels = levels.every((n) => n != null);
+  const pair = b.pair
+    ? b.pair
+        .split(/\s+·\s+|\n+/)
+        .map((x) => x.trim())
+        .filter(Boolean)
+    : [];
+  return `<article class="bld" data-range="${b.range}" aria-label="${RANGE_LABEL[b.range]} range build">
+    <ul class="bld-atts">${b.attachments
+      .map(
+        (a) => `<li class="bld-att"><span class="bld-att-main"><span class="bld-slot">${esc(a.slot)}</span><span class="bld-name">${esc(a.name)}</span></span>${
+          a.level != null ? `<span class="bld-lvl">Lvl ${a.level}</span>` : ''
+        }</li>`
+      )
+      .join('')}</ul>
+    ${allLevels ? `<p class="bld-unlock">Everything unlocked at weapon level ${Math.max(...levels)}</p>` : ''}
+    ${b.why ? `<p class="bld-why">${inline(game, b.why)}</p>` : ''}
+    ${pair.length ? `<div class="bld-pair"><p class="bld-k">Run it with</p>${pair.map((x) => `<p class="bld-pair-l">${inline(game, x)}</p>`).join('')}</div>` : ''}
+    ${sourceHTML(b.source)}
+    ${b.derived ? `<p class="bld-derived">Adapted from the nearest published build</p>` : ''}
+  </article>`;
+}
+
 /**
  * The page of one picture group. opts: root (the group is a tab of its
  * own), single (the game's only group: no star), sharedGuide (the guide
  * every item points at, shown once at the bottom).
  */
-export function renderLadderGroup(ctx, entry, g, { root = false, single = false, sharedGuide = null } = {}) {
+export function renderLadderGroup(ctx, entry, g, { root = false, single = false, sharedGuide = null, openItem = null } = {}) {
   const { game } = entry;
   const L = ladderOf(g);
   const st = gameUI(game.id);
   const name = displayTitle(g);
   const allLabel = game.layout.type === 'loadouts' && game.layout.checklist !== 'Checklist' ? `All ${game.layout.checklist.toLowerCase()}` : 'Everything';
   const meta = [g.class, g.note].filter(Boolean).map(esc).join(' · ');
-  let view = L.isLadder ? st.ladderView || 'now' : 'all';
+  // Segments: Builds (a weapon with builds or a note), Do now (a ladder), the grid (any items).
+  const builds = g.builds || [];
+  const segs = [
+    ...(hasBuilds(g) ? [['builds', 'Builds']] : []),
+    ...(g.items.length && L.isLadder ? [['now', 'Do now']] : []),
+    ...(g.items.length ? [['all', allLabel]] : []),
+  ];
+  const can = (v) => segs.some(([k]) => k === v);
+  let view = can(st.ladderView) ? st.ladderView : segs[0]?.[0] || 'all';
+  const ranges = builds.map((b) => b.range);
+  let range = ranges.includes(st.buildRange) ? st.buildRange : ranges[0];
+  const notesGuide = game.guideById.get('builds-notes');
+  const rangesHTML = () =>
+    ranges.length > 1
+      ? `<div class="chips bld-ranges" role="group" aria-label="Range">${ranges
+          .map((r) => `<button type="button" class="chip${r === range ? ' is-on' : ''}" data-act="range" data-r="${r}" aria-pressed="${r === range}">${RANGE_LABEL[r]} range</button>`)
+          .join('')}</div>`
+      : ranges.length
+        ? `<p class="bld-one">${RANGE_LABEL[ranges[0]]} range</p>`
+        : '';
+  const buildsPaneHTML = () =>
+    builds.length
+      ? `${rangesHTML()}<div class="bld-body">${buildHTML(game, builds.find((b) => b.range === range))}</div>${
+          game.builds?.asOf
+            ? `<p class="bld-asof">Builds as of ${esc(game.builds.asOf)}${
+                notesGuide ? ` · <a href="${guideHref(game, notesGuide)}">${esc(notesGuide.title)}</a>` : ''
+              }</p>`
+            : ''
+        }`
+      : `<div class="bld-note md">${md(game, g.buildsNote)}</div>`;
 
   const starHTML = (gp) => {
     if (single) return '';
@@ -170,11 +247,13 @@ export function renderLadderGroup(ctx, entry, g, { root = false, single = false,
     const t = tally(gp, g.items);
     return `<span class="lad-n"><b>${t.done}</b> of ${t.total}${isComplete(gp, g) ? ' · all done' : ''}</span>${stripHTML(g, gp, ' strip-lg')}`;
   };
+  // Open world: one untagged section needs no "Other" heading.
+  const bare = g.plain && L.parts.length === 1 && !L.parts[0].items[0]?.tags[0];
   const gridHTML = (gp) =>
     L.parts
       .map((p) => {
         const t = tally(gp, p.items);
-        return `<div class="cg"><div class="sec-h"><h2>${esc(p.title)}</h2><span class="sec-n cg-n">${t.done}/${t.total}</span></div>
+        return `<div class="cg">${bare ? '' : `<div class="sec-h"><h2>${esc(p.title)}</h2><span class="sec-n cg-n">${t.done}/${t.total}</span></div>`}
           <div class="cg-grid${p.items.length <= 3 ? ' is-few' : ''}">${p.items.map((it) => camoTileHTML(g, it, gp)).join('')}</div></div>`;
       })
       .join('');
@@ -192,7 +271,8 @@ export function renderLadderGroup(ctx, entry, g, { root = false, single = false,
           <div class="lad-titles"><h1 class="lad-name"${root ? '' : ' data-title-anchor'}>${esc(name)}</h1>${meta ? `<p class="lad-meta">${meta}</p>` : ''}</div>
           <span class="lad-star">${starHTML(gp0)}</span>
         </div>
-        <div class="lad-progress">${progressHTML(gp0)}</div>
+        ${g.tier || g.role ? `<p class="lad-role">${tierHTML(g.tier)}${g.role ? `<span>${esc(g.role)}</span>` : ''}</p>` : ''}
+        ${g.items.length ? `<div class="lad-progress">${progressHTML(gp0)}</div>` : ''}
         ${
           helpGuide
             ? `<button type="button" class="lad-help" data-act="help" aria-haspopup="dialog">${icons.bolt}<span>${esc(helpGuide.title)}</span>${icons.chevron}</button>`
@@ -200,24 +280,31 @@ export function renderLadderGroup(ctx, entry, g, { root = false, single = false,
         }
       </section>
       ${
-        L.isLadder
-          ? `<div class="lad-seg"><div class="seg seg-2" role="tablist" aria-label="Show" data-v="${view}">
-              <button type="button" role="tab" data-act="view" data-v="now" aria-selected="${view === 'now'}">Do now<span class="seg-n now-n"></span></button>
-              <button type="button" role="tab" data-act="view" data-v="all" aria-selected="${view === 'all'}">${esc(allLabel)}<span class="seg-n all-n"></span></button>
-            </div></div>`
+        segs.length > 1
+          ? `<div class="lad-seg"><div class="seg seg-${segs.length}${can('builds') ? ' has-builds' : ''}" role="tablist" aria-label="Show" data-v="${view}">${segs
+              .map(
+                ([k, label]) =>
+                  `<button type="button" role="tab" data-act="view" data-v="${k}" aria-selected="${view === k}">${esc(label)}${
+                    k === 'builds' ? '' : `<span class="seg-n ${k}-n"></span>`
+                  }</button>`
+              )
+              .join('')}</div></div>`
           : ''
       }
-      <section class="lad-pane pane-now"${view === 'now' ? '' : ' hidden'}><div class="now-list"></div></section>
-      <section class="lad-pane pane-all"${view === 'all' ? '' : ' hidden'} aria-label="${esc(allLabel)}">${gridHTML(gp0)}</section>
+      ${can('builds') ? `<section class="lad-pane pane-builds" data-v="builds"${view === 'builds' ? '' : ' hidden'} aria-label="Builds">${buildsPaneHTML()}</section>` : ''}
+      ${can('now') ? `<section class="lad-pane pane-now" data-v="now"${view === 'now' ? '' : ' hidden'}><div class="now-list"></div></section>` : ''}
+      ${can('all') ? `<section class="lad-pane pane-all" data-v="all"${view === 'all' ? '' : ' hidden'} aria-label="${esc(allLabel)}">${gridHTML(gp0)}</section>` : ''}
       ${
         sharedGuide
           ? `<div class="block lad-guide"><a class="row-link solo" href="${guideHref(game, sharedGuide)}"><span class="row-icon">${icons.book}</span><span class="row-main"><span class="row-title">${esc(
               sharedGuide.title
             )}</span></span><span class="row-chev">${icons.chevron}</span></a></div>`
           : ''
-      }`,
+      }${goneHTML(game, g)}${g.locked ? laterHTML(`${g.locked} more later in the story`) : ''}`,
   });
   if (!main) return null;
+  const goneEl = main.querySelector('.ow-gone');
+  if (goneEl) bindItems(goneEl);
   const progressEl = main.querySelector('.lad-progress');
   const nowList = main.querySelector('.now-list');
   const segEl = main.querySelector('.lad-seg');
@@ -227,8 +314,10 @@ export function renderLadderGroup(ctx, entry, g, { root = false, single = false,
     const gp = store.game(game.id);
     const t = tally(gp, g.items);
     const left = t.total - t.done;
-    main.querySelector('.now-n').textContent = left ? String(doNow(g, gp).length) : '';
-    main.querySelector('.all-n').textContent = `${t.done}/${t.total}`;
+    const nowN = main.querySelector('.now-n');
+    const allN = main.querySelector('.all-n');
+    if (nowN) nowN.textContent = left ? String(doNow(g, gp).length) : '';
+    if (allN) allN.textContent = `${t.done}/${t.total}`;
   };
 
   const drawNow = () => {
@@ -247,8 +336,7 @@ export function renderLadderGroup(ctx, entry, g, { root = false, single = false,
     st.ladderView = v;
     main.querySelectorAll('[data-act="view"]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.v === v)));
     segEl.querySelector('.seg').dataset.v = v;
-    main.querySelector('.pane-now').hidden = v !== 'now';
-    main.querySelector('.pane-all').hidden = v !== 'all';
+    main.querySelectorAll('.lad-pane[data-v]').forEach((p) => (p.hidden = p.dataset.v !== v));
     // Keep the control where it is; just bring the top of the list under it.
     const segTop = segEl.getBoundingClientRect().top;
     const stuck = parseFloat(getComputedStyle(segEl).top) || 0;
@@ -257,7 +345,7 @@ export function renderLadderGroup(ctx, entry, g, { root = false, single = false,
 
   const update = (card = null, ticked = []) => {
     const gp = store.game(game.id);
-    progressEl.innerHTML = progressHTML(gp);
+    if (progressEl) progressEl.innerHTML = progressHTML(gp);
     main.querySelectorAll('.ctile').forEach((tile) => {
       const it = game.byId.get(tile.dataset.id);
       if (!it) return;
@@ -353,6 +441,17 @@ export function renderLadderGroup(ctx, entry, g, { root = false, single = false,
       if (el.dataset.v !== view) setView(el.dataset.v);
       return;
     }
+    if (act === 'range') {
+      if (el.dataset.r === range) return;
+      range = el.dataset.r;
+      st.buildRange = range;
+      main.querySelectorAll('[data-act="range"]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b.dataset.r === range));
+        b.classList.toggle('is-on', b.dataset.r === range);
+      });
+      main.querySelector('.bld-body').innerHTML = buildHTML(game, builds.find((b) => b.range === range));
+      return;
+    }
     if (act === 'help' && helpGuide) {
       guideSheet(game, helpGuide, {
         lead: g.tip ? `<div class="hsheet-own"><p class="hsheet-k">${esc(name)}</p><div class="md">${md(game, g.tip)}</div></div>` : '',
@@ -361,7 +460,10 @@ export function renderLadderGroup(ctx, entry, g, { root = false, single = false,
     }
     const item = el.dataset.id ? game.byId.get(el.dataset.id) : null;
     if (!item || item.group !== g) return;
-    if (act === 'camo-open') openItemSheet(item);
+    if (act === 'camo-open') {
+      if (openItem) openItem(item, { onChange: () => update() });
+      else openItemSheet(item);
+    }
     else if (act === 'camo-done') setDone(item, true, el.closest('.now'));
   });
   return null;

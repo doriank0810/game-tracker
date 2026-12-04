@@ -149,6 +149,43 @@ export function clock(seconds) {
   return h ? `${h}:${String(m).padStart(2, '0')}:${ss}` : `${m}:${ss}`;
 }
 
+// Story missions (layout "openworld") ----------------------------------------
+// Game files never hold story mission names, only these hashes, so the app
+// can never show one. tools/hash-missions.mjs makes them from a private list.
+
+/** "The Long Night" → "thelongnight": lowercase, no accents, "&" → "and", only a-z0-9. */
+export function normalizeMissionName(value) {
+  return fold(value)
+    .replace(/&/g, 'and')
+    .replace(/[^a-z0-9]/g, '');
+}
+
+/** cyrb53 (seed 0): a fast 53-bit string hash. */
+export function cyrb53(str, seed = 0) {
+  let h1 = 0xdeadbeef ^ seed;
+  let h2 = 0x41c6ce57 ^ seed;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507);
+  h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507);
+  h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+}
+
+/** A story mission name → its hash as written in game files (base 36). */
+export function missionHash(title) {
+  return cyrb53(normalizeMissionName(title)).toString(36);
+}
+
+/** The name without a leading "The", "A" or "An" (so small typing differences still match). */
+export function withoutArticle(title) {
+  return String(title ?? '').trim().replace(/^(?:the|a|an)\s+/i, '');
+}
+
 export function cssEscape(value) {
   if (globalThis.CSS && typeof CSS.escape === 'function') return CSS.escape(String(value));
   return String(value).replace(/["\\]/g, '\\$&');

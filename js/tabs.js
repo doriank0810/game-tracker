@@ -6,6 +6,8 @@
 //   maps      Continue (the current map) · Maps (the picker) · Checklist ·
 //             Guides (only for guides that belong to no map)
 //   story     Next · Checklist · Guides
+//   openworld Play (what to do this session) · <checklist> (the group
+//             picker, stage-gated) · Guides
 // A tab only exists when it has something to show. The last tab opened is
 // remembered per game (app metadata, not part of backups).
 import * as store from './store.js';
@@ -57,6 +59,12 @@ export function gameTabs(game) {
     }
     if (game.items.length) tabs.push({ key: 'checklist', label: game.layout.checklist, icon: icons.listChecks });
     if (game.guides.some((g) => !g.sectionId)) tabs.push({ key: 'guides', label: 'Guides', icon: icons.book });
+  } else if (type === 'openworld') {
+    // Fixed from the whole file, so the tab bar doesn't change as the story moves on.
+    const full = game.full || game;
+    tabs.push({ key: 'play', label: 'Play', icon: icons.playCircle });
+    if (full.items.length) tabs.push({ key: 'checklist', label: game.layout.checklist, icon: icons.listChecks });
+    if (full.guides.length) tabs.push({ key: 'guides', label: 'Guides', icon: icons.book });
   } else {
     tabs.push({ key: 'next', label: 'Next', icon: icons.playCircle });
     if (game.items.length) tabs.push({ key: 'checklist', label: game.layout.checklist, icon: icons.listChecks });

@@ -4,8 +4,8 @@
 // uses it in Node to check the files.
 import { DEFAULT_ACCENT, fold, parseYouTube } from './util.js';
 
-/** How the game page is laid out (top-level "layout" in a game file). */
-export const LAYOUTS = ['story', 'maps', 'loadouts'];
+/** How the game page is laid out (top-level "layout" in a game file). "openworld" is never guessed. */
+export const LAYOUTS = ['story', 'maps', 'loadouts', 'openworld'];
 const LAYOUT_KEYS = ['type', 'order', 'cards', 'checklist', 'picker'];
 
 export const STATUS_ORDER = ['playing', 'paused', 'not-started', 'done'];
@@ -59,6 +59,172 @@ function lineField(value, name, at, warnings) {
     return '';
   }
   return str(value);
+}
+
+/** Optional whole number ≥ min (numbers or numeric text); anything else is ignored with a warning. */
+function wholeField(value, name, at, warnings, min = 0) {
+  if (value == null || value === '') return null;
+  const n = typeof value === 'string' ? Number(value.trim()) : value;
+  if (typeof n !== 'number' || !Number.isInteger(n) || n < min) {
+    warnings.push(`${at}: "${name}" should be a whole number of ${min} or more; ignored.`);
+    return null;
+  }
+  return n;
+}
+
+// Loadouts: a weapon's builds -------------------------------------------------------------
+
+export const BUILD_RANGES = ['short', 'medium', 'long'];
+export const TIERS = ['S', 'A', 'B', 'C', 'D'];
+
+/** Optional tier letter S, A, B, C or D (any case); anything else is ignored with a warning. */
+function tierField(value, at, warnings) {
+  if (value == null || value === '') return '';
+  const t = str(value).toUpperCase();
+  if (TIERS.includes(t)) return t;
+  warnings.push(`${at}: "tier" should be one of ${TIERS.join(', ')}; ignored.`);
+  return '';
+}
+
+/**
+ * A group's "builds": up to one per range, each
+ * { range, attachments: [{ slot, name, level? }], why, pair, source: { name, url, date }, derived }.
+ * A build without a known range, a second build for the same range or a
+ * build without a usable attachment is dropped (an error, so
+ * tools/validate.mjs fails); smaller slips are fixed with a warning.
+ */
+function buildsField(value, at, errors, warnings) {
+  if (value == null) return [];
+  if (!Array.isArray(value)) {
+    errors.push(`${at}: "builds" should be a list; ignored.`);
+    return [];
+  }
+  const out = [];
+  value.forEach((b, i) => {
+    const bat = `${at} build #${i + 1}`;
+    if (!isObj(b)) return errors.push(`${bat} is not an object; skipped.`);
+    const range = str(b.range).toLowerCase();
+    if (!BUILD_RANGES.includes(range)) return errors.push(`${bat}: "range" should be one of ${BUILD_RANGES.join(', ')} (got "${str(b.range)}"); skipped.`);
+    if (out.some((o) => o.range === range)) return errors.push(`${bat}: a second "${range}" build; skipped. One build per range.`);
+    const rat = `${at} ${range} build`;
+    const attachments = [];
+    (Array.isArray(b.attachments) ? b.attachments : []).forEach((a, ai) => {
+      const slot = isObj(a) ? str(a.slot) : '';
+      const name = isObj(a) ? str(a.name) : '';
+      if (!slot || !name) return errors.push(`${rat}: attachment #${ai + 1} needs a "slot" and a "name"; skipped.`);
+      attachments.push({ slot, name, level: wholeField(a.level, 'level', `${rat} attachment "${name}"`, warnings, 0) });
+    });
+    if (!attachments.length) return errors.push(`${rat}: no attachments; skipped.`);
+    let source = null;
+    if (b.source != null) {
+      const s = typeof b.source === 'string' ? { name: b.source } : isObj(b.source) ? b.source : null;
+      if (!s) warnings.push(`${rat}: "source" should be { "name", "url", "date" }; ignored.`);
+      else {
+        let url = str(s.url);
+        if (url && !isWebUrl(url)) {
+          warnings.push(`${rat}: source "url" must start with http:// or https://; ignored.`);
+          url = '';
+        }
+        const name = str(s.name);
+        if (name || url) source = { name: name || url, url, date: str(s.date) };
+      }
+    }
+    out.push({ range, attachments, why: text(b.why), pair: text(b.pair), source, derived: b.derived === true });
+  });
+  // Always short → medium → long, whatever the file's order.
+  return out.sort((a, b) => BUILD_RANGES.indexOf(a.range) - BUILD_RANGES.indexOf(b.range));
+}
+
+/** Optional percentage 0–100 (decimals allowed, "12.5%" tolerated); anything else is ignored with a warning. */
+function pctField(value, name, at, warnings) {
+  if (value == null || value === '') return null;
+  const n = typeof value === 'string' ? Number(value.trim().replace(/%$/, '')) : value;
+  if (typeof n !== 'number' || !Number.isFinite(n) || n < 0 || n > 100) {
+    warnings.push(`${at}: "${name}" should be a number from 0 to 100; ignored.`);
+    return null;
+  }
+  return n;
+}
+
+/** Story gates on an item, group or guide: { after, afterPct } (null when absent). */
+function gateFields(raw, at, warnings) {
+  return {
+    after: wholeField(raw.after, 'after', at, warnings, 0),
+    afterPct: pctField(raw.afterPct, 'afterPct', at, warnings),
+  };
+}
+
+const HASH_RE = /^[0-9a-z]{1,12}$/;
+
+/**
+ * "story": { pctHint, missions: [{ h: hash | [hashes], pct }] } → { pctHint,
+ * missions: [{ h: [hashes], pct, given }], byHash: Map(hash → position, 1-based) }.
+ * A missing pct is spread evenly between its neighbours (0 before the first
+ * mission, 100 after the last), so with none given mission n of N is n/N*100.
+ */
+function normalizeStory(raw, warnings) {
+  if (raw == null) return null;
+  if (!isObj(raw)) {
+    warnings.push('"story" should be an object with a "missions" array; ignored.');
+    return null;
+  }
+  const pctHint = lineField(raw.pctHint, 'pctHint', '"story"', warnings);
+  const missions = [];
+  list(raw.missions, '"story.missions"', warnings).forEach((m, i) => {
+    const at = `Story mission #${i + 1}`;
+    const h = isObj(m) ? m.h : m;
+    const all = (Array.isArray(h) ? h : [h]).map((x) => str(x).toLowerCase()).filter(Boolean);
+    const good = [...new Set(all.filter((x) => HASH_RE.test(x)))];
+    if (good.length < all.length) warnings.push(`${at}: "h" should only hold hashes like "k3j2h1" (from tools/hash-missions.mjs); the others were ignored.`);
+    if (!good.length) warnings.push(`${at} has no hash in "h": it still counts as a mission, but typing its name can't find it.`);
+    const pct = isObj(m) ? pctField(m.pct, 'pct', at, warnings) : null;
+    missions.push({ h: good, pct, given: pct != null });
+  });
+  // Fill missing percentages between the known ones (position 0 = 0%, the last mission = 100% unless given).
+  const N = missions.length;
+  const anchors = [[0, 0]];
+  missions.forEach((m, i) => m.given && anchors.push([i + 1, m.pct]));
+  if (N && !missions[N - 1].given) anchors.push([N, 100]);
+  for (let k = 0; k < anchors.length - 1; k++) {
+    const [pa, va] = anchors[k];
+    const [pb, vb] = anchors[k + 1];
+    for (let p = pa + 1; p < pb; p++) missions[p - 1].pct = va + ((vb - va) * (p - pa)) / (pb - pa);
+    if (pb === N && !missions[N - 1].given) missions[N - 1].pct = 100;
+    if (vb < va) warnings.push(`Story mission #${pb}: "pct" ${vb} is lower than an earlier mission's; missions should be in play order.`);
+  }
+  const byHash = new Map();
+  missions.forEach((m, i) => {
+    for (const h of m.h) {
+      if (byHash.has(h)) warnings.push(`Story mission #${i + 1}: hash "${h}" is also mission #${byHash.get(h)}; typing that name finds the first one.`);
+      else byHash.set(h, i + 1);
+    }
+  });
+  return { pctHint, missions, byHash };
+}
+
+/** "activities": [{ id, title, pref }] → { activities, activityById }. pref: "love" / "no", used until the player picks his own. */
+function normalizeActivities(raw, errors, warnings) {
+  const activities = [];
+  const activityById = new Map();
+  list(raw, '"activities"', warnings).forEach((a, i) => {
+    const at = `Activity #${i + 1}`;
+    if (typeof a === 'string') a = { id: a, title: a };
+    if (!isObj(a)) return errors.push(`${at} is not an object; skipped.`);
+    const id = str(a.id);
+    if (!id) return errors.push(`${at} ("${str(a.title)}") has no "id"; skipped.`);
+    if (activityById.has(id)) return errors.push(`Duplicate activity id "${id}"; the second one was skipped.`);
+    if (!str(a.title)) warnings.push(`Activity "${id}" has no "title"; using its id.`);
+    let pref = null;
+    if (a.pref != null && a.pref !== '') {
+      const p = str(a.pref).toLowerCase();
+      if (p === 'love' || p === 'no') pref = p;
+      else warnings.push(`Activity "${id}": "pref" should be "love" or "no"; ignored.`);
+    }
+    const act = { id, title: str(a.title) || id, order: activities.length, pref };
+    activities.push(act);
+    activityById.set(id, act);
+  });
+  return { activities, activityById };
 }
 
 function list(value, name, warnings) {
@@ -217,6 +383,11 @@ export function normalizeGame(raw, expectedId = '') {
   }
   const id = expectedId || fileId;
 
+  // Open-world games: the main story as hashes, and the kinds of activity.
+  const story = normalizeStory(raw.story, warnings);
+  const { activities, activityById } = normalizeActivities(raw.activities, errors, warnings);
+  let gated = 0; // things with "after" / "afterPct" / "before" (they only work in "openworld")
+
   // Guides first, so item "guide" links can be checked.
   const guides = [];
   const guideById = new Map();
@@ -245,7 +416,10 @@ export function normalizeGame(raw, expectedId = '') {
       steps: [],
       stepById: new Map(),
       order: guides.length,
+      // Open world: shown once the story is far enough (see js/progress.js).
+      ...gateFields(g, `Guide "${gid}"`, warnings),
     };
+    if (guide.after != null || guide.afterPct != null) gated++;
     if (kind === 'walkthrough') {
       Object.assign(guide, normalizeSteps(g, gid, errors, warnings));
       if (!guide.intro && guide.body) guide.intro = guide.body;
@@ -305,9 +479,18 @@ export function normalizeGame(raw, expectedId = '') {
         // Optional: a short tip for this group, and the id of a guide shown as a pop-up from its page.
         tip: text(g.tip),
         help: lineField(g.help, 'help', gat, warnings),
+        // Loadouts (optional): a weapon's tier (S to D), one-sentence role, its
+        // builds (one per range) and the note shown when it has none.
+        tier: tierField(g.tier, gat, warnings),
+        role: lineField(g.role, 'role', gat, warnings),
+        builds: buildsField(g.builds, gat, errors, warnings),
+        buildsNote: text(g.buildsNote).trim(),
+        // Open world: a gate here applies to every item of the group.
+        ...gateFields(g, gat, warnings),
         section,
         items: [],
       };
+      if (group.after != null || group.afterPct != null) gated++;
 
       list(g.items, `"items" in group "${group.key}"`, warnings).forEach((it, ii) => {
         const at = `${group.key} item #${ii + 1}`;
@@ -347,6 +530,38 @@ export function normalizeGame(raw, expectedId = '') {
         else if (typeof it.tags === 'string' && it.tags.trim()) tags = [it.tags.trim()];
         else if (it.tags != null) warnings.push(`Item "${iid}": "tags" should be an array of strings; ignored.`);
         if (!str(it.title)) warnings.push(`Item "${iid}" has no "title".`);
+        // Open world: story gates, expiry, kind of activity and how much it's worth doing.
+        const iat = `Item "${iid}"`;
+        const gate = gateFields(it, iat, warnings);
+        const before = wholeField(it.before, 'before', iat, warnings, 1);
+        if (gate.after != null || gate.afterPct != null || before != null || it.inStory === true || it.first === true) gated++;
+        const after = Math.max(gate.after ?? 0, group.after ?? 0);
+        if (before != null && before <= after) warnings.push(`${iat}: "before" (${before}) is not after "after" (${after}), so it expires before it shows up.`);
+        let activity = lineField(it.activity, 'activity', iat, warnings) || null;
+        if (activity && !activityById.has(activity)) {
+          warnings.push(`${iat}: activity "${activity}" is not in "activities"; ignored.`);
+          activity = null;
+        }
+        // A pickup only found inside an upcoming story mission (a unique weapon): kept out of
+        // suggestions, lists and counts; Play offers it behind a closed "hints" row.
+        let inStory = false;
+        if (it.inStory != null) {
+          if (typeof it.inStory === 'boolean') inStory = it.inStory;
+          else warnings.push(`${iat}: "inStory" should be true or false; ignored.`);
+        }
+        if (inStory && before == null) warnings.push(`${iat}: "inStory" without "before" (the mission it's inside) never expires.`);
+        // A quick one-time thing to do before anything else (e.g. the driving settings): suggested right after pinned and leaving-soon items.
+        let first = false;
+        if (it.first != null) {
+          if (typeof it.first === 'boolean') first = it.first;
+          else warnings.push(`${iat}: "first" should be true or false; ignored.`);
+        }
+        let value = 2;
+        if (it.value != null && it.value !== '') {
+          const v = Number(it.value);
+          if ([1, 2, 3].includes(v)) value = v;
+          else warnings.push(`${iat}: "value" should be 1 (don't miss), 2 (great) or 3 (nice to have); using 2.`);
+        }
         const item = {
           id: iid,
           title: str(it.title) || iid,
@@ -360,6 +575,13 @@ export function normalizeGame(raw, expectedId = '') {
           image: imageRef(it.image, `Item "${iid}"`, warnings),
           // Optional: one short line saying where or how to do it ("Shipment, Hardpoint").
           tip: lineField(it.tip, 'tip', `Item "${iid}"`, warnings),
+          after: gate.after,
+          afterPct: gate.afterPct,
+          before,
+          activity,
+          value,
+          inStory,
+          first,
           order: items.length,
           section,
           group,
@@ -397,6 +619,24 @@ export function normalizeGame(raw, expectedId = '') {
     }
   }
 
+  const missionCount = story?.missions.length || 0;
+  if (layout.type === 'openworld') {
+    // Plain checklists: an item's detail is never read as camo levels or a chain.
+    for (const g of groupByKey.values()) g.plain = true;
+    if (!missionCount) warnings.push('"layout": "openworld" without "story.missions": only "afterPct" gates work, using the % the player types.');
+    const tooLate = (t, what) => {
+      if (missionCount && t.after != null && t.after > missionCount) {
+        warnings.push(`${what}: "after" is ${t.after} but the story has ${missionCount} missions, so it never shows.`);
+      }
+    };
+    for (const g of guides) tooLate(g, `Guide "${g.id}"`);
+    for (const g of groupByKey.values()) tooLate(g, `Group "${g.key}"`);
+    for (const it of items) tooLate(it, `Item "${it.id}"`);
+  } else {
+    if (gated) warnings.push(`${gated} thing(s) have "after", "afterPct", "before", "inStory" or "first": these only work with "layout": "openworld"; ignored.`);
+    if (story) warnings.push('"story" only works with "layout": "openworld"; ignored.');
+  }
+
   return {
     game: {
       id,
@@ -408,10 +648,24 @@ export function normalizeGame(raw, expectedId = '') {
       groupByKey,
       guides,
       guideById,
+      story: story || { pctHint: '', missions: [], byHash: new Map() },
+      activities,
+      activityById,
+      builds: buildsMeta(raw.builds, warnings),
     },
     errors,
     warnings,
   };
+}
+
+/** Top-level "builds": { "asOf": "Season 1, update of …" } (or just that text); null when absent. */
+function buildsMeta(value, warnings) {
+  if (value == null) return null;
+  if (!isObj(value) && typeof value !== 'string') {
+    warnings.push('"builds" should be { "asOf": "…" }; ignored.');
+    return null;
+  }
+  return { asOf: typeof value === 'string' ? str(value) : str(value.asOf) };
 }
 
 /**
@@ -430,7 +684,7 @@ export function normalizeLayout(raw, guides = [], warnings = [], sections = []) 
   }
   const obj = typeof raw === 'string' ? { type: raw } : isObj(raw) ? raw : null;
   if (!obj) {
-    warnings.push('"layout" should be "story", "maps", "loadouts" or an object with a "type"; ignored.');
+    warnings.push('"layout" should be "story", "maps", "loadouts", "openworld" or an object with a "type"; ignored.');
     return finishLayout(out, guides);
   }
   const type = str(obj.type).toLowerCase();

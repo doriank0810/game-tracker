@@ -13,9 +13,12 @@
 //     "note": "where I left off", "noteAt": <time>,
 //     "lastPlayed": <time>, "status": "paused" | null,
 //     "starred": { "<sectionId>/<groupId>": <time starred> },   (optional, added later)
-//     "lastSection": "<sectionId>" | null, "lastGuide": "<guideId>" | null } } }
-// The last three are optional additions: older saves without them load fine,
-// so the schema number stays 1.
+//     "lastSection": "<sectionId>" | null, "lastGuide": "<guideId>" | null,
+//     "stage": { "n": 23 | null, "pct": 42.5 | null, "typed": "…", "at": <time> } | null,   (open world)
+//     "prefs": { "<activityId>": "love" | "no" | "ok" },
+//     "skipped": { "<itemId>": <time "not for me"> } } } }
+// Everything after "status" is an optional addition: older saves without it
+// load fine, so the schema number stays 1.
 import { normStatus } from './content.js';
 
 export const STORAGE_KEY = 'gameTracker.progress';
@@ -35,6 +38,9 @@ const EMPTY_GAME = Object.freeze({
   starred: Object.freeze({}),
   lastSection: null,
   lastGuide: null,
+  stage: null,
+  prefs: Object.freeze({}),
+  skipped: Object.freeze({}),
 });
 
 let state = emptyState();
@@ -59,6 +65,9 @@ function emptyGame() {
     starred: {},
     lastSection: null,
     lastGuide: null,
+    stage: null,
+    prefs: {},
+    skipped: {},
   };
 }
 
@@ -122,7 +131,19 @@ function cleanGame(raw) {
   if (isObj(raw.starred)) for (const [k, v] of Object.entries(raw.starred)) if (v) g.starred[k] = stamp(v);
   g.lastSection = shortId(raw.lastSection);
   g.lastGuide = shortId(raw.lastGuide);
+  g.stage = cleanStage(raw.stage);
+  if (isObj(raw.prefs)) for (const [k, v] of Object.entries(raw.prefs)) if (v === 'love' || v === 'no' || v === 'ok') g.prefs[k] = v;
+  if (isObj(raw.skipped)) for (const [k, v] of Object.entries(raw.skipped)) if (v) g.skipped[k] = stamp(v);
   return g;
+}
+
+/** Open world: where he is in the story, or null. Needs n (missions done) or pct. */
+function cleanStage(raw) {
+  if (!isObj(raw)) return null;
+  const n = Number.isInteger(raw.n) && raw.n >= 0 ? raw.n : null;
+  const pct = typeof raw.pct === 'number' && Number.isFinite(raw.pct) ? Math.max(0, Math.min(100, raw.pct)) : null;
+  if (n == null && pct == null) return null;
+  return { n, pct, typed: typeof raw.typed === 'string' ? raw.typed.slice(0, 120) : '', at: stamp(raw.at) };
 }
 
 function cleanState(raw) {
@@ -312,6 +333,34 @@ export function setPlace(gameId, { section, guide } = {}) {
   const g = mut(gameId);
   g.lastSection = nextSection;
   g.lastGuide = nextGuide;
+  commit(gameId);
+}
+
+/** Open world: where he is in the story ({ n, pct, typed, at }), or null to clear it. */
+export function setStage(gameId, stage) {
+  const g = mut(gameId);
+  g.stage = cleanStage(stage);
+  g.lastPlayed = Date.now();
+  commit(gameId);
+}
+
+/**
+ * Open world: how he feels about a kind of activity: "love", "no" or "ok"
+ * (his own neutral, which beats the game file's "pref"); null = not chosen
+ * (the file's "pref", if any, applies).
+ */
+export function setPref(gameId, activityId, value) {
+  const g = mut(gameId);
+  if (value === 'love' || value === 'no' || value === 'ok') g.prefs[activityId] = value;
+  else delete g.prefs[activityId];
+  commit(gameId);
+}
+
+/** Open world: "not for me" (never suggested again; still in the lists). */
+export function setSkipped(gameId, itemId, on) {
+  const g = mut(gameId);
+  if (on) g.skipped[itemId] = Date.now();
+  else delete g.skipped[itemId];
   commit(gameId);
 }
 

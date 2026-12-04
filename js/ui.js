@@ -6,9 +6,10 @@ import { icons } from './icons.js';
 import { esc, enc, relTime, accentStyle } from './util.js';
 import { STATUS_ORDER, STATUS_LABEL } from './content.js';
 import { renderMarkdown } from './markdown.js';
-import { isDone, countValue, guideTally, firstOpenStep, stepDone, tally, effectiveStatus } from './progress.js';
+import { isDone, countValue, guideTally, firstOpenStep, stepDone, tally, effectiveStatus, storyHints } from './progress.js';
 import { rerender, markRoot } from './router.js';
 import { openItems, okey } from './state.js';
+import { initials } from './ladder.js';
 import { videoLinkHTML } from './clip.js';
 import { ownerTab, tabInfo, tabHref, showTabBar, rememberTab, hasTab } from './tabs.js';
 
@@ -88,6 +89,33 @@ export const md = (game, src, extra) => renderMarkdown(src, mdCtx(game, extra));
 export const head = (title, count = '', extra = '') =>
   `<div class="sec-h"><h2>${esc(title)}</h2>${count !== '' ? `<span class="sec-n">${count}</span>` : ''}${extra}</div>`;
 
+/**
+ * A picture in a fixed-size box (the box's shape comes from CSS, so nothing
+ * jumps while it loads). Lazy; a missing or broken picture shows `ph`
+ * (text) or `phIcon` (an icon's HTML). zoom: tap opens it full screen.
+ */
+export function picHTML(src, { cls = '', ph = '', alt = '', phIcon = '', zoom = false } = {}) {
+  const url = src ? data.mediaUrl(src) : null;
+  return `<span class="pic${cls ? ` ${cls}` : ''}${url ? '' : ' is-broken'}"><span class="pic-ph" aria-hidden="true">${phIcon || esc(ph)}</span>${
+    url
+      ? `<img class="pic-img" src="${esc(url)}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false"${zoom ? ' data-zoom' : ''}>`
+      : ''
+  }</span>`;
+}
+
+/** Open world: the anonymous "N more … later in the story" line (nothing named). */
+export const laterHTML = (text) => `<p class="ow-later">${icons.lock}<span>${esc(text)}</span></p>`;
+
+/** Open world: a group's expired, unticked items, greyed under a closed "No longer available (4)" (bind with bindItems). */
+export const goneHTML = (game, g) =>
+  g.gone?.length
+    ? `<details class="ow-gone"><summary class="row-link solo ow-gone-sum"><span class="row-main"><span class="row-title">No longer available (${
+        g.gone.length
+      })</span></span><span class="row-chev">${icons.chevronDown}</span></summary><div class="item-list">${g.gone
+        .map((it) => itemRow(game, it))
+        .join('')}</div></details>`
+    : '';
+
 /** A remote/local picture that hides itself when broken. */
 export function artImg(src, cls, { eager = false } = {}) {
   const url = src ? data.mediaUrl(src) : null;
@@ -166,7 +194,7 @@ export function openGameMenu(game) {
   const t = tally(gp, game.items);
   const id = enc(game.id);
   const links = [];
-  const listIsTab = hasTab(game, 'checklist') && game.layout.type !== 'loadouts';
+  const listIsTab = hasTab(game, 'checklist') && !['loadouts', 'openworld'].includes(game.layout.type);
   if (game.items.length && !listIsTab) links.push([`#/game/${id}/list`, icons.listChecks, 'Full checklist', `${t.done}/${t.total}`]);
   if (game.guides.length && !hasTab(game, 'guides')) links.push([`#/game/${id}/guides`, icons.book, 'All guides', String(game.guides.length)]);
   links.push(['#/search', icons.search, 'Search all games', '']);
@@ -322,13 +350,17 @@ export function itemRow(game, item, opts = {}) {
   const done = isDone(gp, item);
   const pinned = !!gp.pinned[item.id];
   const counter = item.type === 'counter';
-  const showGuide = item.guide && !opts.hideGuide;
-  const expandable = !!(item.detail || showGuide || opts.link);
+  const showGuide = !!item.guide && !opts.hideGuide && game.guideById.has(item.guide);
+  const ow = game.layout.type === 'openworld';
+  // Open world: an item whose time has passed (story moved on) and wasn't ticked (only under "No longer available").
+  const gone = !!item.expired && !done;
+  const expandable = !!(item.detail || showGuide || opts.link || (ow && item.image));
   const open = expandable && openItems.has(okey(game.id, item.id));
   const tags = item.tags.length ? item.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('') : '';
   const badge = showGuide ? guideBadge(game, item) : '';
+  const where = opts.meta || (ow && item.tip ? esc(item.tip) : '');
   const meta =
-    opts.meta || tags || badge ? `<div class="item-meta">${opts.meta ? `<span class="where">${opts.meta}</span>` : ''}${badge}${tags}</div>` : '';
+    where || tags || badge ? `<div class="item-meta">${where ? `<span class="where">${where}</span>` : ''}${badge}${tags}</div>` : '';
   let lead;
   let counterBox = '';
   if (counter) {
@@ -350,7 +382,7 @@ export function itemRow(game, item, opts = {}) {
     : counter
       ? ''
       : 'data-act="toggle"';
-  const cls = ['item', done && 'is-done', pinned && 'is-pinned', open && 'is-open', counter && 'is-counter'].filter(Boolean).join(' ');
+  const cls = ['item', done && 'is-done', pinned && 'is-pinned', open && 'is-open', counter && 'is-counter', gone && 'is-gone'].filter(Boolean).join(' ');
   return `<div class="${cls}" data-game="${esc(game.id)}" data-id="${esc(item.id)}"${opts.link ? ' data-link="1"' : ''}${
     opts.hideGuide ? ' data-hide-guide="1"' : ''
   }>
@@ -360,7 +392,7 @@ export function itemRow(game, item, opts = {}) {
         <div class="item-title">${esc(item.title)}${expandable ? `<span class="chev">${icons.chevronDown}</span>` : ''}</div>
         ${meta}
       </div>
-      <button type="button" class="pin" data-act="pin" aria-pressed="${pinned}" aria-label="${pinned ? 'Unpin from Next' : 'Pin to Next'}">${icons.pin}</button>
+      <button type="button" class="pin" data-act="pin" aria-pressed="${pinned}" aria-label="${pinned ? `Unpin from ${ow ? 'Play' : 'Next'}` : `Pin to ${ow ? 'Play' : 'Next'}`}">${icons.pin}</button>
     </div>
     ${counterBox}
     <div class="item-detail">${open ? detailHTML(game, item, opts) : ''}</div>
@@ -369,6 +401,9 @@ export function itemRow(game, item, opts = {}) {
 
 export function detailHTML(game, item, opts = {}) {
   const parts = [];
+  if (game.layout.type === 'openworld' && item.image) {
+    parts.push(`<div class="row-pic">${picHTML(item.image, { cls: 'pic-169', ph: initials(item.title), alt: item.title, zoom: true })}</div>`);
+  }
   if (item.detail) parts.push(`<div class="md">${md(game, item.detail)}</div>`);
   const actions = [];
   const guide = !opts.hideGuide && item.guide && game.guideById.get(item.guide);
@@ -522,7 +557,8 @@ export function setStepDone(game, guide, step, on) {
   const after = guideTally(gp, guide);
   const ticked = [];
   if (on && after.total && after.done === after.total && before.done < before.total) {
-    for (const it of game.items) {
+    // Open world: story pickups on offer are left out of game.items until ticked.
+    for (const it of game.full ? [...game.items, ...storyHints(game, gp)] : game.items) {
       if (it.guide === guide.id && it.type === 'check' && it.autoComplete && !isDone(gp, it)) {
         store.setChecked(game.id, it.id, true);
         ticked.push(it);
@@ -644,7 +680,8 @@ export function hideToast() {
   toastEl?.classList.remove('show');
 }
 
-export function toast(message, { action, onAction, ms = 3200 } = {}) {
+/** A short message at the bottom. action/onAction: a button (e.g. Undo); more: { label, onAction }, a second, quieter one. */
+export function toast(message, { action, onAction, more = null, ms = 3200 } = {}) {
   if (!toastEl) {
     toastEl = document.createElement('div');
     toastEl.className = 'toast';
@@ -655,19 +692,28 @@ export function toast(message, { action, onAction, ms = 3200 } = {}) {
   const accent = document.getElementById('app')?.getAttribute('style');
   if (accent) toastEl.setAttribute('style', accent);
   else toastEl.removeAttribute('style');
-  toastEl.innerHTML = `<span class="toast-msg">${esc(message)}</span>${
-    action ? `<button type="button" class="toast-btn">${action === 'Undo' ? icons.undo : ''}<span>${esc(action)}</span></button>` : ''
-  }`;
+  const mainBtn = action
+    ? `<button type="button" class="toast-btn" data-toast="main">${action === 'Undo' ? icons.undo : ''}<span>${esc(action)}</span></button>`
+    : '';
+  // Two buttons stay together (quiet one first, the main one at the edge) and wrap under the message as one row.
+  const moreBtn = more ? `<button type="button" class="toast-btn is-quiet" data-toast="more"><span>${esc(more.label)}</span></button>` : '';
+  toastEl.innerHTML = `<span class="toast-msg">${esc(message)}</span>${more ? `<span class="toast-acts">${moreBtn}${mainBtn}</span>` : mainBtn}`;
   const hide = () => toastEl.classList.remove('show');
   if (action) {
-    toastEl.querySelector('.toast-btn').addEventListener('click', () => {
+    toastEl.querySelector('[data-toast="main"]').addEventListener('click', () => {
       hide();
       onAction?.();
     });
   }
+  if (more) {
+    toastEl.querySelector('[data-toast="more"]').addEventListener('click', () => {
+      hide();
+      more.onAction?.();
+    });
+  }
   requestAnimationFrame(() => toastEl.classList.add('show'));
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(hide, action ? Math.max(ms, 8000) : ms);
+  toastTimer = setTimeout(hide, action || more ? Math.max(ms, 8000) : ms);
 }
 
 // Image zoom -----------------------------------------------------------------
@@ -683,7 +729,7 @@ export function openLightbox(src, alt = '') {
   lightbox.setAttribute('role', 'dialog');
   lightbox.setAttribute('aria-modal', 'true');
   lightbox.setAttribute('aria-label', alt || 'Picture');
-  lightbox.innerHTML = `<div class="lb-scroll"><img src="${esc(src)}" alt="${esc(alt)}"></div>
+  lightbox.innerHTML = `<div class="lb-scroll"><img src="${esc(src)}" alt="${esc(alt)}" referrerpolicy="no-referrer"></div>
     <button type="button" class="lb-close" aria-label="Close picture">${icons.close}</button>
     <p class="lb-hint">${alt ? `${esc(alt)} · ` : ''}Tap the picture to zoom</p>`;
   document.body.appendChild(lightbox);

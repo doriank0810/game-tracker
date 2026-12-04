@@ -268,7 +268,7 @@ export function renderInline(src, ctx = {}) {
     const src2 = imageSrc(url, ctx);
     if (!src2) return hold(esc(alt));
     return hold(
-      `<img class="md-img" src="${esc(src2)}" alt="${esc(alt)}" loading="lazy" decoding="async" data-zoom>`
+      `<img class="md-img" src="${esc(src2)}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-zoom>`
     );
   });
   s = s.replace(LINK_RE, (_, label, url) => {

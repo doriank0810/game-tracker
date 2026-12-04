@@ -16,7 +16,7 @@
  "sections": [
   {
    "id": "camos",
-   "title": "Camo grind (33 launch weapons)",
+   "title": "Camo grind (37 weapons)",
    "groups": [
     {
      "id": "w-m4",
@@ -189,7 +189,7 @@
       {
        "id": "m4-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 25 Double Kills against Players\n\n**DMZ:** 50 Double Kills against Enemies",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 25 Double Kills against Players\n\n**DMZ:** 50 Double Kills against Enemies",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -201,7 +201,127 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint on Shipment or Kill Block.** Stay near the hill and take every fight."
+     "tip": "**Hardpoint on Shipment or Kill Block.** Stay near the hill and take every fight.",
+     "tier": "A",
+     "role": "Easy, consistent jack-of-all-trades AR with the best AR mobility; slowish TTK.",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "FSS IS40",
+         "level": 54
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 17
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "Schlager STB Grip",
+         "level": 22
+        },
+        {
+         "slot": "Stock",
+         "name": "No Stock",
+         "level": 64
+        },
+        {
+         "slot": "Laser",
+         "name": "SA Laz-500",
+         "level": 24
+        },
+        {
+         "slot": "Apex",
+         "name": "M4 Hurricane",
+         "level": 72
+        }
+       ],
+       "why": "Ace's Hurricane build: the Apex turns the M4 into an SMG (4-shot up close, great hip fire), no stock for strafe speed. If the game forces the Hurricane Grip into the underbarrel, it replaces the Tac90.",
+       "pair": "Quick Fix, Blood Rush, Battle Hardened (Ninja for flanking) · Flash + Frag · Portable Radar",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=MO4oLxeafug&t=725s",
+        "date": "2026-10-31"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "FSS IS40",
+         "level": 54
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 17
+        },
+        {
+         "slot": "Magazine",
+         "name": "45 Round Mag",
+         "level": 9
+        },
+        {
+         "slot": "Optic",
+         "name": "Slimline Elite",
+         "level": 13
+        },
+        {
+         "slot": "Laser",
+         "name": "SA Laz-500",
+         "level": 24
+        }
+       ],
+       "why": "Ace's go-to \"balanced stealth\" build: off radar, less idle sway, bigger mag, faster ADS with an invisible laser.",
+       "pair": "Ghost, Blood Rush, Battle Hardened (Ninja if you flank) · Flash + Frag · Trophy System",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=MO4oLxeafug&t=541s",
+        "date": "2026-10-31"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Barrel",
+         "name": "16 Highmark Barrel",
+         "level": 18
+        },
+        {
+         "slot": "Muzzle",
+         "name": "ZLR Reverb90",
+         "level": 34
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 17
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "Schlager STB Grip",
+         "level": 22
+        },
+        {
+         "slot": "Optic",
+         "name": "Slimline Elite",
+         "level": 13
+        }
+       ],
+       "why": "Ace's accuracy build: heavy barrel and vertical comp for recoil and velocity, sniper grip for flinch; ADS slows to 292 ms.",
+       "pair": "Ghost, Fast Hands, Battle Hardened · Smoke + Frag · Trophy System",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=MO4oLxeafug&t=644s",
+        "date": "2026-10-31"
+       }
+      }
+     ]
     },
     {
      "id": "w-han-86",
@@ -374,7 +494,7 @@
       {
        "id": "han-86-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 25 Double Kills against Players\n\n**DMZ:** 50 Double Kills against Enemies",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 25 Double Kills against Players\n\n**DMZ:** 50 Double Kills against Enemies",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -386,7 +506,112 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint on Shipment or Kill Block.** Stay near the hill and take every fight."
+     "tip": "**Hardpoint on Shipment or Kill Block.** Stay near the hill and take every fight.",
+     "tier": "C",
+     "role": "Extremely accurate, low-recoil AR that lacks TTK; best when you can hang back.",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "XRK Mil-Tac Suppressor",
+         "level": 44
+        },
+        {
+         "slot": "Laser",
+         "name": "Schlager Visiv-5",
+         "level": 46
+        },
+        {
+         "slot": "Optic",
+         "name": "ZLR Type C",
+         "level": 27
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "FTAC Griplord 80",
+         "level": 2
+        },
+        {
+         "slot": "Magazine",
+         "name": "45 Round Mag",
+         "level": 51
+        }
+       ],
+       "why": "Tactical silencer, 45-round mag and bright laser for a faster Han 86. Ace has no close-range Han build; the gun is ranked low for close range.",
+       "pair": "Quick Fix, Blood Rush, Battle Hardened · Flash + Frag · Portable Radar",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/han-86",
+        "date": "2026-11-07"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Barrel",
+         "name": "HAN 86 Silenced 413mm",
+         "level": 55
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 54
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "FTAC Griplord 80",
+         "level": 2
+        },
+        {
+         "slot": "Laser",
+         "name": "Schlager Visiv-5",
+         "level": 46
+        }
+       ],
+       "why": "Ace's preferred balanced stealth build: silenced barrel adds range and velocity, 251 ms ADS. He adds a mini reflex optic he doesn't name (5th slot).",
+       "pair": "Ghost, Blood Rush, Battle Hardened (Ninja if you flank) · Flash + Frag · Trophy System",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=FGjX0z06-34&t=362s",
+        "date": "2026-11-24"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Barrel",
+         "name": "SA H86 465mm",
+         "level": 68
+        },
+        {
+         "slot": "Muzzle",
+         "name": "FSS IS300",
+         "level": 6
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 54
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "FTAC Griplord 80",
+         "level": 2
+        }
+       ],
+       "why": "Ace's long range build: range 32 m to 46 m, more velocity, very stable; ADS 305 ms. He adds a mini reflex optic he doesn't name (5th slot).",
+       "pair": "Ghost, Fast Hands, Battle Hardened · Smoke + Frag · Trophy System",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=FGjX0z06-34&t=423s",
+        "date": "2026-11-24"
+       }
+      }
+     ]
     },
     {
      "id": "w-kastov-762",
@@ -559,7 +784,7 @@
       {
        "id": "kastov-762-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 25 Double Kills against Players\n\n**DMZ:** 50 Double Kills against Enemies",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 25 Double Kills against Players\n\n**DMZ:** 50 Double Kills against Enemies",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -571,7 +796,122 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint on Shipment or Kill Block.** Stay near the hill and take every fight."
+     "tip": "**Hardpoint on Shipment or Kill Block.** Stay near the hill and take every fight.",
+     "tier": "A",
+     "role": "Hard-hitting 7.62 AR with high but predictable recoil and great iron sights; strong in mid-long lanes.",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "Ivanov QR600",
+         "level": 65
+        },
+        {
+         "slot": "Laser",
+         "name": "Schlager Visiv-5",
+         "level": 30
+        },
+        {
+         "slot": "Stock",
+         "name": "Kastov Dogfighter 27",
+         "level": 42
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "Hanbit TechGrip",
+         "level": 4
+        },
+        {
+         "slot": "Magazine",
+         "name": "45 Round Mag 7.62",
+         "level": 10
+        },
+        {
+         "slot": "Apex",
+         "name": "Kastov Arc",
+         "level": 71
+        }
+       ],
+       "why": "Light stock, bright laser and the Kastov Arc Apex for a faster-handling close-range Kastov. Ace has no close-range Kastov build.",
+       "pair": "Quick Fix, Blood Rush, Battle Hardened · Flash + Frag · Portable Radar",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/kastov-762",
+        "date": "2026-12-04"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "Ivanov QR600",
+         "level": 65
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 47
+        },
+        {
+         "slot": "Ammunition",
+         "name": "7.62 Soviet High Velocity",
+         "level": 64
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "Hanbit TechGrip",
+         "level": 4
+        },
+        {
+         "slot": "Laser",
+         "name": "XRK Clutch-LS",
+         "level": 53
+        }
+       ],
+       "why": "Ace's go-to balanced stealth build: off radar, high-velocity rounds fix the slow base velocity, irons instead of an optic; 268 ms ADS.",
+       "pair": "Ghost, Blood Rush, Battle Hardened (Ninja if you flank) · Flash + Frag · Trophy System",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=YHoT1eBFPO8&t=441s",
+        "date": "2026-11-04"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Barrel",
+         "name": "FJX Ghostfire 16.3\"",
+         "level": 61
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 47
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "Hanbit TechGrip",
+         "level": 4
+        },
+        {
+         "slot": "Laser",
+         "name": "XRK Clutch-LS",
+         "level": 53
+        }
+       ],
+       "why": "Ace's accurate stealth build: the integrated suppressed barrel adds range and velocity; ADS stays under 300 ms. He also adds an optic whose name is unclear in the video (5th slot free).",
+       "pair": "Ghost, Fast Hands, Battle Hardened · Smoke + Frag · Trophy System",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=YHoT1eBFPO8&t=508s",
+        "date": "2026-11-04"
+       }
+      }
+     ]
     },
     {
      "id": "w-hyeon-burst",
@@ -744,7 +1084,7 @@
       {
        "id": "hyeon-burst-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 25 Double Kills against Players\n\n**DMZ:** 50 Double Kills against Enemies",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 25 Double Kills against Players\n\n**DMZ:** 50 Double Kills against Enemies",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -756,7 +1096,127 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint on Shipment or Kill Block.** Stay near the hill and take every fight."
+     "tip": "**Hardpoint on Shipment or Kill Block.** Stay near the hill and take every fight.",
+     "tier": "S",
+     "role": "Three-round burst AR with one-burst kills, now out to ~30 m after the Dec 2 buff; one of the top ARs.",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "FSS IS40",
+         "level": 20
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "HYN-Meipeul",
+         "level": 8
+        },
+        {
+         "slot": "Stock",
+         "name": "Hyeon Stockpad Tac",
+         "level": 57
+        },
+        {
+         "slot": "Optic",
+         "name": "Slimline Elite",
+         "level": 17
+        },
+        {
+         "slot": "Laser",
+         "name": "SA Laz-500",
+         "level": 51
+        },
+        {
+         "slot": "Apex",
+         "name": "Hyeon Hyperburst",
+         "level": 68
+        }
+       ],
+       "why": "Ace's Hyperburst build (his preferred): 244 ms ADS for aggressive play. The Hyperburst damage was cut in Season 1 (3-7/3-8), so the base burst is a fair alternative.",
+       "pair": "Quick Fix, Blood Rush, Battle Hardened · Flash + Frag · Portable Radar",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=U_BZmwT5WgU&t=539s",
+        "date": "2026-11-02"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "FSS IS40",
+         "level": 20
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 41
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "HYN-Meipeul",
+         "level": 8
+        },
+        {
+         "slot": "Optic",
+         "name": "Slimline Elite",
+         "level": 17
+        },
+        {
+         "slot": "Laser",
+         "name": "SA Laz-500",
+         "level": 51
+        }
+       ],
+       "why": "Ace's \"stealth burst\" build: less idle sway and flinch, no downside laser; a straight upgrade on the base gun. Benefits fully from the Dec 2 range buff.",
+       "pair": "Ghost, Blood Rush, Battle Hardened (Ninja if you flank) · Flash + Frag · Trophy System",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=U_BZmwT5WgU&t=433s",
+        "date": "2026-11-02"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Barrel",
+         "name": "Mugi Ingoem 559mm",
+         "level": 46
+        },
+        {
+         "slot": "Muzzle",
+         "name": "ZLR Reverb90",
+         "level": 19
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 41
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "HYN-Meipeul",
+         "level": 8
+        },
+        {
+         "slot": "Optic",
+         "name": "Slimline Elite",
+         "level": 17
+        }
+       ],
+       "why": "Ace's accuracy build: heavy barrel + vertical comp so all three rounds land, more one-burst kills at range; slower handling.",
+       "pair": "Ghost, Fast Hands, Battle Hardened · Smoke + Frag · Trophy System",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=U_BZmwT5WgU&t=503s",
+        "date": "2026-11-02"
+       }
+      }
+     ]
     },
     {
      "id": "w-patriot-xmr",
@@ -929,7 +1389,7 @@
       {
        "id": "patriot-xmr-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 25 Double Kills against Players\n\n**DMZ:** 50 Double Kills against Enemies",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 25 Double Kills against Players\n\n**DMZ:** 50 Double Kills against Enemies",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -941,7 +1401,117 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint on Shipment or Kill Block.** Stay near the hill and take every fight."
+     "tip": "**Hardpoint on Shipment or Kill Block.** Stay near the hill and take every fight.",
+     "tier": "A",
+     "role": "Heavy 7.62 AR, one of the best semi-auto guns when switched to semi; headshot buff Dec 2.",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "Meiko 30CAL-SP",
+         "level": 62
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 8
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "FJX Fury IV Grip",
+         "level": 54
+        },
+        {
+         "slot": "Stock",
+         "name": "No Stock",
+         "level": 67
+        },
+        {
+         "slot": "Laser",
+         "name": "SZ Gen.6 PEQ",
+         "level": 23
+        },
+        {
+         "slot": "Apex",
+         "name": "Patriot XMR Volt",
+         "level": 72
+        }
+       ],
+       "why": "Ace's aggression build: 206 ms ADS and 142 ms sprint-out; holds up vs SMGs up close and beats them at mid range. Good on Shipment. The Volt is optional here.",
+       "pair": "Quick Fix, Blood Rush, Battle Hardened · Flash + Frag · Portable Radar",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=XlQdndlFp8o&t=488s",
+        "date": "2026-11-21"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "Meiko 30CAL-SP",
+         "level": 62
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 8
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "EXP TR-Wrap",
+         "level": 3
+        },
+        {
+         "slot": "Laser",
+         "name": "SA Laz-500",
+         "level": 12
+        }
+       ],
+       "why": "Ace's go-to balanced stealth build (268 ms ADS). He adds a mini reflex optic he doesn't name (5th slot).",
+       "pair": "Ghost, Blood Rush, Battle Hardened (Ninja if you flank) · Flash + Frag · Trophy System",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=XlQdndlFp8o&t=356s",
+        "date": "2026-11-21"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Barrel",
+         "name": "EXP Raid Tac 18.5\"",
+         "level": 15
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 8
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "EXP TR-Wrap",
+         "level": 3
+        },
+        {
+         "slot": "Laser",
+         "name": "SA Laz-500",
+         "level": 12
+        }
+       ],
+       "why": "Ace's accurate build, also his semi-auto build: switch fire mode to semi for a 3-4 shot kill (244 ms) with range out to 44 m. He adds a 2.1x holo optic he doesn't name (5th slot).",
+       "pair": "Ghost, Fast Hands, Battle Hardened · Smoke + Frag · Trophy System",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=XlQdndlFp8o&t=404s",
+        "date": "2026-11-21"
+       }
+      }
+     ]
     },
     {
      "id": "w-axion",
@@ -1114,7 +1684,7 @@
       {
        "id": "axion-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 25 Double Kills against Players\n\n**DMZ:** 50 Double Kills against Enemies",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 25 Double Kills against Players\n\n**DMZ:** 50 Double Kills against Enemies",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -1126,7 +1696,118 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint on Shipment or Kill Block.** Stay near the hill and take every fight."
+     "tip": "**Hardpoint on Shipment or Kill Block.** Stay near the hill and take every fight.",
+     "tier": "S",
+     "role": "#1 AR in current rankings: SMG-like TTK with AR range, buffed again Dec 2 (4-shot range to ~29 m, lower torso multiplier).",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "FSS IS40",
+         "level": 56
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 31
+        },
+        {
+         "slot": "Magazine",
+         "name": "40 Round Mag",
+         "level": 65
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "GS50 Grip",
+         "level": 55
+        },
+        {
+         "slot": "Laser",
+         "name": "Schlager Visiv-5",
+         "level": 9
+        }
+       ],
+       "why": "Ace's preferred Axion build (\"aggressive stealth\"): skeleton grip + bright ADS laser for fast ADS and sprint-out; outguns SMGs at close-mid range.",
+       "pair": "Quick Fix, Blood Rush, Battle Hardened · Flash + Frag · Portable Radar",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=6noOBOulxZk&t=324s",
+        "date": "2026-11-15"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Barrel",
+         "name": "Matuzek S5-Brace",
+         "level": 29
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 31
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "Matuzek Lockgrip",
+         "level": 23
+        },
+        {
+         "slot": "Laser",
+         "name": "XRK Clutch-LS",
+         "level": 44
+        }
+       ],
+       "why": "Ace's balanced stealth build: silenced barrel gains range, sniper grip for flinch; ~280 ms ADS. He adds a mini reflex optic he doesn't name (5th slot).",
+       "pair": "Ghost, Blood Rush, Battle Hardened (Ninja if you flank) · Flash + Frag · Trophy System",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=6noOBOulxZk&t=395s",
+        "date": "2026-11-15"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Barrel",
+         "name": "Cronen DC-Forge 40",
+         "level": 40
+        },
+        {
+         "slot": "Muzzle",
+         "name": "ZLR Reverb90",
+         "level": 5
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 31
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "Matuzek Lockgrip",
+         "level": 23
+        },
+        {
+         "slot": "Ammunition",
+         "name": ".300 BLK High Velocity",
+         "level": 62
+        }
+       ],
+       "why": "Derived: no source has a long-range Axion build; this follows Ace's accuracy recipe on the M4/Hyeon (heavy barrel + vertical comp + angled short grip + sniper grip) with high-velocity ammo. The Axion is happiest under ~40 m.",
+       "pair": "Ghost, Fast Hands, Battle Hardened · Smoke + Frag · Trophy System",
+       "source": {
+        "name": "Derived from Exclusive Ace accuracy builds",
+        "url": "https://www.youtube.com/watch?v=6noOBOulxZk",
+        "date": "2026-11-15"
+       },
+       "derived": true
+      }
+     ]
     },
     {
      "id": "w-cronen-squall",
@@ -1299,7 +1980,7 @@
       {
        "id": "cronen-squall-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 25 Double Kills against Players\n\n**DMZ:** 50 Double Kills against Enemies",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 25 Double Kills against Players\n\n**DMZ:** 50 Double Kills against Enemies",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -1311,7 +1992,122 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint on Shipment or Kill Block.** Stay near the hill and take every fight."
+     "tip": "**Hardpoint on Shipment or Kill Block.** Stay near the hill and take every fight.",
+     "tier": "A",
+     "role": "Very accurate 4-shot AR; headshot and lower-torso buffs on Dec 2.",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Barrel",
+         "name": "Dawnstrike OP 16.5\"",
+         "level": 3
+        },
+        {
+         "slot": "Muzzle",
+         "name": "Matuzek Blackveil",
+         "level": 61
+        },
+        {
+         "slot": "Magazine",
+         "name": "30 Round Mag",
+         "level": 10
+        },
+        {
+         "slot": "Comb",
+         "name": "FJX C-Band",
+         "level": 65
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "Cronen SQL Grip",
+         "level": 4
+        },
+        {
+         "slot": "Apex",
+         "name": "Cronen Maelstrom",
+         "level": 67
+        }
+       ],
+       "why": "Ace's aggressive Apex build: short barrel, flash hider, tactical comb and grip for handling; swap to the Maelstrom underbarrel for long shots. Ace calls the Maelstrom a gimmick in high-skill lobbies.",
+       "pair": "Quick Fix, Blood Rush, Battle Hardened · Flash + Frag · Portable Radar",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=gSg8SMP3j3A&t=398s",
+        "date": "2026-11-28"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "ZLR Cold Echo",
+         "level": 32
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 53
+        },
+        {
+         "slot": "Comb",
+         "name": "FJX C-Band",
+         "level": 65
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "FSS SQ-XT2",
+         "level": 59
+        },
+        {
+         "slot": "Laser",
+         "name": "SA Laz-500",
+         "level": 18
+        }
+       ],
+       "why": "Ace's go-to balanced stealth build: off radar, tactical comb for handling (287 ms ADS), irons; the angled short grip removes the S-shaped recoil.",
+       "pair": "Ghost, Blood Rush, Battle Hardened (Ninja if you flank) · Flash + Frag · Trophy System",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=gSg8SMP3j3A&t=277s",
+        "date": "2026-11-28"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Barrel",
+         "name": "Bryson Longhorn 20\"",
+         "level": 35
+        },
+        {
+         "slot": "Muzzle",
+         "name": "Octa-63 Comp",
+         "level": 12
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 53
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "FSS SQ-XT2",
+         "level": 59
+        }
+       ],
+       "why": "Ace's long range build: very little recoil, more bullet velocity; 347 ms ADS, so stay at range (Ground War). He adds a mini reflex optic he doesn't name (5th slot).",
+       "pair": "Ghost, Fast Hands, Battle Hardened · Smoke + Frag · Trophy System",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=gSg8SMP3j3A&t=352s",
+        "date": "2026-11-28"
+       }
+      }
+     ]
     },
     {
      "id": "w-oden",
@@ -1484,7 +2280,7 @@
       {
        "id": "oden-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 25 Double Kills against Players\n\n**DMZ:** 50 Double Kills against Enemies",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 25 Double Kills against Players\n\n**DMZ:** 50 Double Kills against Enemies",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -1496,7 +2292,427 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint on Shipment or Kill Block.** Stay near the hill and take every fight."
+     "tip": "**Hardpoint on Shipment or Kill Block.** Stay near the hill and take every fight.",
+     "tier": "A",
+     "role": "Slow, punishing 2-shot-headshot AR; high reward if you land head/upper-torso shots. Headshot buff Dec 2.",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Laser",
+         "name": "Expedite 21 CFR",
+         "level": 11
+        },
+        {
+         "slot": "Barrel",
+         "name": "Stonewall-12 Barrel",
+         "level": 32
+        },
+        {
+         "slot": "Muzzle",
+         "name": "VLK SH-S12",
+         "level": 17
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 38
+        },
+        {
+         "slot": "Comb",
+         "name": "NXK-9F Comb",
+         "level": 2
+        }
+       ],
+       "why": "Ace's canted stealth build: the canted laser gets you on target faster than full ADS, short barrel and comb fix the slow handling.",
+       "pair": "Quick Fix, Blood Rush, Battle Hardened · Flash + Frag · Portable Radar",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=diG82L1N14M&t=396s",
+        "date": "2026-11-19"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "Bryson Bullhide 90",
+         "level": 37
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 38
+        },
+        {
+         "slot": "Comb",
+         "name": "NXK-9F Comb",
+         "level": 2
+        },
+        {
+         "slot": "Optic",
+         "name": "Slimline Elite",
+         "level": 13
+        },
+        {
+         "slot": "Laser",
+         "name": "XRK Clutch-LS",
+         "level": 47
+        }
+       ],
+       "why": "Ace's balanced accuracy build: vertical comp tames the first-shot jump so you can land body + head; 318 ms ADS.",
+       "pair": "Ghost, Blood Rush, Battle Hardened (Ninja if you flank) · Flash + Frag · Trophy System",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=diG82L1N14M&t=459s",
+        "date": "2026-11-19"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 38
+        },
+        {
+         "slot": "Ammunition",
+         "name": "12.7x55mm High Velocity",
+         "level": 61
+        },
+        {
+         "slot": "Comb",
+         "name": "KV-R98 Comb",
+         "level": 24
+        },
+        {
+         "slot": "Stock",
+         "name": "VLK NVS-32 Pad",
+         "level": 36
+        },
+        {
+         "slot": "Laser",
+         "name": "XRK Clutch-LS",
+         "level": 47
+        },
+        {
+         "slot": "Apex",
+         "name": "Oden Sentinel",
+         "level": 65
+        }
+       ],
+       "why": "Ace's Sentinel build: one-shot to upper torso/neck/head out to 24 m and one-shot headshots to 52 m; slow 404 ms ADS.",
+       "pair": "Ghost, Fast Hands, Battle Hardened · Smoke + Frag · Trophy System",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=diG82L1N14M&t=526s",
+        "date": "2026-11-19"
+       }
+      }
+     ]
+    },
+    {
+     "id": "w-cronen-osprey",
+     "title": "Cronen Osprey (Assault rifle)",
+     "class": "Assault rifle",
+     "image": "https://assets.codmunity.gg/optimized/mw4_cronen-osprey_icon_codmunity.webp?size=440x160&quality=90&format=webp",
+     "note": "Max weapon level 70",
+     "items": [
+      {
+       "id": "cronen-osprey-mil-1",
+       "title": "Shed",
+       "detail": "Reach weapon level 9.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo1_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "cronen-osprey-mil-2",
+       "title": "Grazer",
+       "detail": "Reach weapon level 13.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo2_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "cronen-osprey-mil-3",
+       "title": "Ice Storm",
+       "detail": "Reach weapon level 16.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo3_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "cronen-osprey-mil-4",
+       "title": "Dapple Cast",
+       "detail": "Reach weapon level 20.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo4_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "cronen-osprey-mil-5",
+       "title": "Indexed",
+       "detail": "Reach weapon level 23.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo5_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "cronen-osprey-mil-6",
+       "title": "Groundcover",
+       "detail": "Reach weapon level 26.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo6_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "cronen-osprey-mil-7",
+       "title": "Mosswood",
+       "detail": "Reach weapon level 29.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo7_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "cronen-osprey-mil-8",
+       "title": "Mausoleum",
+       "detail": "Reach weapon level 33.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo8_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "cronen-osprey-sp-1",
+       "title": "In the Weeds",
+       "detail": "**Multiplayer:** 20 Hipfire Kills against Players\n\n**DMZ:** 75 Hipfire Kills against Enemies",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "special"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/intheweeds_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder",
+       "tip": "Shipment. Fit a laser, do not aim, and fight at container corners."
+      },
+      {
+       "id": "cronen-osprey-sp-2",
+       "title": "Dark Ichor",
+       "detail": "**Multiplayer:** 50 Kills while ADS against Players\n\n**DMZ:** 125 Kills while ADS against Enemies",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "special"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/darkichor_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder",
+       "tip": "Shipment, any mode. Every kill while aiming counts."
+      },
+      {
+       "id": "cronen-osprey-sp-3",
+       "title": "Chained",
+       "detail": "**Multiplayer:** 2 Kills without Reloading 25 times against Players\n\n**DMZ:** Not published yet: check in game.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "special"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/chained_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder",
+       "tip": "Shipment. Biggest magazine you have, and do not touch reload between kills."
+      },
+      {
+       "id": "cronen-osprey-gold",
+       "title": "Gold",
+       "detail": "First unlock this weapon's 3 special camos.\n\n**Multiplayer:** 15 Player Kills in a single match\n\n**DMZ:** 100 Enemy Kills in a single match in DMZ",
+       "priority": 2,
+       "type": "check",
+       "tags": [
+        "mastery"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/CODMunity_HD_Gold_lowwm.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder",
+       "tip": "Shipment, Hardpoint or Kill Confirmed. One full match is enough."
+      },
+      {
+       "id": "cronen-osprey-platinum",
+       "title": "Platinum",
+       "detail": "First get Gold on 8 Assault Rifles (launch count; whether the Cronen Osprey makes it 9 is not confirmed, check in game).\n\n**Multiplayer:** 50 Headshots against Players\n\n**DMZ:** 100 Headshots against Enemies",
+       "priority": 3,
+       "type": "check",
+       "tags": [
+        "mastery"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/CODMunity_HD_Platinium_lowwm.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder",
+       "tip": "Shipment. Keep your aim at head height on the container corners."
+      },
+      {
+       "id": "cronen-osprey-harmonic",
+       "title": "Harmonic Break",
+       "detail": "First get Platinum on 33 weapons (37 exist now; whether the new weapons count is not confirmed, check in game).\n\n**Multiplayer:** 25 Double Kills against Players\n\n**DMZ:** 50 Double Kills against Enemies",
+       "priority": 3,
+       "type": "check",
+       "tags": [
+        "mastery"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/CODMunity_HD_Harmonic-Break_lowwm.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder",
+       "tip": "Shipment, Hardpoint. Enemies bunch up on the hill, so two come at once."
+      }
+     ],
+     "help": "weapon-xp",
+     "tip": "**Hardpoint on Shipment or Kill Block.** Stay near the hill and take every fight.",
+     "tier": "S",
+     "role": "Season 1 Battle Pass AR: best-in-class fire rate with good control and mobility; a top-3 AR.",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "FSS IS40",
+         "level": 49
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 6
+        },
+        {
+         "slot": "Magazine",
+         "name": "60 Round Mag",
+         "level": 42
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "Cronen 56",
+         "level": 67
+        },
+        {
+         "slot": "Laser",
+         "name": "SA Laz-500",
+         "level": 52
+        }
+       ],
+       "why": "Ace's aggressive stealth build: 60-round mag so you don't reload between fights, 245 ms ADS, iron sights.",
+       "pair": "Quick Fix, Blood Rush, Battle Hardened · Flash + Frag · Portable Radar",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=SneRIQos6oA&t=278s",
+        "date": "2026-11-07"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "XRK Mil-Tac Suppressor",
+         "level": 34
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 6
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "Cronen 56",
+         "level": 67
+        },
+        {
+         "slot": "Optic",
+         "name": "Slimline Elite",
+         "level": 13
+        },
+        {
+         "slot": "Laser",
+         "name": "SZ Gen.6 PEQ",
+         "level": 22
+        },
+        {
+         "slot": "Apex",
+         "name": "Cronen Helix Mk.II",
+         "level": 70
+        }
+       ],
+       "why": "Ace's binary-trigger build, his favourite: huge TTK potential and a 4-shot kill at medium range; aim upper torso/neck. Less consistent than the full-auto builds.",
+       "pair": "Ghost, Blood Rush, Battle Hardened (Ninja if you flank) · Flash + Frag · Trophy System",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=SneRIQos6oA&t=411s",
+        "date": "2026-11-07"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "FSS IS300",
+         "level": 21
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 6
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "Cronen 56",
+         "level": 67
+        },
+        {
+         "slot": "Laser",
+         "name": "SA Laz-500",
+         "level": 52
+        }
+       ],
+       "why": "Ace's balanced stealth build: heavy silencer adds range, velocity and recoil control for mid-range lanes (260 ms ADS). He adds an unnamed optic in the 5th slot. The Osprey has no real long-range build.",
+       "pair": "Ghost, Fast Hands, Battle Hardened · Smoke + Frag · Trophy System",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=SneRIQos6oA&t=359s",
+        "date": "2026-11-07"
+       }
+      }
+     ]
     },
     {
      "id": "w-iso-nightshade",
@@ -1669,7 +2885,7 @@
       {
        "id": "iso-nightshade-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 50 Hipfire Kills against Players\n\n**DMZ:** 100 Hipfire Kills against Enemies",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 50 Hipfire Kills against Players\n\n**DMZ:** 100 Hipfire Kills against Enemies",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -1681,7 +2897,127 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint on Shipment or Kill Block.** Rush the hill, SMGs level fastest up close."
+     "tip": "**Hardpoint on Shipment or Kill Block.** Rush the hill, SMGs level fastest up close.",
+     "tier": "A",
+     "role": "The most forgiving SMG: fast, accurate, good range for its class.",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "XRK Herder 40",
+         "level": 17
+        },
+        {
+         "slot": "Stock",
+         "name": "No Stock",
+         "level": 28
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "ZLR Veloci Gen.2",
+         "level": 60
+        },
+        {
+         "slot": "Magazine",
+         "name": "50 Round Drum Mag",
+         "level": 53
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 55
+        }
+       ],
+       "why": "No stock and a drum mag for run-and-gun; aim grip keeps flinch down.",
+       "pair": "Quick Fix, Blood Rush, Battle Hardened (Ninja for flanking) · Flash + Frag · Portable Radar",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/iso-nightshade",
+        "date": "2026-11-07"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "XRK Herder 40",
+         "level": 17
+        },
+        {
+         "slot": "Stock",
+         "name": "Demo Kilo90 Stock",
+         "level": 47
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "ZLR Veloci Gen.2",
+         "level": 60
+        },
+        {
+         "slot": "Magazine",
+         "name": "40 Round Mag",
+         "level": 10
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 55
+        },
+        {
+         "slot": "Apex",
+         "name": "ISO Trace",
+         "level": 64
+        }
+       ],
+       "why": "Heavy stock and 40-round mag with the ISO Trace Apex for a steadier all-round SMG.",
+       "pair": "Ghost, Blood Rush, Battle Hardened · Flash + Sticky · Portable Radar",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/iso-nightshade",
+        "date": "2026-11-13"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Barrel",
+         "name": "ZLR Carbon-900",
+         "level": 41
+        },
+        {
+         "slot": "Muzzle",
+         "name": "XRK Herder 40",
+         "level": 17
+        },
+        {
+         "slot": "Laser",
+         "name": "Schlager Visiv-5",
+         "level": 43
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 55
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "Demo STP-1",
+         "level": 6
+        }
+       ],
+       "why": "ZLR Carbon-900 long barrel stretches the damage range; the same build tops Dexerto's and VGC's lists.",
+       "pair": "Ghost, Fast Hands, Battle Hardened · Flash + Frag · Trophy System",
+       "source": {
+        "name": "GamesRadar+",
+        "url": "https://gamesradar.com/games/call-of-duty/mw4-iso-nightshade-build-cod",
+        "date": "2026-11-04"
+       }
+      }
+     ]
     },
     {
      "id": "w-vel-46",
@@ -1854,7 +3190,7 @@
       {
        "id": "vel-46-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 50 Hipfire Kills against Players\n\n**DMZ:** 100 Hipfire Kills against Enemies",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 50 Hipfire Kills against Players\n\n**DMZ:** 100 Hipfire Kills against Enemies",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -1866,7 +3202,127 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint on Shipment or Kill Block.** Rush the hill, SMGs level fastest up close."
+     "tip": "**Hardpoint on Shipment or Kill Block.** Rush the hill, SMGs level fastest up close.",
+     "tier": "S",
+     "role": "Fastest-firing close-range SMG; short range is its weakness.",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Barrel",
+         "name": "XRK Tango 380 Barrel",
+         "level": 25
+        },
+        {
+         "slot": "Muzzle",
+         "name": "XRK Herder 40",
+         "level": 51
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "V46 Vert-Tac",
+         "level": 50
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "V46 R-Skel Grip",
+         "level": 9
+        },
+        {
+         "slot": "Laser",
+         "name": "QFL-S4.5",
+         "level": 5
+        },
+        {
+         "slot": "Apex",
+         "name": "VEL 46 Snap",
+         "level": 60
+        }
+       ],
+       "why": "Ace's Snap hip-fire build: 50 ms sprint-out and a very tight hip-fire spread; wins sprint-into-each-other fights. Also a great Overkill secondary.",
+       "pair": "Quick Fix, Blood Rush, Battle Hardened (Ninja for flanking) · Flash + Frag · Portable Radar",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=mn7jRQ-y6yk&t=519s",
+        "date": "2026-11-30"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "XRK Herder 40",
+         "level": 51
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 46
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "Sakin Rubber Grip",
+         "level": 52
+        },
+        {
+         "slot": "Stock",
+         "name": "EXP U-Turn Stock",
+         "level": 37
+        },
+        {
+         "slot": "Laser",
+         "name": "XRK Clutch-LS",
+         "level": 39
+        }
+       ],
+       "why": "Ace's preferred balanced stealth build: near-zero flinch, light stock for strafing, 236 ms ADS.",
+       "pair": "Ghost, Blood Rush, Battle Hardened · Flash + Sticky · Portable Radar",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=mn7jRQ-y6yk&t=376s",
+        "date": "2026-11-30"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Barrel",
+         "name": "VB-46 Series 11",
+         "level": 3
+        },
+        {
+         "slot": "Muzzle",
+         "name": "FSS Crackdown",
+         "level": 4
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 46
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "Sakin Rubber Grip",
+         "level": 52
+        },
+        {
+         "slot": "Laser",
+         "name": "XRK Clutch-LS",
+         "level": 39
+        }
+       ],
+       "why": "Ace's range build: long barrel + heavy silencer give +45% damage range (14 m) and less first-shot jump; 280 ms ADS. Still an SMG: avoid true long range.",
+       "pair": "Ghost, Fast Hands, Battle Hardened · Flash + Frag · Trophy System",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=mn7jRQ-y6yk&t=450s",
+        "date": "2026-11-30"
+       }
+      }
+     ]
     },
     {
      "id": "w-x-58-nyx",
@@ -2039,7 +3495,7 @@
       {
        "id": "x-58-nyx-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 50 Hipfire Kills against Players\n\n**DMZ:** 100 Hipfire Kills against Enemies",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 50 Hipfire Kills against Players\n\n**DMZ:** 100 Hipfire Kills against Enemies",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -2051,7 +3507,127 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint on Shipment or Kill Block.** Rush the hill, SMGs level fastest up close."
+     "tip": "**Hardpoint on Shipment or Kill Block.** Rush the hill, SMGs level fastest up close.",
+     "tier": "C",
+     "role": "Mobile mid-pack SMG; max damage range slightly buffed on Dec 2.",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Laser",
+         "name": "Schlager Visiv-5",
+         "level": 12
+        },
+        {
+         "slot": "Stock",
+         "name": "No Stock",
+         "level": 17
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "Mugi-X Wrap",
+         "level": 40
+        },
+        {
+         "slot": "Magazine",
+         "name": "60 Round Mag",
+         "level": 9
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 39
+        },
+        {
+         "slot": "Apex",
+         "name": "X-58 Void",
+         "level": 53
+        }
+       ],
+       "why": "No stock, 60-round mag and bright laser, with the X-58 Void Apex.",
+       "pair": "Quick Fix, Blood Rush, Battle Hardened (Ninja for flanking) · Flash + Frag · Portable Radar",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/x-58-nyx",
+        "date": "2026-11-07"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Barrel",
+         "name": "Mugi HYU-90 228mm",
+         "level": 5
+        },
+        {
+         "slot": "Stock",
+         "name": "No Stock",
+         "level": 17
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "Mugi-X Wrap",
+         "level": 40
+        },
+        {
+         "slot": "Ammunition",
+         "name": "5.8x21mm Overpressured",
+         "level": 8
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 39
+        }
+       ],
+       "why": "Short barrel, no stock and aim grip: CODMunity's all-round Nyx.",
+       "pair": "Ghost, Blood Rush, Battle Hardened · Flash + Sticky · Portable Radar",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/x-58-nyx",
+        "date": "2026-11-06"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Barrel",
+         "name": "LX3-V 409mm",
+         "level": 44
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Fireline Grip",
+         "level": 19
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "BOK-980",
+         "level": 20
+        },
+        {
+         "slot": "Laser",
+         "name": "XRK Clutch-LS",
+         "level": 38
+        },
+        {
+         "slot": "Stock",
+         "name": "No Stock",
+         "level": 17
+        }
+       ],
+       "why": "Long barrel and angled grip for range and recoil; the most range-oriented published Nyx build.",
+       "pair": "Ghost, Fast Hands, Battle Hardened · Flash + Frag · Trophy System",
+       "source": {
+        "name": "LFCarry",
+        "url": "https://lfcarry.com/guides/mw4-best-smg",
+        "date": "2026-11-21"
+       }
+      }
+     ]
     },
     {
      "id": "w-wz-55-striga",
@@ -2224,7 +3800,7 @@
       {
        "id": "wz-55-striga-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 50 Hipfire Kills against Players\n\n**DMZ:** 100 Hipfire Kills against Enemies",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 50 Hipfire Kills against Players\n\n**DMZ:** 100 Hipfire Kills against Enemies",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -2236,7 +3812,122 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint on Shipment or Kill Block.** Rush the hill, SMGs level fastest up close."
+     "tip": "**Hardpoint on Shipment or Kill Block.** Rush the hill, SMGs level fastest up close.",
+     "tier": "A",
+     "role": "Highest-damage, very accurate SMG with a pre-fire delay; the akimbo Rampage Apex is its best form.",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Barrel",
+         "name": "DS 9x18 Pro",
+         "level": 44
+        },
+        {
+         "slot": "Muzzle",
+         "name": "330TC2 Gridlock",
+         "level": 28
+        },
+        {
+         "slot": "Magazine",
+         "name": "50 Round Drum Mag",
+         "level": 49
+        },
+        {
+         "slot": "Ammunition",
+         "name": "9mm Makarov Overpressured",
+         "level": 9
+        },
+        {
+         "slot": "Laser",
+         "name": "QFL-S4.5",
+         "level": 45
+        },
+        {
+         "slot": "Apex",
+         "name": "Wz.55 Striga Rampage",
+         "level": 60
+        }
+       ],
+       "why": "Ace's akimbo Rampage build, his preferred way to run it: overpressured rounds stack flinch, light barrel for hip-fire strafing.",
+       "pair": "Quick Fix, Blood Rush, Battle Hardened (Ninja for flanking) · Flash + Frag · Portable Radar",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=yqmP0Qay9YQ&t=491s",
+        "date": "2026-11-17"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Barrel",
+         "name": "Ballistarc Dreadline 80",
+         "level": 26
+        },
+        {
+         "slot": "Muzzle",
+         "name": "330TC2 Gridlock",
+         "level": 28
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 7
+        },
+        {
+         "slot": "Magazine",
+         "name": "35 Round Mag",
+         "level": 10
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "Striga Wood Grip",
+         "level": 4
+        }
+       ],
+       "why": "Ace's balanced stealth build: heavy barrel adds velocity and unlocks the underbarrel; the silencer keeps the iron sight clear.",
+       "pair": "Ghost, Blood Rush, Battle Hardened · Flash + Sticky · Portable Radar",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=yqmP0Qay9YQ&t=374s",
+        "date": "2026-11-17"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Barrel",
+         "name": "Ballistarc Dreadline 80",
+         "level": 26
+        },
+        {
+         "slot": "Magazine",
+         "name": "35 Round Mag",
+         "level": 10
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "Striga Wood Grip",
+         "level": 4
+        },
+        {
+         "slot": "Stock",
+         "name": "Wire Stock",
+         "level": 52
+        }
+       ],
+       "why": "Ace's accuracy build: almost no recoil, leaning into the Striga's accuracy. He adds a mini reflex optic he doesn't name (5th slot).",
+       "pair": "Ghost, Fast Hands, Battle Hardened · Flash + Frag · Trophy System",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=yqmP0Qay9YQ&t=437s",
+        "date": "2026-11-17"
+       }
+      }
+     ]
     },
     {
      "id": "w-ppsh-41",
@@ -2409,7 +4100,7 @@
       {
        "id": "ppsh-41-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 50 Hipfire Kills against Players\n\n**DMZ:** 100 Hipfire Kills against Enemies",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 50 Hipfire Kills against Players\n\n**DMZ:** 100 Hipfire Kills against Enemies",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -2421,7 +4112,422 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint on Shipment or Kill Block.** Rush the hill, SMGs level fastest up close."
+     "tip": "**Hardpoint on Shipment or Kill Block.** Rush the hill, SMGs level fastest up close.",
+     "tier": "A",
+     "role": "High-capacity, high-fire-rate SMG; a top-tier close-range pick.",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Barrel",
+         "name": "Hanbit Chimmuk-INTR",
+         "level": 5
+        },
+        {
+         "slot": "Laser",
+         "name": "Schlager Visiv-5",
+         "level": 4
+        },
+        {
+         "slot": "Stock",
+         "name": "Hanbit Janggun-H9",
+         "level": 25
+        },
+        {
+         "slot": "Ammunition",
+         "name": "7.62 Tokarev Overpressured",
+         "level": 9
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 2
+        }
+       ],
+       "why": "Silenced barrel, assault stock and bright laser for fast close fights.",
+       "pair": "Quick Fix, Blood Rush, Battle Hardened (Ninja for flanking) · Flash + Frag · Portable Radar",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/ppsh-41",
+        "date": "2026-11-07"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "Haebang BAM70",
+         "level": 37
+        },
+        {
+         "slot": "Barrel",
+         "name": "Hanbit RDR-Tiger 50",
+         "level": 33
+        },
+        {
+         "slot": "Stock",
+         "name": "Hanbit Janggun-H9",
+         "level": 25
+        },
+        {
+         "slot": "Ammunition",
+         "name": "7.62 Tokarev Overpressured",
+         "level": 9
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 2
+        }
+       ],
+       "why": "Light silencer and heavy barrel for range, angled short grip for sway.",
+       "pair": "Ghost, Blood Rush, Battle Hardened · Flash + Sticky · Portable Radar",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/ppsh-41",
+        "date": "2026-11-06"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "FTAC Silent Recon",
+         "level": 12
+        },
+        {
+         "slot": "Barrel",
+         "name": "Hanbit RDR-Tiger 50-XL",
+         "level": 15
+        },
+        {
+         "slot": "Magazine",
+         "name": "53 Round Mag",
+         "level": 3
+        },
+        {
+         "slot": "Laser",
+         "name": "Schlager Visiv-5",
+         "level": 4
+        },
+        {
+         "slot": "Ammunition",
+         "name": "7.62 Tokarev Frangible",
+         "level": 28
+        }
+       ],
+       "why": "VGC's range build: heavy silencer, extra-long barrel and 53-round mag for sustained mid-range fire.",
+       "pair": "Ghost, Fast Hands, Battle Hardened · Flash + Frag · Trophy System",
+       "source": {
+        "name": "Video Games Chronicle",
+        "url": "https://www.videogameschronicle.com/guide/cod-mw4-multiplayer-best-meta-ppsh-41-build",
+        "date": "2026-11-03"
+       }
+      }
+     ]
+    },
+    {
+     "id": "w-csg-35",
+     "title": "CSG-35 (SMG)",
+     "class": "SMG",
+     "image": "https://assets.codmunity.gg/optimized/mw4_csg-35_icon_codmunity.webp?size=440x160&quality=90&format=webp",
+     "note": "Max weapon level 42",
+     "items": [
+      {
+       "id": "csg-35-mil-1",
+       "title": "Shed",
+       "detail": "Reach weapon level 8.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo1_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "csg-35-mil-2",
+       "title": "Grazer",
+       "detail": "Reach weapon level 10.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo2_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "csg-35-mil-3",
+       "title": "Ice Storm",
+       "detail": "Reach weapon level 14.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo3_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "csg-35-mil-4",
+       "title": "Dapple Cast",
+       "detail": "Reach weapon level 17.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo4_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "csg-35-mil-5",
+       "title": "Indexed",
+       "detail": "Reach weapon level 19.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo5_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "csg-35-mil-6",
+       "title": "Groundcover",
+       "detail": "Reach weapon level 23.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo6_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "csg-35-mil-7",
+       "title": "Mosswood",
+       "detail": "Reach weapon level 27.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo7_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "csg-35-mil-8",
+       "title": "Mausoleum",
+       "detail": "Reach weapon level 29.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo8_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "csg-35-sp-1",
+       "title": "Polyhedron",
+       "detail": "**Multiplayer:** 3 Player Kills without Dying 20 times\n\n**DMZ:** 3 Enemy Kills without taking Damage 30 times",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "special"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/polyhedron_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder",
+       "tip": "Shoot House, Hardpoint. Play slower than on Shipment: get the kills, then back off."
+      },
+      {
+       "id": "csg-35-sp-2",
+       "title": "Rind",
+       "detail": "**Multiplayer:** 50 Player Kills using a Silencer\n\n**DMZ:** 125 Enemy Kills using a Silencer",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "special"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/rind_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder",
+       "tip": "Shipment, any mode. Just fit a suppressor."
+      },
+      {
+       "id": "csg-35-sp-3",
+       "title": "Black Grip",
+       "detail": "**Multiplayer:** 50 Player Kills while Moving\n\n**DMZ:** 100 Enemy Kills while Moving",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "special"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/blackgrip_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder",
+       "tip": "Shipment. Keep strafing or sliding while you fire."
+      },
+      {
+       "id": "csg-35-gold",
+       "title": "Gold",
+       "detail": "First unlock this weapon's 3 special camos.\n\n**Multiplayer:** 15 Player Kills in a single match\n\n**DMZ:** 100 Enemy Kills in a single match in DMZ",
+       "priority": 2,
+       "type": "check",
+       "tags": [
+        "mastery"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/CODMunity_HD_Gold_lowwm.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder",
+       "tip": "Shipment, Hardpoint or Kill Confirmed. One full match is enough."
+      },
+      {
+       "id": "csg-35-platinum",
+       "title": "Platinum",
+       "detail": "First get Gold on 5 SMGs (launch count; whether the CSG-35 makes it 6 is not confirmed, check in game).\n\n**Multiplayer:** 25 Player Kills from Behind\n\n**DMZ:** 75 Enemy Kills from Behind",
+       "priority": 3,
+       "type": "check",
+       "tags": [
+        "mastery"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/CODMunity_HD_Platinium_lowwm.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder",
+       "tip": "Shipment, Hardpoint. Enemies face the hill: run the outside lane and come in behind them."
+      },
+      {
+       "id": "csg-35-harmonic",
+       "title": "Harmonic Break",
+       "detail": "First get Platinum on 33 weapons (37 exist now; whether the new weapons count is not confirmed, check in game).\n\n**Multiplayer:** 50 Hipfire Kills against Players\n\n**DMZ:** 100 Hipfire Kills against Enemies",
+       "priority": 3,
+       "type": "check",
+       "tags": [
+        "mastery"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/CODMunity_HD_Harmonic-Break_lowwm.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder",
+       "tip": "Shipment. Fit a laser, do not aim, and fight at container corners."
+      }
+     ],
+     "help": "weapon-xp",
+     "tip": "**Hardpoint on Shipment or Kill Block.** Rush the hill, SMGs level fastest up close.",
+     "tier": "C",
+     "role": "Season 1 SMG (FMG-9 style) with a very fast TTK and great hip fire; body multipliers removed Dec 2.",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "EXP Forage-Tac",
+         "level": 41
+        },
+        {
+         "slot": "Guard",
+         "name": "TA Ration-424",
+         "level": 19
+        },
+        {
+         "slot": "Magazine",
+         "name": "40 Round Mag",
+         "level": 17
+        },
+        {
+         "slot": "Stock",
+         "name": "RASH-90 Heavy Stock",
+         "level": 14
+        },
+        {
+         "slot": "Laser",
+         "name": "SZ Gen.6 PEQ",
+         "level": 7
+        }
+       ],
+       "why": "Ace's aggressive stealth build: 88 ms sprint-out and excellent hip fire; stay in close quarters.",
+       "pair": "Quick Fix, Blood Rush, Battle Hardened (Ninja for flanking) · Flash + Frag · Portable Radar",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=6AAxkfRFzPw&t=404s",
+        "date": "2026-11-12"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "EXP Forage-Tac",
+         "level": 41
+        },
+        {
+         "slot": "Stock",
+         "name": "RASH-90 Heavy Stock",
+         "level": 14
+        },
+        {
+         "slot": "Ammunition",
+         "name": "9mm Parabellum Overpressured",
+         "level": 6
+        },
+        {
+         "slot": "Magazine",
+         "name": "40 Round Mag",
+         "level": 17
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "CQC Stop",
+         "level": 28
+        }
+       ],
+       "why": "Tactical silencer, heavy stock, overpressured rounds and the ergonomic foregrip; CODMunity updated it on Dec 3 after the buff.",
+       "pair": "Ghost, Blood Rush, Battle Hardened · Flash + Sticky · Portable Radar",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/csg-35",
+        "date": "2026-12-03"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Guard",
+         "name": "TA Operator-6",
+         "level": 31
+        },
+        {
+         "slot": "Muzzle",
+         "name": "NIL-RISE 90 Comp",
+         "level": 16
+        },
+        {
+         "slot": "Magazine",
+         "name": "40 Round Mag",
+         "level": 17
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "Sakin Contour-7",
+         "level": 20
+        },
+        {
+         "slot": "Stock",
+         "name": "RASH-90 Heavy Stock",
+         "level": 14
+        }
+       ],
+       "why": "Ace's thermal accuracy build: the tactical guard gives a free thermal sight plus accuracy; can outgun ARs at mid-long range if you stay on target. 252 ms ADS.",
+       "pair": "Ghost, Fast Hands, Battle Hardened · Flash + Frag · Trophy System",
+       "source": {
+        "name": "Exclusive Ace",
+        "url": "https://www.youtube.com/watch?v=6AAxkfRFzPw&t=460s",
+        "date": "2026-11-12"
+       }
+      }
+     ]
     },
     {
      "id": "w-rezi-12",
@@ -2594,7 +4700,7 @@
       {
        "id": "rezi-12-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 2 Player Kills without Reloading 25 times\n\n**DMZ:** 2 Enemy Kills without Reloading 50 times",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 2 Player Kills without Reloading 25 times\n\n**DMZ:** 2 Enemy Kills without Reloading 50 times",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -2606,7 +4712,132 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint on Shipment.** Hold a container corner next to the hill."
+     "tip": "**Hardpoint on Shipment.** Hold a container corner next to the hill.",
+     "tier": "C",
+     "role": "Most reliable pump shotgun; damage ranges buffed again Dec 2 (Enforcer Apex too).",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "FTAC LTS-707",
+         "level": 45
+        },
+        {
+         "slot": "Barrel",
+         "name": "Haebang 635R-7",
+         "level": 26
+        },
+        {
+         "slot": "Laser",
+         "name": "Schlager Visiv-5",
+         "level": 5
+        },
+        {
+         "slot": "Stock",
+         "name": "No Stock",
+         "level": 18
+        },
+        {
+         "slot": "Guard",
+         "name": "Demo Service-12G",
+         "level": 60
+        },
+        {
+         "slot": "Apex",
+         "name": "Rezi 12 Enforcer",
+         "level": 60
+        }
+       ],
+       "why": "Long barrel, no stock and light guard with the Enforcer Apex: CODMunity's close-range Rezi.",
+       "pair": "Quick Fix, Blood Rush, Battle Hardened (Ninja on small maps) · Flash + Frag · Portable Radar",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/rezi-12",
+        "date": "2026-11-07"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "FTAC LTS-707",
+         "level": 45
+        },
+        {
+         "slot": "Bolt",
+         "name": "XRK Quad-80",
+         "level": 49
+        },
+        {
+         "slot": "Stock",
+         "name": "ZLR Tac12 Pro",
+         "level": 34
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "XRK Bygone-39",
+         "level": 51
+        },
+        {
+         "slot": "Guard",
+         "name": "Demo Service-12G",
+         "level": 60
+        },
+        {
+         "slot": "Apex",
+         "name": "Rezi 12 Enforcer",
+         "level": 60
+        }
+       ],
+       "why": "Speed bolt and tactical stock with the Enforcer Apex for a quicker follow-up.",
+       "pair": "Quick Fix, Blood Rush, Battle Hardened (Ninja on small maps) · Flash + Frag · Portable Radar",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/rezi-12",
+        "date": "2026-11-06"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Barrel",
+         "name": "ZLR Rogue 90 25\"",
+         "level": 6
+        },
+        {
+         "slot": "Laser",
+         "name": "Pulse-MW Laser",
+         "level": 48
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "Mire-50 Tac Grip",
+         "level": 57
+        },
+        {
+         "slot": "Bolt",
+         "name": "U12G Match 9",
+         "level": 8
+        },
+        {
+         "slot": "Ammunition",
+         "name": "12 Gauge Slug",
+         "level": 10
+        }
+       ],
+       "why": "Slug build (12 Gauge Slug ammo, long barrel): turns it into a one-shot-headshot mid-range tool. Viable only if you can aim; a shotgun at long range is still a compromise.",
+       "pair": "Quick Fix, Blood Rush, Battle Hardened (Ninja on small maps) · Flash + Frag · Portable Radar",
+       "source": {
+        "name": "Gfinity Esports",
+        "url": "https://www.gfinityesports.com/article/call-of-duty-mw4-best-rezi-12-loadout",
+        "date": "2026-10-28"
+       }
+      }
+     ]
     },
     {
      "id": "w-warlord",
@@ -2779,7 +5010,7 @@
       {
        "id": "warlord-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 2 Player Kills without Reloading 25 times\n\n**DMZ:** 2 Enemy Kills without Reloading 50 times",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 2 Player Kills without Reloading 25 times\n\n**DMZ:** 2 Enemy Kills without Reloading 50 times",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -2791,7 +5022,442 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint on Shipment.** Hold a container corner next to the hill."
+     "tip": "**Hardpoint on Shipment.** Hold a container corner next to the hill.",
+     "tier": "C",
+     "role": "Semi-auto shotgun; minor damage-range buffs Dec 2.",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "Mugi Kalnal-T 12G",
+         "level": 46
+        },
+        {
+         "slot": "Barrel",
+         "name": "NK Gangta-12G",
+         "level": 40
+        },
+        {
+         "slot": "Bolt",
+         "name": "L-Strike Bolt",
+         "level": 31
+        },
+        {
+         "slot": "Stock",
+         "name": "Mugi Tac-717 Stock",
+         "level": 31
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "DV3-Sinsok Grip",
+         "level": 8
+        },
+        {
+         "slot": "Apex",
+         "name": "Warlord Lumen",
+         "level": 59
+        }
+       ],
+       "why": "Tactical silencer, long barrel, light bolt and Lumen Apex. CODMunity uses the same build for close and versatile.",
+       "pair": "Quick Fix, Blood Rush, Battle Hardened (Ninja on small maps) · Flash + Frag · Portable Radar",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/warlord",
+        "date": "2026-11-10"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "Mugi Kalnal-T 12G",
+         "level": 46
+        },
+        {
+         "slot": "Barrel",
+         "name": "NK Gangta-12G",
+         "level": 40
+        },
+        {
+         "slot": "Bolt",
+         "name": "L-Strike Bolt",
+         "level": 31
+        },
+        {
+         "slot": "Stock",
+         "name": "Mugi Tac-717 Stock",
+         "level": 31
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "DV3-Sinsok Grip",
+         "level": 8
+        },
+        {
+         "slot": "Apex",
+         "name": "Warlord Lumen",
+         "level": 59
+        }
+       ],
+       "why": "Same as the short build: CODMunity lists one Warlord build for both.",
+       "pair": "Quick Fix, Blood Rush, Battle Hardened (Ninja on small maps) · Flash + Frag · Portable Radar",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/warlord",
+        "date": "2026-10-25"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "WX-600 Choke",
+         "level": 44
+        },
+        {
+         "slot": "Barrel",
+         "name": "NK Gangta-12G",
+         "level": 40
+        },
+        {
+         "slot": "Bolt",
+         "name": "L-Strike Bolt",
+         "level": 31
+        },
+        {
+         "slot": "Stock",
+         "name": "Mugi D40 Stock",
+         "level": 5
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "DV3-Sinsok Grip",
+         "level": 8
+        },
+        {
+         "slot": "Apex",
+         "name": "Warlord Lumen",
+         "level": 59
+        }
+       ],
+       "why": "Choke + long barrel to tighten the spread: the most range a Warlord gets. Still a shotgun: barely viable past mid range.",
+       "pair": "Quick Fix, Blood Rush, Battle Hardened (Ninja on small maps) · Flash + Frag · Portable Radar",
+       "source": {
+        "name": "Dexerto (MW4 wiki)",
+        "url": "https://www.dexerto.com/wikis/modern-warfare-4/weapons/shotguns/warlord/",
+        "date": "2026-11-09"
+       }
+      }
+     ]
+    },
+    {
+     "id": "w-jak-12",
+     "title": "JAK 12 (Shotgun)",
+     "class": "Shotgun",
+     "image": "https://assets.codmunity.gg/optimized/mw4_jak-12_icon_codmunity.webp?size=440x160&quality=90&format=webp",
+     "note": "Max weapon level 60",
+     "items": [
+      {
+       "id": "jak-12-mil-1",
+       "title": "Shed",
+       "detail": "Reach weapon level 10.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo1_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "jak-12-mil-2",
+       "title": "Grazer",
+       "detail": "Reach weapon level 17.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo2_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "jak-12-mil-3",
+       "title": "Ice Storm",
+       "detail": "Reach weapon level 24.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo3_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "jak-12-mil-4",
+       "title": "Dapple Cast",
+       "detail": "Reach weapon level 31.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo4_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "jak-12-mil-5",
+       "title": "Indexed",
+       "detail": "Reach weapon level 38.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo5_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "jak-12-mil-6",
+       "title": "Groundcover",
+       "detail": "Reach weapon level 44.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo6_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "jak-12-mil-7",
+       "title": "Mosswood",
+       "detail": "Reach weapon level 51.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo7_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "jak-12-mil-8",
+       "title": "Mausoleum",
+       "detail": "Reach weapon level 57.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo8_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "jak-12-sp-1",
+       "title": "Landfall",
+       "detail": "**Multiplayer:** 20 Player Kills while Jumping\n\n**DMZ:** 75 Enemy Kills while Jumping",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "special"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/landfall_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder",
+       "tip": "Shipment. Jump round a container corner and shoot while in the air."
+      },
+      {
+       "id": "jak-12-sp-2",
+       "title": "High Woods",
+       "detail": "**Multiplayer:** 30 Kills while Not Moving against Players\n\n**DMZ:** 150 Kills while Not Moving against Enemies",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "special"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/highwoods_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder",
+       "tip": "Shoot House. Hold still at a lane corner and let them come to you: stop strafing before you fire."
+      },
+      {
+       "id": "jak-12-sp-3",
+       "title": "Lowtac",
+       "detail": "**Multiplayer:** 50 Player Kills while Sliding\n\n**DMZ:** Not published yet: check in game.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "special"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/lowtac_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder",
+       "tip": "Shipment. Sprint at a container corner, slide round it and fire during the slide."
+      },
+      {
+       "id": "jak-12-gold",
+       "title": "Gold",
+       "detail": "First unlock this weapon's 3 special camos.\n\n**Multiplayer:** 15 Player Kills in a single match\n\n**DMZ:** 100 Enemy Kills in a single match in DMZ",
+       "priority": 2,
+       "type": "check",
+       "tags": [
+        "mastery"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/CODMunity_HD_Gold_lowwm.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder",
+       "tip": "Shipment, Hardpoint or Kill Confirmed. One full match is enough."
+      },
+      {
+       "id": "jak-12-platinum",
+       "title": "Platinum",
+       "detail": "First get Gold on the shotguns: 2 at launch, the JAK 12 may make it 3 (not confirmed, check in game).\n\n**Multiplayer:** 50 Hipfire Kills against Players\n\n**DMZ:** 125 Hipfire Kills against Enemies",
+       "priority": 3,
+       "type": "check",
+       "tags": [
+        "mastery"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/CODMunity_HD_Platinium_lowwm.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder",
+       "tip": "Shipment. Fit a laser, do not aim, and fight at container corners."
+      },
+      {
+       "id": "jak-12-harmonic",
+       "title": "Harmonic Break",
+       "detail": "First get Platinum on 33 weapons (37 exist now; whether the new weapons count is not confirmed, check in game).\n\n**Multiplayer:** 2 Player Kills without Reloading 25 times\n\n**DMZ:** 2 Enemy Kills without Reloading 50 times",
+       "priority": 3,
+       "type": "check",
+       "tags": [
+        "mastery"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/CODMunity_HD_Harmonic-Break_lowwm.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder",
+       "tip": "Shipment. Biggest magazine you have, and do not touch reload between kills."
+      }
+     ],
+     "help": "weapon-xp",
+     "tip": "**Hardpoint on Shipment.** Hold a container corner next to the hill.",
+     "tier": "A",
+     "role": "New Dec 2: first full-auto shotgun, built for room clearing; Apex adds heavy artillery.",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "EXP Firelite 12",
+         "level": 53
+        },
+        {
+         "slot": "Barrel",
+         "name": "XRK Rev-1200",
+         "level": 14
+        },
+        {
+         "slot": "Laser",
+         "name": "QFL-S4.5",
+         "level": 18
+        },
+        {
+         "slot": "Magazine",
+         "name": "30 Round Drum",
+         "level": 35
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "Mire-50 Tac Grip",
+         "level": 20
+        }
+       ],
+       "why": "Heavy silencer, long barrel, bright hip laser and 30-round drum for sustained fire.",
+       "pair": "Quick Fix, Blood Rush, Battle Hardened (Ninja on small maps) · Flash + Frag · Portable Radar",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/jak-12",
+        "date": "2026-12-04"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "FTAC LTS-707",
+         "level": 5
+        },
+        {
+         "slot": "Barrel",
+         "name": "Crestline-54 MKV",
+         "level": 41
+        },
+        {
+         "slot": "Stock",
+         "name": "LT-JK12 Sleeve",
+         "level": 48
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "JAK Stonegrip",
+         "level": 54
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 8
+        },
+        {
+         "slot": "Apex",
+         "name": "JAK Barrage",
+         "level": 60
+        }
+       ],
+       "why": "CODMunity's JAK Barrage Apex build (light silencer, short barrel, tactical stock). Only build source so far; the gun is two days old.",
+       "pair": "Quick Fix, Blood Rush, Battle Hardened (Ninja on small maps) · Flash + Frag · Portable Radar",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/jak-12",
+        "date": "2026-12-04"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "EXP Firelite 12",
+         "level": 53
+        },
+        {
+         "slot": "Barrel",
+         "name": "XRK Rev-1200",
+         "level": 14
+        },
+        {
+         "slot": "Laser",
+         "name": "QFL-S4.5",
+         "level": 18
+        },
+        {
+         "slot": "Magazine",
+         "name": "30 Round Drum",
+         "level": 35
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "Mire-50 Tac Grip",
+         "level": 20
+        }
+       ],
+       "why": "Same as the short build (CODMunity uses one build for both); the long barrel is the most range it gets. Not viable at long range.",
+       "pair": "Quick Fix, Blood Rush, Battle Hardened (Ninja on small maps) · Flash + Frag · Portable Radar",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/jak-12",
+        "date": "2026-12-04"
+       }
+      }
+     ]
     },
     {
      "id": "w-apoc-338",
@@ -2964,7 +5630,7 @@
       {
        "id": "apoc-338-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 2 Player Kills without releasing the trigger 25 times\n\n**DMZ:** 2 Enemy Kills without releasing the trigger 75 times",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 2 Player Kills without releasing the trigger 25 times\n\n**DMZ:** 2 Enemy Kills without releasing the trigger 75 times",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -2976,7 +5642,122 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint on Shipment.** Set up facing the hill and hold the trigger."
+     "tip": "**Hardpoint on Shipment.** Set up facing the hill and hold the trigger.",
+     "tier": "D",
+     "role": "Heavy .338 LMG for holding lanes; slow and low in the rankings.",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Optic",
+         "name": "Slimline Elite",
+         "level": 41
+        },
+        {
+         "slot": "Barrel",
+         "name": "SA Trailpoint 16.3\"",
+         "level": 22
+        },
+        {
+         "slot": "Muzzle",
+         "name": "Bryson Bullhide 90",
+         "level": 31
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "SA Winder-5 Grip",
+         "level": 51
+        },
+        {
+         "slot": "Stock",
+         "name": "No Stock",
+         "level": 33
+        }
+       ],
+       "why": "GAMES.GG mobility alternative: short barrel, no stock and a mini reflex to make it movable. Viable only as a slow-push LMG.",
+       "pair": "Quick Fix, Blood Rush, Battle Hardened · Concussion + Frag · Portable Radar",
+       "source": {
+        "name": "GAMES.GG",
+        "url": "https://games.gg/call-of-duty-modern-warfare-4/guides/best-apoc-338-loadout-mw4/",
+        "date": "2026-10-30"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "TV Multical-77",
+         "level": 2
+        },
+        {
+         "slot": "Barrel",
+         "name": "SA Trident 24.5\"",
+         "level": 4
+        },
+        {
+         "slot": "Optic",
+         "name": "ZLR Type C",
+         "level": 20
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "EXP Dyna-3 Grip",
+         "level": 26
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "Bruen Renegade Grip",
+         "level": 8
+        }
+       ],
+       "why": "Heavy silencer, heavy barrel and two sway grips for a steady all-round LMG.",
+       "pair": "Quick Fix, Bomb Squad, Battle Hardened · Concussion + Frag · Trophy System (Munitions Box for long holds)",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/apoc-338",
+        "date": "2026-11-11"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Optic",
+         "name": "SZ Helios Holo",
+         "level": 6
+        },
+        {
+         "slot": "Barrel",
+         "name": "SA Trident 24.5\"",
+         "level": 4
+        },
+        {
+         "slot": "Muzzle",
+         "name": "Bryson Bullhide 90",
+         "level": 31
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "FSS TCB-1 Grip",
+         "level": 7
+        },
+        {
+         "slot": "Laser",
+         "name": "SZ Gen.6 PEQ",
+         "level": 10
+        }
+       ],
+       "why": "GAMES.GG accuracy build: heavy barrel, vertical comp and holo for lane control.",
+       "pair": "Quick Fix, Bomb Squad, Battle Hardened · Concussion + Frag · Trophy System (Munitions Box for long holds)",
+       "source": {
+        "name": "GAMES.GG",
+        "url": "https://games.gg/call-of-duty-modern-warfare-4/guides/best-apoc-338-loadout-mw4/",
+        "date": "2026-10-30"
+       }
+      }
+     ]
     },
     {
      "id": "w-finn-lmg",
@@ -3149,7 +5930,7 @@
       {
        "id": "finn-lmg-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 2 Player Kills without releasing the trigger 25 times\n\n**DMZ:** 2 Enemy Kills without releasing the trigger 75 times",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 2 Player Kills without releasing the trigger 25 times\n\n**DMZ:** 2 Enemy Kills without releasing the trigger 75 times",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -3161,7 +5942,124 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint on Shipment.** Set up facing the hill and hold the trigger."
+     "tip": "**Hardpoint on Shipment.** Set up facing the hill and hold the trigger.",
+     "tier": "C",
+     "role": "Accurate LMG; its Adverse Apex got a huge Dec 2 buff (guaranteed 4-shot, 182 ms TTK).",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "EXP V-TAC Suppressor"
+        },
+        {
+         "slot": "Barrel",
+         "name": "TA N-VCX 18\"",
+         "level": 49
+        },
+        {
+         "slot": "Laser",
+         "name": "SZ Gen.6 PEQ",
+         "level": 50
+        },
+        {
+         "slot": "Stock",
+         "name": "ChainSAW Grip"
+        },
+        {
+         "slot": "Ammunition",
+         "name": "5.56 NATO Overpressured",
+         "level": 56
+        },
+        {
+         "slot": "Apex",
+         "name": "FiNN Adverse",
+         "level": 59
+        }
+       ],
+       "why": "FiNN Adverse Apex build: after the Dec 2 buff it kills in 182 ms, among the fastest in the game. Build dated Nov 11, before the buff; the attachments still apply.",
+       "pair": "Quick Fix, Blood Rush, Battle Hardened · Concussion + Frag · Portable Radar",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/finn-lmg",
+        "date": "2026-11-11"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "EXP V-TAC Suppressor"
+        },
+        {
+         "slot": "Laser",
+         "name": "SZ Gen.6 PEQ",
+         "level": 50
+        },
+        {
+         "slot": "Stock",
+         "name": "EXP Bulldog-9",
+         "level": 55
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "FTAC R7 Wrap",
+         "level": 44
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "Bruen Renegade Grip",
+         "level": 51
+        }
+       ],
+       "why": "Suppressor, heavy stock, sniper grip and angled grip: CODMunity's all-round FiNN.",
+       "pair": "Quick Fix, Bomb Squad, Battle Hardened · Concussion + Frag · Trophy System (Munitions Box for long holds)",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/finn-lmg",
+        "date": "2026-11-21"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "XRK Mil-Tac Suppressor",
+         "level": 40
+        },
+        {
+         "slot": "Barrel",
+         "name": "TA Sustain-99 20\"",
+         "level": 33
+        },
+        {
+         "slot": "Optic",
+         "name": "SZ Lonewolf Holo",
+         "level": 53
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "XRK Singularity-13",
+         "level": 8
+        },
+        {
+         "slot": "Magazine",
+         "name": "75 Round Box Mag",
+         "level": 38
+        }
+       ],
+       "why": "Dexerto build: long barrel, holo and 75-round box for lane control.",
+       "pair": "Quick Fix, Bomb Squad, Battle Hardened · Concussion + Frag · Trophy System (Munitions Box for long holds)",
+       "source": {
+        "name": "Dexerto",
+        "url": "https://www.dexerto.com/wikis/modern-warfare-4/lmg-tier-list/",
+        "date": "2026-11-09"
+       }
+      }
+     ]
     },
     {
      "id": "w-type-73",
@@ -3334,7 +6232,7 @@
       {
        "id": "type-73-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 2 Player Kills without releasing the trigger 25 times\n\n**DMZ:** 2 Enemy Kills without releasing the trigger 75 times",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 2 Player Kills without releasing the trigger 25 times\n\n**DMZ:** 2 Enemy Kills without releasing the trigger 75 times",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -3346,7 +6244,133 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint on Shipment.** Set up facing the hill and hold the trigger."
+     "tip": "**Hardpoint on Shipment.** Set up facing the hill and hold the trigger.",
+     "tier": "B",
+     "role": "Hard-hitting 7.62 LMG; its Assault Apex (explosive 30-round top mag) was buffed Dec 2 to a 146 ms TTK.",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "Gauge-12 Mono",
+         "level": 43
+        },
+        {
+         "slot": "Laser",
+         "name": "Schlager Visiv-5",
+         "level": 27
+        },
+        {
+         "slot": "Optic",
+         "name": "SZ SRE-7",
+         "level": 23
+        },
+        {
+         "slot": "Stock",
+         "name": "No Stock",
+         "level": 2
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "Bruen Renegade Grip",
+         "level": 50
+        },
+        {
+         "slot": "Apex",
+         "name": "Type 73 Assault",
+         "level": 64
+        }
+       ],
+       "why": "Assault Apex with no stock: 3-shot kills up close after the Dec 2 buff. Updated Dec 3.",
+       "pair": "Quick Fix, Blood Rush, Battle Hardened · Concussion + Frag · Portable Radar",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/type-73",
+        "date": "2026-12-03"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "Gauge-12 Mono",
+         "level": 43
+        },
+        {
+         "slot": "Laser",
+         "name": "Schlager Visiv-5",
+         "level": 27
+        },
+        {
+         "slot": "Optic",
+         "name": "SZ SRE-7",
+         "level": 23
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "Assault-L9 Wood Grip",
+         "level": 51
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "Bruen Renegade Grip",
+         "level": 50
+        },
+        {
+         "slot": "Apex",
+         "name": "Type 73 Assault",
+         "level": 64
+        }
+       ],
+       "why": "Assault Apex with heavy silencer, reflex and two sway grips. Updated Dec 3.",
+       "pair": "Quick Fix, Bomb Squad, Battle Hardened · Concussion + Frag · Trophy System (Munitions Box for long holds)",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/type-73",
+        "date": "2026-12-03"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Optic",
+         "name": "SZ Helios Holo",
+         "level": 45
+        },
+        {
+         "slot": "Muzzle",
+         "name": "Gauge-12 Mono",
+         "level": 43
+        },
+        {
+         "slot": "Barrel",
+         "name": "Haebang ET-9D 772mm",
+         "level": 37
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "Assault-L5 Grip",
+         "level": 44
+        },
+        {
+         "slot": "Stock",
+         "name": "FTAC RZR0 Stock",
+         "level": 22
+        }
+       ],
+       "why": "Derived: CODMunity's long-range Type 73 build is a Warzone build (Nov 25); all five attachments exist on the MW4 gun and favour range and recoil. No MW4 multiplayer long build found.",
+       "pair": "Quick Fix, Bomb Squad, Battle Hardened · Concussion + Frag · Trophy System (Munitions Box for long holds)",
+       "source": {
+        "name": "CODMunity (Warzone long-range build, adapted)",
+        "url": "https://codmunity.gg/weapon/mw4/type-73",
+        "date": "2026-11-25"
+       },
+       "derived": true
+      }
+     ]
     },
     {
      "id": "w-mosin-nagant",
@@ -3519,7 +6543,7 @@
       {
        "id": "mosin-nagant-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 75 One Shot Kills against Players\n\n**DMZ:** 150 One Shot Kills against Enemies",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 75 One Shot Kills against Players\n\n**DMZ:** 150 One Shot Kills against Enemies",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -3531,7 +6555,122 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint on Shoot House**, or Shipment in Hardcore where one hit kills."
+     "tip": "**Hardpoint on Shoot House**, or Shipment in Hardcore where one hit kills.",
+     "tier": "A",
+     "role": "Best marksman rifle: one-shot body kills (now to ~41 m after the Dec 2 trim).",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "330TC2 Gridlock",
+         "level": 37
+        },
+        {
+         "slot": "Barrel",
+         "name": "Mosin K025 Barrel",
+         "level": 3
+        },
+        {
+         "slot": "Bolt",
+         "name": "TV-Light 7-Bolt",
+         "level": 57
+        },
+        {
+         "slot": "Stock",
+         "name": "No Stock",
+         "level": 49
+        },
+        {
+         "slot": "Optic",
+         "name": "Cronen R808",
+         "level": 9
+        }
+       ],
+       "why": "Dot Esports one-shot quickscope build: light bolt, no stock, 4x for fast ADS. Newest published Mosin build (Nov 26).",
+       "pair": "Ghost, Blood Rush, Battle Hardened · Flash + Sticky · Portable Radar",
+       "source": {
+        "name": "Dot Esports",
+        "url": "https://dotesports.com/call-of-duty/guides/best-mosin-nagant-loadout-mw4",
+        "date": "2026-11-26"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "330TC2 Gridlock",
+         "level": 37
+        },
+        {
+         "slot": "Barrel",
+         "name": "Mosin S762 Barrel",
+         "level": 60
+        },
+        {
+         "slot": "Bolt",
+         "name": "TV-Light 7-Bolt",
+         "level": 57
+        },
+        {
+         "slot": "Optic",
+         "name": "Cronen R808",
+         "level": 9
+        },
+        {
+         "slot": "Stock",
+         "name": "Lockwood Eagle Stock",
+         "level": 27
+        }
+       ],
+       "why": "Tactical silencer, short barrel, light bolt, 4x and assault stock: CODMunity's all-round Mosin.",
+       "pair": "Ghost, Fast Hands, Battle Hardened · Smoke + Sticky · Trophy System",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/mosin-nagant",
+        "date": "2026-11-20"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "FTAC Silent Recon",
+         "level": 34
+        },
+        {
+         "slot": "Barrel",
+         "name": "Mosin K025 Barrel",
+         "level": 3
+        },
+        {
+         "slot": "Bolt",
+         "name": "TV-Light 7-Bolt",
+         "level": 57
+        },
+        {
+         "slot": "Optic",
+         "name": "Cronen R808",
+         "level": 9
+        },
+        {
+         "slot": "Stock",
+         "name": "Usenko Shturm 76",
+         "level": 6
+        }
+       ],
+       "why": "Dexerto sniper-style build: long barrel, suppressor, 4x and tactical stock for longer lanes.",
+       "pair": "Ghost, Fast Hands, Battle Hardened · Smoke + Sticky · Trophy System",
+       "source": {
+        "name": "Dexerto",
+        "url": "https://www.dexerto.com/wikis/modern-warfare-4/marksman-rifle-tier-list/",
+        "date": "2026-11-09"
+       }
+      }
+     ]
     },
     {
      "id": "w-mar-9",
@@ -3704,7 +6843,7 @@
       {
        "id": "mar-9-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 75 One Shot Kills against Players\n\n**DMZ:** 150 One Shot Kills against Enemies",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 75 One Shot Kills against Players\n\n**DMZ:** 150 One Shot Kills against Enemies",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -3716,7 +6855,122 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint on Shoot House**, or Shipment in Hardcore where one hit kills."
+     "tip": "**Hardpoint on Shoot House**, or Shipment in Hardcore where one hit kills.",
+     "tier": "B",
+     "role": "Semi-auto marksman rifle; its MAR-9 Auto Apex (AR conversion) got a big range buff Dec 2 (4-shot to 41 m).",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "Meiko 30CAL-SP"
+        },
+        {
+         "slot": "Barrel",
+         "name": "Bruen Ironhide 76",
+         "level": 50
+        },
+        {
+         "slot": "Laser",
+         "name": "SZ Gen.6 PEQ"
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "Schlager PLM-S9",
+         "level": 9
+        },
+        {
+         "slot": "Magazine",
+         "name": "30 Round Mag"
+        },
+        {
+         "slot": "Apex",
+         "name": "MAR-9 Auto",
+         "level": 73
+        }
+       ],
+       "why": "MAR-9 Auto Apex with light silencer and short barrel. Updated Dec 3, after the buff.",
+       "pair": "Quick Fix, Blood Rush, Battle Hardened · Flash + Frag · Portable Radar",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/mar-9",
+        "date": "2026-12-03"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Barrel",
+         "name": "Bruen Reaper-X",
+         "level": 22
+        },
+        {
+         "slot": "Laser",
+         "name": "SZ Gen.6 PEQ"
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "Schlager PLM-S9",
+         "level": 9
+        },
+        {
+         "slot": "Magazine",
+         "name": "30 Round Mag"
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip"
+        },
+        {
+         "slot": "Apex",
+         "name": "MAR-9 Auto",
+         "level": 73
+        }
+       ],
+       "why": "MAR-9 Auto Apex with silenced barrel, aim grip and angled short grip. Updated Dec 3.",
+       "pair": "Ghost, Blood Rush, Battle Hardened (Ninja if you flank) · Flash + Frag · Trophy System",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/mar-9",
+        "date": "2026-12-03"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "EXP Undertow Gen. 2"
+        },
+        {
+         "slot": "Optic",
+         "name": "IOTA-D"
+        },
+        {
+         "slot": "Barrel",
+         "name": "LM Class 6 HBL",
+         "level": 8
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip"
+        },
+        {
+         "slot": "Laser",
+         "name": "SA Laz-500"
+        }
+       ],
+       "why": "esports.gg semi-auto marksman build: heavy silencer and heavy barrel for range. Names checked against the global attachment list only.",
+       "pair": "Ghost, Fast Hands, Battle Hardened · Smoke + Sticky · Trophy System",
+       "source": {
+        "name": "esports.gg",
+        "url": "https://esports.gg/guides/call-of-duty/best-mar-9-loadout-in-modern-warfare-4-multiplayer/",
+        "date": "2026-10-23"
+       }
+      }
+     ]
     },
     {
      "id": "w-oris-8-6",
@@ -3889,7 +7143,7 @@
       {
        "id": "oris-8-6-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 75 One Shot Kills against Players\n\n**DMZ:** 150 One Shot Kills against Enemies",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 75 One Shot Kills against Players\n\n**DMZ:** 150 One Shot Kills against Enemies",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -3901,7 +7155,122 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint on Shoot House**, or Shipment in Hardcore where one hit kills."
+     "tip": "**Hardpoint on Shoot House**, or Shipment in Hardcore where one hit kills.",
+     "tier": "B",
+     "role": "Aggressive bolt-action marksman rifle; one-shot body range cut to ~21.5 m on Dec 2.",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "EXP Undertow Gen. 2",
+         "level": 56
+        },
+        {
+         "slot": "Barrel",
+         "name": "EXP Crosstac 22\"",
+         "level": 37
+        },
+        {
+         "slot": "Laser",
+         "name": "Schlager Visiv-5",
+         "level": 8
+        },
+        {
+         "slot": "Stock",
+         "name": "No Stock",
+         "level": 3
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "Bruen R7-TC Grip",
+         "level": 30
+        }
+       ],
+       "why": "Dot Esports quickscope build: no stock, bright laser, long barrel for one-shot range.",
+       "pair": "Ghost, Blood Rush, Battle Hardened · Flash + Sticky · Portable Radar",
+       "source": {
+        "name": "Dot Esports",
+        "url": "https://dotesports.com/call-of-duty/news/best-oris-8-6-loadout-mw4",
+        "date": "2026-11-14"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "EXP Undertow Gen. 2",
+         "level": 56
+        },
+        {
+         "slot": "Optic",
+         "name": "Cronen R808",
+         "level": 12
+        },
+        {
+         "slot": "Stock",
+         "name": "SA Dynamo-90 Stock",
+         "level": 66
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "Bruen R7-TC Grip",
+         "level": 30
+        },
+        {
+         "slot": "Underbarrel",
+         "name": "FSS Tac90 Grip",
+         "level": 41
+        }
+       ],
+       "why": "Heavy silencer, 4x, heavy stock, sniper grip and angled short grip.",
+       "pair": "Ghost, Fast Hands, Battle Hardened · Smoke + Sticky · Trophy System",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/oris-8-6",
+        "date": "2026-11-06"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Barrel",
+         "name": "EXP Crosstac 22\"",
+         "level": 37
+        },
+        {
+         "slot": "Muzzle",
+         "name": "EXP Undertow Gen. 2",
+         "level": 56
+        },
+        {
+         "slot": "Stock",
+         "name": "No Stock",
+         "level": 3
+        },
+        {
+         "slot": "Laser",
+         "name": "Schlager Visiv-5",
+         "level": 8
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "Bruen R7-TC Grip",
+         "level": 30
+        }
+       ],
+       "why": "The Click GG build for longer-range maps (Nov 17). The Dec 2 nerf shortens its one-shot range, so expect more two-shot kills at range.",
+       "pair": "Ghost, Fast Hands, Battle Hardened · Smoke + Sticky · Trophy System",
+       "source": {
+        "name": "The Click GG",
+        "url": "https://www.theclick.gg/best-oris-8-6-loadout-mw4/",
+        "date": "2026-11-17"
+       }
+      }
+     ]
     },
     {
      "id": "w-astaroth-57",
@@ -4074,7 +7443,7 @@
       {
        "id": "astaroth-57-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 75 One Shot Kills against Players\n\n**DMZ:** 150 One Shot Kills against Enemies",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 75 One Shot Kills against Players\n\n**DMZ:** 150 One Shot Kills against Enemies",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -4086,7 +7455,122 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint on Shoot House**, watching the middle lane. Hardcore makes body shots kill."
+     "tip": "**Hardpoint on Shoot House**, watching the middle lane. Hardcore makes body shots kill.",
+     "tier": "C",
+     "role": "Heavy sniper; less popular than the KG-7.",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "FSS Moodkiller",
+         "level": 5
+        },
+        {
+         "slot": "Barrel",
+         "name": "FTAC Crosswind 30\"",
+         "level": 4
+        },
+        {
+         "slot": "Laser",
+         "name": "Schlager Visiv-5",
+         "level": 6
+        },
+        {
+         "slot": "Optic",
+         "name": "Schlager 7x",
+         "level": 9
+        },
+        {
+         "slot": "Stock",
+         "name": "Usenko V8-LKR",
+         "level": 3
+        }
+       ],
+       "why": "Quickscope build: bright laser and tactical stock for faster ADS. Snipers at short range are only viable for good quickscopers.",
+       "pair": "Ghost, Blood Rush, Battle Hardened · Flash + Sticky · Portable Radar",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/astaroth-57",
+        "date": "2026-11-07"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "FSS Moodkiller",
+         "level": 5
+        },
+        {
+         "slot": "Barrel",
+         "name": "FTAC Crosswind 30\"",
+         "level": 4
+        },
+        {
+         "slot": "Optic",
+         "name": "Schlager 7x",
+         "level": 9
+        },
+        {
+         "slot": "Stock",
+         "name": "Usenko V8-LKR",
+         "level": 3
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "FJX S-TAC Grip",
+         "level": 44
+        }
+       ],
+       "why": "GladiatorBoost meta build: light silencer, short barrel, 7x scope, tactical stock and sniper grip (Dexerto lists the same).",
+       "pair": "Overkill (SMG secondary), Blood Rush, Battle Hardened · Smoke + Sticky · Trophy System",
+       "source": {
+        "name": "GladiatorBoost",
+        "url": "https://gladiatorboost.com/news/best-astaroth-57-loadout-in-modern-warfare-4-meta-attachments-build/",
+        "date": "2026-10-29"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "FSS Moodkiller",
+         "level": 5
+        },
+        {
+         "slot": "Barrel",
+         "name": "FTAC Crosswind 30\"",
+         "level": 4
+        },
+        {
+         "slot": "Optic",
+         "name": "Schlager 7x",
+         "level": 9
+        },
+        {
+         "slot": "Stock",
+         "name": "Cronen Strand-BG Stock",
+         "level": 28
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "FJX S-TAC Grip",
+         "level": 44
+        }
+       ],
+       "why": "CODMunity sniper build: heavy stock instead of tactical for stability at range.",
+       "pair": "Ghost, Cold Blooded, Battle Hardened · Smoke + Sticky · Trophy System",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/astaroth-57",
+        "date": "2026-11-11"
+       }
+      }
+     ]
     },
     {
      "id": "w-signal-50",
@@ -4259,7 +7743,7 @@
       {
        "id": "signal-50-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 75 One Shot Kills against Players\n\n**DMZ:** 200 One Shot Kills against Enemies",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 75 One Shot Kills against Players\n\n**DMZ:** 200 One Shot Kills against Enemies",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -4271,7 +7755,122 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint on Shoot House**, watching the middle lane. Hardcore makes body shots kill."
+     "tip": "**Hardpoint on Shoot House**, watching the middle lane. Hardcore makes body shots kill.",
+     "tier": "A",
+     "role": "Fast-handling .50 sniper, strong for aggressive sniping.",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "FSS DES-Tac70",
+         "level": 13
+        },
+        {
+         "slot": "Laser",
+         "name": "XRK Clutch-LS",
+         "level": 40
+        },
+        {
+         "slot": "Optic",
+         "name": "Schlager 7x",
+         "level": 28
+        },
+        {
+         "slot": "Stock",
+         "name": "Cronen SN-Pad50",
+         "level": 27
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "EXP Trim-54F",
+         "level": 5
+        }
+       ],
+       "why": "Quickscope build: tactical silencer, 7x, tactical stock, skeleton grip and dim laser.",
+       "pair": "Ghost, Blood Rush, Battle Hardened · Flash + Sticky · Portable Radar",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/signal-50",
+        "date": "2026-11-07"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Barrel",
+         "name": "S50-SB Gen.2 22\"",
+         "level": 38
+        },
+        {
+         "slot": "Laser",
+         "name": "Schlager Visiv-5",
+         "level": 58
+        },
+        {
+         "slot": "Optic",
+         "name": "Cronen R808",
+         "level": 18
+        },
+        {
+         "slot": "Stock",
+         "name": "Cronen SN-Pad50",
+         "level": 27
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "GL Zero Drop 6",
+         "level": 63
+        }
+       ],
+       "why": "Dexerto build: short barrel with a 4x for mid-range lanes.",
+       "pair": "Overkill (SMG secondary), Blood Rush, Battle Hardened · Smoke + Sticky · Trophy System",
+       "source": {
+        "name": "Dexerto",
+        "url": "https://www.dexerto.com/wikis/modern-warfare-4/sniper-rifle-tier-list/",
+        "date": "2026-10-30"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "FSS DES-Tac70",
+         "level": 13
+        },
+        {
+         "slot": "Barrel",
+         "name": "S50-SB Gen.2 22\"",
+         "level": 38
+        },
+        {
+         "slot": "Optic",
+         "name": "Schlager 7x",
+         "level": 28
+        },
+        {
+         "slot": "Stock",
+         "name": "EXP T50-S Heavy",
+         "level": 9
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "GL Zero Drop 6",
+         "level": 63
+        }
+       ],
+       "why": "CODMunity sniper build: heavy stock and aim grip for stability with the 7x.",
+       "pair": "Ghost, Cold Blooded, Battle Hardened · Smoke + Sticky · Trophy System",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/signal-50",
+        "date": "2026-11-11"
+       }
+      }
+     ]
     },
     {
      "id": "w-kg-7-vulcan",
@@ -4444,7 +8043,7 @@
       {
        "id": "kg-7-vulcan-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 75 One Shot Kills against Players\n\n**DMZ:** 150 One Shot Kills against Enemies",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 75 One Shot Kills against Players\n\n**DMZ:** 150 One Shot Kills against Enemies",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -4456,7 +8055,132 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint on Shoot House**, watching the middle lane. Hardcore makes body shots kill."
+     "tip": "**Hardpoint on Shoot House**, watching the middle lane. Hardcore makes body shots kill.",
+     "tier": "S",
+     "role": "Best sniper in nearly every list; the Drillcharge Apex is standard.",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "Ivanov QR600",
+         "level": 64
+        },
+        {
+         "slot": "Barrel",
+         "name": "TT Baem 12\"",
+         "level": 5
+        },
+        {
+         "slot": "Bolt",
+         "name": "KT76 Light Bolt",
+         "level": 63
+        },
+        {
+         "slot": "Optic",
+         "name": "Schlager 7x",
+         "level": 19
+        },
+        {
+         "slot": "Stock",
+         "name": "TT G76-RP Stock",
+         "level": 47
+        },
+        {
+         "slot": "Apex",
+         "name": "KG-7 Drillcharge",
+         "level": 75
+        }
+       ],
+       "why": "Quickscope build: short barrel, light bolt, tactical stock, Drillcharge.",
+       "pair": "Ghost, Blood Rush, Battle Hardened · Flash + Sticky · Portable Radar",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/kg-7-vulcan",
+        "date": "2026-11-07"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Barrel",
+         "name": "Haebang Naseon v.5 26\"",
+         "level": 22
+        },
+        {
+         "slot": "Bolt",
+         "name": "KT76 Light Bolt",
+         "level": 63
+        },
+        {
+         "slot": "Laser",
+         "name": "Schlager Visiv-5",
+         "level": 7
+        },
+        {
+         "slot": "Comb",
+         "name": "Haebang YNC-45",
+         "level": 34
+        },
+        {
+         "slot": "Optic",
+         "name": "Corio D51 Scope",
+         "level": 25
+        }
+       ],
+       "why": "esports.gg build (Nov 25): light barrel, light bolt, tactical comb and marksman scope.",
+       "pair": "Overkill (SMG secondary), Blood Rush, Battle Hardened · Smoke + Sticky · Trophy System",
+       "source": {
+        "name": "esports.gg",
+        "url": "https://esports.gg/guides/call-of-duty/best-kg-7-vulcan-loadout-in-modern-warfare-4-multiplayer/",
+        "date": "2026-11-25"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "Ivanov QR600",
+         "level": 64
+        },
+        {
+         "slot": "Barrel",
+         "name": "TT Baem 12\"",
+         "level": 5
+        },
+        {
+         "slot": "Optic",
+         "name": "Schlager 7x",
+         "level": 19
+        },
+        {
+         "slot": "Stock",
+         "name": "Bruen KG-7 Mk. IV",
+         "level": 28
+        },
+        {
+         "slot": "Comb",
+         "name": "TT Type 40 Comb",
+         "level": 6
+        },
+        {
+         "slot": "Apex",
+         "name": "KG-7 Drillcharge",
+         "level": 75
+        }
+       ],
+       "why": "CODMunity sniper build (updated Dec 2): heavy stock and ergonomic comb for stability, Drillcharge Apex.",
+       "pair": "Ghost, Cold Blooded, Battle Hardened · Smoke + Sticky · Trophy System",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/kg-7-vulcan",
+        "date": "2026-12-02"
+       }
+      }
+     ]
     },
     {
      "id": "w-sang-9mm",
@@ -4629,7 +8353,7 @@
       {
        "id": "sang-9mm-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 40 Hipfire Kills against Players\n\n**DMZ:** 100 Hipfire Kills against Enemies",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 40 Hipfire Kills against Players\n\n**DMZ:** 100 Hipfire Kills against Enemies",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -4641,7 +8365,137 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint on Shipment**, with the pistol in your hands the whole match (drop the primary or use a launcher as primary)."
+     "tip": "**Hardpoint on Shipment**, with the pistol in your hands the whole match (drop the primary or use a launcher as primary).",
+     "tier": "C",
+     "role": "Light pistol secondary; semi-auto shot-queuing bug fixed Dec 2.",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "Expedite Drill L4",
+         "level": 23
+        },
+        {
+         "slot": "Barrel",
+         "name": "Hanbit SK Elite 9",
+         "level": 28
+        },
+        {
+         "slot": "Optic",
+         "name": "Z-Dot 9",
+         "level": 8
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "XRK M-Line Grip",
+         "level": 11
+        },
+        {
+         "slot": "Trigger Action",
+         "name": "SANG Highmatch",
+         "level": 9
+        },
+        {
+         "slot": "Apex",
+         "name": "Sang Breach",
+         "level": 38
+        }
+       ],
+       "why": "Light barrel, tactical grip and Breach Apex for snappy hip fire.",
+       "pair": "As a secondary: keep your primary class perks; Fast Hands helps the swap · Flash + Frag",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/sang-9mm",
+        "date": "2026-10-27"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "Expedite Drill L4",
+         "level": 23
+        },
+        {
+         "slot": "Optic",
+         "name": "Z-Dot 9",
+         "level": 8
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "SANG Wood Grip",
+         "level": 3
+        },
+        {
+         "slot": "Magazine",
+         "name": "17 Round Mag",
+         "level": 5
+        },
+        {
+         "slot": "Trigger Action",
+         "name": "SANG Insta-F Trigger",
+         "level": 27
+        },
+        {
+         "slot": "Apex",
+         "name": "Sang Breach",
+         "level": 38
+        }
+       ],
+       "why": "Mini reflex, aim grip, 17-round mag, hair trigger and Breach Apex.",
+       "pair": "As a secondary: keep your primary class perks; Fast Hands helps the swap · Flash + Frag",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/sang-9mm",
+        "date": "2026-11-06"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "FTAC Lonestar",
+         "level": 2
+        },
+        {
+         "slot": "Barrel",
+         "name": "TT CP-9mm Barrel",
+         "level": 6
+        },
+        {
+         "slot": "Optic",
+         "name": "Z-Dot 9",
+         "level": 8
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "XRK M-Line Grip",
+         "level": 11
+        },
+        {
+         "slot": "Magazine",
+         "name": "17 Round Mag",
+         "level": 5
+        },
+        {
+         "slot": "Apex",
+         "name": "Sang Breach",
+         "level": 38
+        }
+       ],
+       "why": "Dexerto build with the long barrel. A pistol at long range is a last resort.",
+       "pair": "As a secondary: keep your primary class perks; Fast Hands helps the swap · Flash + Frag",
+       "source": {
+        "name": "Dexerto (MW4 wiki)",
+        "url": "https://www.dexerto.com/wikis/modern-warfare-4/weapons/pistols/sang-9mm/",
+        "date": "2026-11-09"
+       }
+      }
+     ]
     },
     {
      "id": "w-50-gs",
@@ -4814,7 +8668,7 @@
       {
        "id": "50-gs-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 40 Hipfire Kills against Players\n\n**DMZ:** 100 Hipfire Kills against Enemies",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 40 Hipfire Kills against Players\n\n**DMZ:** 100 Hipfire Kills against Enemies",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -4826,7 +8680,130 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint on Shipment**, with the pistol in your hands the whole match (drop the primary or use a launcher as primary)."
+     "tip": "**Hardpoint on Shipment**, with the pistol in your hands the whole match (drop the primary or use a launcher as primary).",
+     "tier": "D",
+     "role": "Hand-cannon secondary with big damage per shot.",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "FTAC HVY-S50",
+         "level": 33
+        },
+        {
+         "slot": "Laser",
+         "name": "XT-100",
+         "level": 12
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "TT Iron Guard Kit"
+        },
+        {
+         "slot": "Ammunition",
+         "name": ".50 Pistol Overpressured",
+         "level": 31
+        },
+        {
+         "slot": "Magazine",
+         "name": "25 Round Drum Mag",
+         "level": 37
+        },
+        {
+         "slot": "Apex",
+         "name": "GS Magna",
+         "level": 50
+        }
+       ],
+       "why": "Heavy silencer, flashlight, overpressured rounds, 25-round drum and the GS Magna Apex.",
+       "pair": "As a secondary: keep your primary class perks; Fast Hands helps the swap · Flash + Frag",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/50-gs",
+        "date": "2026-11-11"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "FTAC HVY-S50",
+         "level": 33
+        },
+        {
+         "slot": "Laser",
+         "name": "XT-100",
+         "level": 12
+        },
+        {
+         "slot": "Optic",
+         "name": "FJX 708 PRO",
+         "level": 30
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "TT Iron Guard Kit"
+        },
+        {
+         "slot": "Trigger Action",
+         "name": "Corio Lightning N6",
+         "level": 41
+        }
+       ],
+       "why": "Heavy silencer, reflex and hair trigger for quick follow-ups.",
+       "pair": "As a secondary: keep your primary class perks; Fast Hands helps the swap · Flash + Frag",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/50-gs",
+        "date": "2026-11-11"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "ZLR Igni P5",
+         "level": 27
+        },
+        {
+         "slot": "Barrel",
+         "name": "Matuzek Monarch",
+         "level": 29
+        },
+        {
+         "slot": "Laser",
+         "name": "GW 700-V",
+         "level": 36
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "Bruen Operator .50 Grip",
+         "level": 4
+        },
+        {
+         "slot": "Magazine",
+         "name": "14 Round Mag",
+         "level": 9
+        },
+        {
+         "slot": "Apex",
+         "name": "GS Magna",
+         "level": 50
+        }
+       ],
+       "why": "Dexerto build: heavy long barrel and vertical comp. A pistol at long range is a last resort.",
+       "pair": "As a secondary: keep your primary class perks; Fast Hands helps the swap · Flash + Frag",
+       "source": {
+        "name": "Dexerto (MW4 wiki)",
+        "url": "https://www.dexerto.com/wikis/modern-warfare-4/weapons/pistols/50-gs/",
+        "date": "2026-11-09"
+       }
+      }
+     ]
     },
     {
      "id": "w-mojave-357",
@@ -4999,7 +8976,7 @@
       {
        "id": "mojave-357-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 40 Hipfire Kills against Players\n\n**DMZ:** 100 Hipfire Kills against Enemies",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 40 Hipfire Kills against Players\n\n**DMZ:** 100 Hipfire Kills against Enemies",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -5011,7 +8988,122 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint on Shipment**, with the pistol in your hands the whole match (drop the primary or use a launcher as primary)."
+     "tip": "**Hardpoint on Shipment**, with the pistol in your hands the whole match (drop the primary or use a launcher as primary).",
+     "tier": "D",
+     "role": "Revolver secondary; slow but punchy.",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Barrel",
+         "name": "XRK Greywolf 7.5\"",
+         "level": 7
+        },
+        {
+         "slot": "Laser",
+         "name": "Corvus Aves-3",
+         "level": 41
+        },
+        {
+         "slot": "Cylinder",
+         "name": "Mojave Speed Cylinder",
+         "level": 9
+        },
+        {
+         "slot": "Ammunition",
+         "name": ".357 Magnum Snake Shot",
+         "level": 42
+        },
+        {
+         "slot": "Trigger Action",
+         "name": "M357 Heavy",
+         "level": 8
+        }
+       ],
+       "why": "Heavy barrel, bright laser, speed cylinder and snake-shot rounds for close range.",
+       "pair": "As a secondary: keep your primary class perks; Fast Hands helps the swap · Flash + Frag",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/mojave-357",
+        "date": "2026-11-07"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Barrel",
+         "name": "Bryson Snub 2\"",
+         "level": 15
+        },
+        {
+         "slot": "Cylinder",
+         "name": "Mojave Speed Cylinder",
+         "level": 9
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "SA Tyrant Grip",
+         "level": 3
+        },
+        {
+         "slot": "Ammunition",
+         "name": ".357 Magnum Overpressured",
+         "level": 19
+        },
+        {
+         "slot": "Trigger Action",
+         "name": "M357 Light",
+         "level": 23
+        }
+       ],
+       "why": "Snub barrel, speed cylinder, aim grip and light trigger.",
+       "pair": "As a secondary: keep your primary class perks; Fast Hands helps the swap · Flash + Frag",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/mojave-357",
+        "date": "2026-11-11"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Optic",
+         "name": "Bruen THRM-60 Optic",
+         "level": 20
+        },
+        {
+         "slot": "Barrel",
+         "name": "XRK Greywolf 7.5\"",
+         "level": 7
+        },
+        {
+         "slot": "Trigger Action",
+         "name": "M357 Shooter",
+         "level": 37
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "CP37 Grip",
+         "level": 35
+        },
+        {
+         "slot": "Laser",
+         "name": "Corvus Aves-3",
+         "level": 41
+        }
+       ],
+       "why": "Gaming Deputy (FR) standard build: heavy barrel and holo. A revolver at long range is a last resort.",
+       "pair": "As a secondary: keep your primary class perks; Fast Hands helps the swap · Flash + Frag",
+       "source": {
+        "name": "Gaming Deputy (FR)",
+        "url": "https://www.gamingdeputy.com/france/mw4-meilleur-build-mojave-357/",
+        "date": "2026-10-26"
+       }
+      }
+     ]
     },
     {
      "id": "w-krait-p68",
@@ -5184,7 +9276,7 @@
       {
        "id": "krait-p68-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 40 Hipfire Kills against Players\n\n**DMZ:** 100 Hipfire Kills against Enemies",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 40 Hipfire Kills against Players\n\n**DMZ:** 100 Hipfire Kills against Enemies",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -5196,7 +9288,137 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint on Shipment**, with the pistol in your hands the whole match (drop the primary or use a launcher as primary)."
+     "tip": "**Hardpoint on Shipment**, with the pistol in your hands the whole match (drop the primary or use a launcher as primary).",
+     "tier": "B",
+     "role": "The most common secondary in meta classes; the Commando Apex is standard.",
+     "builds": [
+      {
+       "range": "short",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "Expedite Drill L4",
+         "level": 36
+        },
+        {
+         "slot": "Barrel",
+         "name": "SA Omni 5.5\"",
+         "level": 14
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "MAGTAC .45",
+         "level": 5
+        },
+        {
+         "slot": "Ammunition",
+         "name": ".45 Auto Frangible",
+         "level": 27
+        },
+        {
+         "slot": "Trigger Action",
+         "name": "P68 Tapper 9",
+         "level": 33
+        },
+        {
+         "slot": "Apex",
+         "name": "Krait P68 Commando",
+         "level": 38
+        }
+       ],
+       "why": "Tactical silencer, light barrel, flared grip, light trigger and Commando Apex. CODMunity uses the same build for close and versatile.",
+       "pair": "As a secondary: keep your primary class perks; Fast Hands helps the swap · Flash + Frag",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/krait-p68",
+        "date": "2026-11-07"
+       }
+      },
+      {
+       "range": "medium",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "Expedite Drill L4",
+         "level": 36
+        },
+        {
+         "slot": "Barrel",
+         "name": "SA Omni 5.5\"",
+         "level": 14
+        },
+        {
+         "slot": "Rear Grip",
+         "name": "MAGTAC .45",
+         "level": 5
+        },
+        {
+         "slot": "Ammunition",
+         "name": ".45 Auto Frangible",
+         "level": 27
+        },
+        {
+         "slot": "Trigger Action",
+         "name": "P68 Tapper 9",
+         "level": 33
+        },
+        {
+         "slot": "Apex",
+         "name": "Krait P68 Commando",
+         "level": 38
+        }
+       ],
+       "why": "Same as the short build (one CODMunity build for both).",
+       "pair": "As a secondary: keep your primary class perks; Fast Hands helps the swap · Flash + Frag",
+       "source": {
+        "name": "CODMunity",
+        "url": "https://codmunity.gg/weapon/mw4/krait-p68",
+        "date": "2026-11-11"
+       }
+      },
+      {
+       "range": "long",
+       "attachments": [
+        {
+         "slot": "Muzzle",
+         "name": "FTAC Lonestar",
+         "level": 11
+        },
+        {
+         "slot": "Barrel",
+         "name": "XRK Doc-40 6\"",
+         "level": 23
+        },
+        {
+         "slot": "Laser",
+         "name": "GW 700-V",
+         "level": 20
+        },
+        {
+         "slot": "Optic",
+         "name": "Z-Dot 9",
+         "level": 16
+        },
+        {
+         "slot": "Trigger Action",
+         "name": "P68 Tapper 9",
+         "level": 33
+        },
+        {
+         "slot": "Apex",
+         "name": "Krait P68 Commando",
+         "level": 38
+        }
+       ],
+       "why": "Dexerto build: heavy barrel, light silencer, mini reflex and Commando Apex. A pistol at long range is a last resort.",
+       "pair": "As a secondary: keep your primary class perks; Fast Hands helps the swap · Flash + Frag",
+       "source": {
+        "name": "Dexerto (MW4 wiki)",
+        "url": "https://www.dexerto.com/wikis/modern-warfare-4/weapons/pistols/krait-p68/",
+        "date": "2026-11-09"
+       }
+      }
+     ]
     },
     {
      "id": "w-pila",
@@ -5369,7 +9591,7 @@
       {
        "id": "pila-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 10 Player Kills in a match 7 times\n\n**DMZ:** 10 Enemy Kills in a match 15 times",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 10 Player Kills in a match 7 times\n\n**DMZ:** 10 Enemy Kills in a match 15 times",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -5381,7 +9603,9 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint or Domination, any map.** Launchers level slowly from kills: shoot down every UAV and Counter-UAV too, each gives weapon XP."
+     "tip": "**Hardpoint or Domination, any map.** Launchers level slowly from kills: shoot down every UAV and Counter-UAV too, each gives weapon XP.",
+     "role": "Launcher: take down streaks (lock-on) or vehicles/groups; level it for camos in objective modes.",
+     "buildsNote": "No gunsmith builds published for launchers (CODMunity lists none). Carry it as the secondary in objective modes to shoot down streaks; Cold Blooded is the usual counter-perk to expect."
     },
     {
      "id": "w-rpg-8",
@@ -5554,7 +9778,7 @@
       {
        "id": "rpg-8-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 10 Player Kills in a match 7 times\n\n**DMZ:** 10 Enemy Kills in a match 15 times",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 10 Player Kills in a match 7 times\n\n**DMZ:** 10 Enemy Kills in a match 15 times",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -5566,7 +9790,9 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint or Domination, any map.** Launchers level slowly from kills: shoot down every UAV and Counter-UAV too, each gives weapon XP."
+     "tip": "**Hardpoint or Domination, any map.** Launchers level slowly from kills: shoot down every UAV and Counter-UAV too, each gives weapon XP.",
+     "role": "Launcher: take down streaks (lock-on) or vehicles/groups; level it for camos in objective modes.",
+     "buildsNote": "No gunsmith builds published for launchers (CODMunity lists none). Carry it as the secondary in objective modes to shoot down streaks; Cold Blooded is the usual counter-perk to expect."
     },
     {
      "id": "w-jokr",
@@ -5739,7 +9965,7 @@
       {
        "id": "jokr-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 10 Player Kills in a match 7 times\n\n**DMZ:** 10 Enemy Kills in a match 15 times",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 10 Player Kills in a match 7 times\n\n**DMZ:** 10 Enemy Kills in a match 15 times",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -5751,7 +9977,9 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint or Domination, any map.** Launchers level slowly from kills: shoot down every UAV and Counter-UAV too, each gives weapon XP."
+     "tip": "**Hardpoint or Domination, any map.** Launchers level slowly from kills: shoot down every UAV and Counter-UAV too, each gives weapon XP.",
+     "role": "Launcher: take down streaks (lock-on) or vehicles/groups; level it for camos in objective modes.",
+     "buildsNote": "No gunsmith builds published for launchers (CODMunity lists none). Carry it as the secondary in objective modes to shoot down streaks; Cold Blooded is the usual counter-perk to expect."
     },
     {
      "id": "w-pm-40-anvil",
@@ -5924,7 +10152,7 @@
       {
        "id": "pm-40-anvil-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 10 Player Kills in a match 7 times\n\n**DMZ:** 10 Enemy Kills in a match 15 times",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 10 Player Kills in a match 7 times\n\n**DMZ:** 10 Enemy Kills in a match 15 times",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -5936,7 +10164,9 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint or Domination, any map.** Launchers level slowly from kills: shoot down every UAV and Counter-UAV too, each gives weapon XP."
+     "tip": "**Hardpoint or Domination, any map.** Launchers level slowly from kills: shoot down every UAV and Counter-UAV too, each gives weapon XP.",
+     "role": "Launcher: take down streaks (lock-on) or vehicles/groups; level it for camos in objective modes.",
+     "buildsNote": "No gunsmith builds published for launchers (CODMunity lists none). Carry it as the secondary in objective modes to shoot down streaks; Cold Blooded is the usual counter-perk to expect."
     },
     {
      "id": "w-fss-carbon-edge-1095",
@@ -6109,7 +10339,7 @@
       {
        "id": "fss-carbon-edge-1095-harmonic",
        "title": "Harmonic Break",
-       "detail": "First get Platinum on all 33 weapons.\n\n**Multiplayer:** 25 Player Kills from Behind\n\n**DMZ:** 75 Enemy Kills from Behind",
+       "detail": "First get Platinum on 33 weapons.\n\n**Multiplayer:** 25 Player Kills from Behind\n\n**DMZ:** 75 Enemy Kills from Behind",
        "priority": 3,
        "type": "check",
        "tags": [
@@ -6121,7 +10351,196 @@
       }
      ],
      "help": "weapon-xp",
-     "tip": "**Hardpoint on Shipment.** Run the outside lane and hit them from behind."
+     "tip": "**Hardpoint on Shipment.** Run the outside lane and hit them from behind.",
+     "role": "Melee knife: one-hit kills, best with Blood Rush and Ninja.",
+     "buildsNote": "No attachments for melee. Run Blood Rush (Tactical Sprint), Ninja and Ghost, with Smoke + Stim."
+    },
+    {
+     "id": "w-zlr-talonhawk",
+     "title": "ZLR Talonhawk (Melee)",
+     "class": "Melee",
+     "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/guides/games/mw4/weapons/s1/MW4-ZLR-Talonhawk-Camo-Peat.webp",
+     "note": "Max weapon level 46",
+     "items": [
+      {
+       "id": "zlr-talonhawk-mil-1",
+       "title": "Shed",
+       "detail": "Reach weapon level 6.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo1_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "zlr-talonhawk-mil-2",
+       "title": "Grazer",
+       "detail": "Reach weapon level 11.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo2_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "zlr-talonhawk-mil-3",
+       "title": "Ice Storm",
+       "detail": "Reach weapon level 16.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo3_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "zlr-talonhawk-mil-4",
+       "title": "Dapple Cast",
+       "detail": "Reach weapon level 21.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo4_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "zlr-talonhawk-mil-5",
+       "title": "Indexed",
+       "detail": "Reach weapon level 26.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo5_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "zlr-talonhawk-mil-6",
+       "title": "Groundcover",
+       "detail": "Reach weapon level 31.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo6_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "zlr-talonhawk-mil-7",
+       "title": "Mosswood",
+       "detail": "Reach weapon level 36.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo7_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "zlr-talonhawk-mil-8",
+       "title": "Mausoleum",
+       "detail": "Reach weapon level 41.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "military"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/militarycamo8_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder"
+      },
+      {
+       "id": "zlr-talonhawk-sp-1",
+       "title": "Chemical Remix",
+       "detail": "**Multiplayer:** 25 Player Kills while Jumping\n\n**DMZ:** 100 Enemy Kills while Jumping\n\nOpens at weapon level 16.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "special"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/chemicalremix_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder",
+       "tip": "Shipment. Jump round a container corner and shoot while in the air."
+      },
+      {
+       "id": "zlr-talonhawk-sp-2",
+       "title": "Peat",
+       "detail": "**Multiplayer:** 30 Player Kills using the Heavy Melee Finisher\n\n**DMZ:** 75 Enemy Kills using the Heavy Melee Finisher\n\nOpens at weapon level 31.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "special"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/peat_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder",
+       "tip": "Shipment. Come up behind an enemy and hold the melee button."
+      },
+      {
+       "id": "zlr-talonhawk-sp-3",
+       "title": "Reef Wash",
+       "detail": "**Multiplayer:** 2 Kills in 5 seconds against Players 25 times\n\n**DMZ:** 2 Kills in 5 seconds against Enemies 50 times\n\nOpens at weapon level 46.",
+       "priority": 1,
+       "type": "check",
+       "tags": [
+        "special"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/reefwash_mw4_camo_icon.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder",
+       "tip": "Shipment, Hardpoint. Enemies bunch up on the hill, so two come at once."
+      },
+      {
+       "id": "zlr-talonhawk-gold",
+       "title": "Gold",
+       "detail": "First unlock this weapon's 3 special camos.\n\n**Multiplayer:** 15 Player Kills in a single match\n\n**DMZ:** 100 Enemy Kills in a single match in DMZ",
+       "priority": 2,
+       "type": "check",
+       "tags": [
+        "mastery"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/CODMunity_HD_Gold_lowwm.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder",
+       "tip": "Shipment, Hardpoint or Kill Confirmed. One full match is enough."
+      },
+      {
+       "id": "zlr-talonhawk-platinum",
+       "title": "Platinum",
+       "detail": "First get Gold on this weapon (with two melee weapons now, the FSS Carbon Edge 1095 may also need Gold: not confirmed, check in game).\n\n**Multiplayer:** 3 Kills without Dying 15 times against Players\n\n**DMZ:** 3 Kills without taking Damage against Enemies 50 times",
+       "priority": 3,
+       "type": "check",
+       "tags": [
+        "mastery"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/CODMunity_HD_Platinium_lowwm.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder",
+       "tip": "Shoot House, Hardpoint. Play slower than on Shipment: get the kills, then back off."
+      },
+      {
+       "id": "zlr-talonhawk-harmonic",
+       "title": "Harmonic Break",
+       "detail": "First get Platinum on 33 weapons (37 exist now; whether the new weapons count is not confirmed, check in game).\n\n**Multiplayer:** 25 Player Kills from Behind\n\n**DMZ:** 75 Enemy Kills from Behind",
+       "priority": 3,
+       "type": "check",
+       "tags": [
+        "mastery"
+       ],
+       "image": "https://assets.codmunity.gg/optimized/CODMunity_HD_Harmonic-Break_lowwm.webp?size=160x160&quality=85&format=webp",
+       "guide": "camo-ladder",
+       "tip": "Shipment, Hardpoint. Enemies face the hill: run the outside lane and come in behind them."
+      }
+     ],
+     "help": "weapon-xp",
+     "tip": "**Hardpoint on Shipment.** Run the outside lane and hit them from behind.",
+     "role": "New Dec 2 survival axe (free in the War on Christmas event pass).",
+     "buildsNote": "No attachments for melee. Same perk advice as the knife: Blood Rush, Ninja, Ghost."
     }
    ]
   },
@@ -6131,12 +10550,12 @@
    "groups": [
     {
      "id": "acct",
-     "title": "After all 33 weapons",
+     "title": "After 33 weapons",
      "items": [
       {
        "id": "divergence",
        "title": "Divergence",
-       "detail": "Harmonic Break on all 33 launch weapons.",
+       "detail": "Harmonic Break on 33 weapons.",
        "priority": 3,
        "type": "counter",
        "target": 33,
@@ -6176,7 +10595,7 @@
    "id": "camo-ladder",
    "title": "Camo ladder and challenges by weapon class",
    "category": "Camos",
-   "body": "## Per weapon, in order\n1. **Military camos (8)**: unlock by levelling the weapon.\n2. **Special camos (3)**: one challenge each, different for every weapon. Each weapon's page lists them.\n3. **Gold**: 15 kills in one multiplayer match.\n4. **Platinum**: see table.\n5. **Harmonic Break**: see table.\n\n**Divergence** unlocks for the whole account when Harmonic Break is done on all 33 launch weapons. The mastery camos come after it.\n\n## Multiplayer challenges\n| Class | Platinum | Harmonic Break |\n|---|---|---|\n| Assault rifle | 50 headshots | 25 double kills |\n| SMG | 25 kills from behind | 50 hipfire kills |\n| Shotgun | 50 hipfire kills | 2 kills without reloading, 25 times |\n| LMG | 3 kills without dying, 15 times | 2 kills without releasing the trigger, 25 times |\n| Marksman rifle | 75 kills while prone | 75 one-shot kills |\n| Sniper | 75 kills while prone | 75 one-shot kills |\n| Pistol | 20 kills from behind | 40 hipfire kills |\n| Launcher | 2 kills without taking damage, 15 times | 10 kills in a match, 7 times |\n| Melee | 3 kills without dying, 15 times | 25 kills from behind |\n\n## Mastery (multiplayer, per weapon, after Divergence)\n| Camo | Challenge |\n|---|---|\n| Mercurial Drift | 10 kills in a match, 250 times |\n| Polyatomic Reforged | 3 kills without taking damage, 300 times |\n| Orion Reforged | 5 kills without dying, 500 times |\n\nFastest place for almost all of these: Shipment."
+   "body": "## Per weapon, in order\n1. **Military camos (8)**: unlock by levelling the weapon.\n2. **Special camos (3)**: one challenge each, different for every weapon. Each weapon's page lists them.\n3. **Gold**: 15 kills in one multiplayer match.\n4. **Platinum**: see table.\n5. **Harmonic Break**: see table.\n\n**Divergence** unlocks for the whole account when Harmonic Break is done on 33 weapons. The mastery camos come after it.\n\n## Multiplayer challenges\n| Class | Platinum | Harmonic Break |\n|---|---|---|\n| Assault rifle | 50 headshots | 25 double kills |\n| SMG | 25 kills from behind | 50 hipfire kills |\n| Shotgun | 50 hipfire kills | 2 kills without reloading, 25 times |\n| LMG | 3 kills without dying, 15 times | 2 kills without releasing the trigger, 25 times |\n| Marksman rifle | 75 kills while prone | 75 one-shot kills |\n| Sniper | 75 kills while prone | 75 one-shot kills |\n| Pistol | 20 kills from behind | 40 hipfire kills |\n| Launcher | 2 kills without taking damage, 15 times | 10 kills in a match, 7 times |\n| Melee | 3 kills without dying, 15 times | 25 kills from behind |\n\n## Mastery (multiplayer, per weapon, after Divergence)\n| Camo | Challenge |\n|---|---|\n| Mercurial Drift | 10 kills in a match, 250 times |\n| Polyatomic Reforged | 3 kills without taking damage, 300 times |\n| Orion Reforged | 5 kills without dying, 500 times |\n\nFastest place for almost all of these: Shipment."
   },
   {
    "id": "lo-iso-nightshade-rush",
@@ -6232,6 +10651,15 @@
    "title": "Type 73 Hardpoint Anchor (LMG, tier B)",
    "category": "Meta loadouts",
    "body": "**Tier B** · LMG · Best for: Hardpoint, Domination\n\n## Type 73\n| Slot | Attachment |\n|---|---|\n| Optic | SZ Prima-4 Dot |\n| Laser | XRK Clutch-LS |\n| Barrel | SA Firerush 23.8\" |\n| Muzzle | EXP R3000-V |\n| Underbarrel | Bruen Renegade Grip |\n| Apex | Type 73 Assault |\n\n## Rest of the class\n| | |\n|---|---|\n| Secondary | Krait P68 |\n| Perks | Quick Fix, Bomb Squad, Battle Hardened |\n| Equipment | Concussion Grenade, Frag Grenade |\n| Field upgrade | Trophy System |\n| Killstreaks | UAV, Combat Drone, Wheelson |\n\n*Meta as of 14 November 2026 (Season 1, after the 12 November update). Ask Claude to refresh this after each balance patch.*"
+  },
+  {
+   "id": "builds-notes",
+   "title": "Builds: sources and last patch",
+   "category": "Start here",
+   "body": "**Attachment system.** 5 regular attachments per weapon, plus one **Apex** attachment in its own slot (unlocked at or near max weapon level; some, like the M16 Burst and Hyeon Auto, come from events). Conversion Apexes can force or block slots (M4 Hurricane, CSG Crossfire). No perk raises the limit as far as any source says. Each weapon unlocks its own copy of an attachment at its own level, so the level shown is the level on that weapon (from CODMunity's per-weapon table).\n\n**Tiers** are CODMunity's MW4 multiplayer tiers (S = absolute meta ... E = launchers/melee, not ranked), updated 3 December 2026. Top ARs: Axion, Hyeon Burst, Cronen Osprey.\n\n**What changed on 2 December (Season 1 Reloaded):** Axion 4-shot range 25 to 29 m and lower-torso multiplier; Hyeon Burst one-burst range 23 to 29 m and no 5-shot range, but its Auto Apex was nerfed; Cronen Squall, Oden and Patriot XMR headshot buffs; CSG-35 range up and leg multipliers removed; X-58 Nyx max range 12.5 to 14 m; Warlord, Rezi 12 (and Enforcer Apex) range buffs; Mosin-Nagant and Oris 8.6 one-shot body range trimmed; MAR-9 Auto 4-shot range 27 to 41 m; FiNN Adverse and Type 73 Assault Apexes hugely buffed (182 ms and 146 ms TTK); semi-auto shot-queuing bug fixed; Birdseye nerfed; new Specialist perk option. New weapons: JAK 12 shotgun, ZLR Talonhawk melee, and the M16 Burst Apex for the M4.\n\n**About Ace's builds.** Ace names attachments by their in-game type (\"light silencer\", \"angled short grip\", \"aim grip\"); each was matched to that weapon's in-game attachment of that type using CODMunity's per-weapon table. Where he adds an optic without naming it, the build lists only his named attachments and says so. Ace's guides predate the 2 December patch; that patch changed damage, not attachments, so the builds still apply.\n\n**Derived builds** (no source for that range): Axion long and Type 73 long, marked as adapted on the weapon page.\n\n*Builds as of 2026-12-04 (Season 1 Reloaded, update of 2 December 2026 (hotfix 3 December)). Ask Claude to refresh them after each balance patch.*"
   }
- ]
+ ],
+ "builds": {
+  "asOf": "Season 1 Reloaded, update of 2 December 2026 (hotfix 3 December)"
+ }
 }

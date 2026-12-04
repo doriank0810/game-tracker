@@ -1,0 +1,342 @@
+{
+  "id": "sample-openworld",
+  "title": "Port Verano (open-world demo)",
+  "layout": { "type": "openworld", "checklist": "Collect" },
+  "story": {
+    "pctHint": "Pause menu › Stats › Story. Made-up game: 12 story missions.",
+    "missions": [
+      { "h": "qqm0t9sktl", "pct": 4 },
+      { "h": ["2g8jqv1yy8f", "v75b2tuov4", "27qjxfn7fw0"], "pct": 9 },
+      { "h": "9svxr2thq5", "pct": 14 },
+      { "h": "hwopq903r3", "pct": 20 },
+      { "h": "jlpzsam4xx", "pct": 27 },
+      { "h": ["1ykg9fciolj", "1zcf27sa2cq"], "pct": 34 },
+      { "h": "1cd09o4r4hy" },
+      { "h": "840go6g3c0", "pct": 50 },
+      { "h": "m6qk10tak8", "pct": 60 },
+      { "h": ["1kzlql9odsr", "1mil71vpr4w"], "pct": 72 },
+      { "h": "29ef922hhmk", "pct": 85 },
+      { "h": "1ntmga296xe", "pct": 100 }
+    ]
+  },
+  "activities": [
+    { "id": "races", "title": "Street races" },
+    { "id": "fishing", "title": "Fishing" },
+    { "id": "jobs", "title": "Side jobs" },
+    { "id": "collect", "title": "Collectibles" }
+  ],
+  "sections": [
+    {
+      "id": "city",
+      "title": "City",
+      "groups": [
+        {
+          "id": "races",
+          "title": "Street races",
+          "items": [
+            {
+              "id": "race-harbor",
+              "title": "Harbor Sprint",
+              "activity": "races",
+              "image": "img/sample-openworld/harbor-sprint.jpg",
+              "tip": "Docks, flag icon by the cranes",
+              "detail": "Three laps around the container yard. Take the inside line at the second crane.",
+              "guide": "getting-around"
+            },
+            {
+              "id": "race-oldtown",
+              "title": "Old Town Dash",
+              "activity": "races",
+              "value": 3,
+              "before": 3,
+              "image": "img/sample-openworld/old-town-dash.jpg",
+              "tip": "Old Town square, after 8 PM",
+              "detail": "The square gets fenced off later in the story, so this one goes away."
+            },
+            {
+              "id": "race-canal",
+              "title": "Canal Drift Run",
+              "activity": "races",
+              "after": 2,
+              "tip": "Canal district, east bridge",
+              "detail": "Drift the four bridges without touching a wall."
+            },
+            {
+              "id": "race-airport",
+              "title": "Airport Perimeter Loop",
+              "activity": "races",
+              "after": 5,
+              "value": 3,
+              "tip": "Airport service road"
+            },
+            {
+              "id": "race-causeway",
+              "title": "Midnight Causeway Duel",
+              "activity": "races",
+              "after": 8,
+              "value": 1,
+              "tip": "South causeway, midnight only"
+            }
+          ]
+        },
+        {
+          "id": "postcards",
+          "title": "Postcards",
+          "items": [
+            {
+              "id": "pc-pier",
+              "title": "Postcard: Sunset Pier",
+              "activity": "collect",
+              "image": "img/sample-openworld/sunset-pier.jpg",
+              "tip": "End of the pier, on the bait stand",
+              "value": 3
+            },
+            {
+              "id": "pc-neon",
+              "title": "Postcard: Neon Strip",
+              "activity": "collect",
+              "image": "img/sample-openworld/neon-strip.jpg",
+              "tip": "Rooftop of the arcade, ladder at the back",
+              "value": 3
+            },
+            {
+              "id": "pc-cathedral",
+              "title": "Postcard: Cathedral Steps",
+              "activity": "collect",
+              "after": 2,
+              "image": "img/sample-openworld/cathedral.jpg",
+              "tip": "Bell tower balcony",
+              "value": 3
+            },
+            {
+              "id": "pc-stadium",
+              "title": "Postcard: Stadium Gate",
+              "activity": "collect",
+              "after": 4,
+              "image": "img/sample-openworld/stadium.jpg",
+              "tip": "Ticket booth 4",
+              "value": 3
+            },
+            {
+              "id": "pc-hilltop",
+              "title": "Postcard: Hilltop Sign",
+              "activity": "collect",
+              "after": 7,
+              "image": "img/sample-openworld/hilltop-sign.jpg",
+              "tip": "Behind the third letter",
+              "value": 3
+            },
+            {
+              "id": "pc-ferry",
+              "title": "Postcard: Ferry Terminal",
+              "activity": "collect",
+              "afterPct": 70,
+              "image": "img/sample-openworld/ferry-terminal.jpg",
+              "tip": "Waiting room, under the timetable",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "safehouses",
+          "title": "Safehouses",
+          "items": [
+            {
+              "id": "safe-beach",
+              "title": "Buy the Beach Apartment",
+              "value": 1,
+              "tip": "Ocean Drive, the pink building",
+              "detail": "Cheapest safehouse with a garage. Buy it before the first big job: the extra save point helps."
+            },
+            {
+              "id": "safe-loft",
+              "title": "Buy the Downtown Loft",
+              "after": 4,
+              "tip": "Financial district"
+            },
+            {
+              "id": "safe-hangar",
+              "title": "Buy the Private Hangar",
+              "after": 10,
+              "value": 1,
+              "tip": "Airport, north gate"
+            },
+            {
+              "id": "radio-towers",
+              "title": "Climb the radio towers",
+              "type": "counter",
+              "target": 5,
+              "activity": "collect",
+              "tip": "One per district, red light on top",
+              "detail": "Each tower shows the shops of its district on the map."
+            }
+          ]
+        },
+        {
+          "id": "unique",
+          "title": "Unique weapons",
+          "items": [
+            {
+              "id": "u-key",
+              "title": "Harbor Master Key",
+              "inStory": true,
+              "after": 1,
+              "before": 3,
+              "value": 1,
+              "tip": "On the hook behind the office door",
+              "detail": "Opens the locked sheds on the docks for the rest of the game."
+            },
+            {
+              "id": "u-flare",
+              "title": "Golden Flare Gun",
+              "inStory": true,
+              "after": 2,
+              "before": 4,
+              "tip": "In the crate on the boat deck, before the chase starts"
+            },
+            {
+              "id": "u-cutlass",
+              "title": "Silver Cutlass",
+              "inStory": true,
+              "after": 6,
+              "before": 8,
+              "tip": "Display case in the captain's cabin"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outdoors",
+      "title": "Outdoors",
+      "groups": [
+        {
+          "id": "fishing",
+          "title": "Fishing spots",
+          "after": 1,
+          "items": [
+            { "id": "fish-snapper", "title": "Catch a Pier 9 Snapper", "activity": "fishing", "tip": "Pier 9, early morning" },
+            { "id": "fish-tarpon", "title": "Catch a Mangrove Tarpon", "activity": "fishing", "after": 4, "tip": "Mangroves, west of the bay" },
+            { "id": "fish-marlin", "title": "Catch a Reef Marlin", "activity": "fishing", "afterPct": 40, "value": 1, "tip": "Boat needed, past the reef", "guide": "boat-route" },
+            { "id": "fish-catfish", "title": "Catch a Bayou Catfish", "activity": "fishing", "value": 3, "tip": "Bayou dock at night" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jobs",
+      "title": "Side jobs",
+      "groups": [
+        {
+          "id": "strangers",
+          "title": "Strangers",
+          "items": [
+            {
+              "id": "job-dog",
+              "title": "Find the lost dog",
+              "activity": "jobs",
+              "value": 1,
+              "before": 2,
+              "image": "img/sample-openworld/lost-dog.jpg",
+              "tip": "Poster on the laundromat, Old Town",
+              "guide": "dog-route",
+              "detail": "The owner pays well and gives you a discount at the vet later.\n\n[▶ Watch where the dog hides](https://www.youtube.com/watch?v=aqz-KE-bpKQ&t=30s&end=45)"
+            },
+            {
+              "id": "job-taxi",
+              "title": "Taxi for Mrs. Ruiz",
+              "activity": "jobs",
+              "tip": "Phone call after any race"
+            },
+            {
+              "id": "job-paper",
+              "title": "Paper route",
+              "activity": "jobs",
+              "value": 3,
+              "before": 1,
+              "tip": "Newsstand by the station, mornings"
+            },
+            {
+              "id": "job-rooftop",
+              "title": "Rooftop Delivery",
+              "activity": "jobs",
+              "after": 1,
+              "before": 4,
+              "tip": "Pizza place, Neon Strip"
+            },
+            {
+              "id": "job-debt",
+              "title": "The Debt Collector",
+              "activity": "jobs",
+              "after": 3,
+              "value": 1,
+              "tip": "Pawn shop, back door"
+            },
+            {
+              "id": "job-wedding",
+              "title": "Wedding Crasher",
+              "activity": "jobs",
+              "after": 6,
+              "before": 9,
+              "tip": "Cathedral, Saturdays"
+            },
+            {
+              "id": "job-lighthouse",
+              "title": "Lighthouse Keeper",
+              "activity": "jobs",
+              "after": 9,
+              "value": 1,
+              "tip": "North point lighthouse"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "guides": [
+    {
+      "id": "getting-around",
+      "title": "Getting around Port Verano",
+      "category": "City",
+      "body": "The city has four districts. Fast travel opens once you own a safehouse.\n\n- **Docks**: races and the pier.\n- **Old Town**: side jobs, most posters.\n- **Neon Strip**: shops, arcade.\n- **Financial district**: the loft.\n\n[▶ Quick tour](https://www.youtube.com/watch?v=aqz-KE-bpKQ&t=60s&end=80)"
+    },
+    {
+      "id": "fishing-basics",
+      "title": "Fishing basics",
+      "category": "Outdoors",
+      "body": "Cast with the right trigger, reel when the line goes taut. Bigger fish bite at dawn and at night."
+    },
+    {
+      "id": "dog-route",
+      "title": "Lost dog search route",
+      "category": "Side jobs",
+      "kind": "walkthrough",
+      "intro": "Three stops in Old Town. About five minutes on foot.",
+      "steps": [
+        { "id": "poster", "title": "Read the poster", "where": "Laundromat, Old Town", "text": "Tap the poster to start the job." },
+        { "id": "alley", "title": "Check the alley", "where": "Behind the bakery", "text": "Follow the paw prints to the bins." },
+        { "id": "return", "title": "Bring the dog home", "where": "Owner's house, blue door", "text": "Walk slowly: the dog stops if you run." }
+      ]
+    },
+    {
+      "id": "boat-route",
+      "title": "Fishing boat route",
+      "category": "Outdoors",
+      "kind": "walkthrough",
+      "after": 3,
+      "intro": "Rent the boat at Pier 9, then three spots past the reef.",
+      "steps": [
+        { "id": "rent", "title": "Rent the boat", "where": "Pier 9" },
+        { "id": "reef", "title": "Drive past the reef", "where": "South of the lighthouse" },
+        { "id": "cast", "title": "Cast at the drop-off", "where": "Where the water turns dark" }
+      ]
+    },
+    {
+      "id": "hangar-prep",
+      "title": "Hangar heist preparation",
+      "category": "City",
+      "after": 10,
+      "body": "Line up a getaway plane before you start."
+    }
+  ]
+}

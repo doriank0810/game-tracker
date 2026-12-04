@@ -89,7 +89,7 @@ function reportHTML(index, entries) {
       out.push(`<div class="report-row bad"><span class="report-title">games/${esc(e.id)}.json</span><span class="small">${esc(e.error)}</span></div>`);
       continue;
     }
-    const g = e.game;
+    const g = e.full || e.game; // the whole file, not only what's unlocked
     const steps = g.guides.reduce((n, x) => n + x.steps.length, 0);
     const ok = `${plural(g.items.length, 'item')}, ${plural(g.guides.length, 'guide')}${steps ? `, ${plural(steps, 'step')}` : ''}`;
     out.push(block(`games/${g.id}.json`, e.errors, e.warnings, ok));

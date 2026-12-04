@@ -5,7 +5,7 @@ import * as store from '../store.js';
 import { esc, plural, debounce, searchTerms, matchesAll, cssEscape } from '../util.js';
 import { itemSearchText, guideSearchText, categoryOrder } from '../content.js';
 import { tally, nextItems, isDone } from '../progress.js';
-import { topBar, itemRow, bindItems, errorBox, emptyBox, whereHTML, guideLinkHTML, gamePage, head } from '../ui.js';
+import { topBar, itemRow, bindItems, errorBox, emptyBox, whereHTML, guideLinkHTML, gamePage, head, laterHTML } from '../ui.js';
 import { gameUI } from '../state.js';
 import { icons } from '../icons.js';
 import { hasTab, defaultTab, rememberedTab, tabHref } from '../tabs.js';
@@ -20,6 +20,7 @@ import {
   renderGroups,
   renderGroup,
 } from './hubs.js';
+import { renderPlay } from './openworld.js';
 
 const CHUNK = 200;
 const FILTERS = { all: 'All', remaining: 'To do', done: 'Done' };
@@ -33,12 +34,13 @@ export async function render(ctx) {
     return null;
   }
   const { game } = entry;
-  const loadouts = game.layout.type === 'loadouts';
+  // Loadouts and open-world games: the checklist tab is the group picker.
+  const picker = game.layout.type === 'loadouts' || game.layout.type === 'openworld';
   let tab = null;
   let focus = null;
   if (!r.page) tab = r.tab && hasTab(game, r.tab) ? r.tab : rememberedTab(game) || defaultTab(game);
-  else if (r.page === 'groups' && loadouts && hasTab(game, 'checklist')) tab = 'checklist';
-  else if (r.page === 'list' && !loadouts && hasTab(game, 'checklist')) {
+  else if (r.page === 'groups' && picker && hasTab(game, 'checklist')) tab = 'checklist';
+  else if (r.page === 'list' && !picker && hasTab(game, 'checklist')) {
     tab = 'checklist';
     focus = r.focus;
   } else if (r.page === 'guides' && hasTab(game, 'guides') && game.layout.type !== 'maps') tab = 'guides';
@@ -68,7 +70,9 @@ function renderTab(ctx, entry, tab, focus) {
   const type = entry.game.layout.type;
   switch (tab) {
     case 'checklist':
-      return type === 'loadouts' ? renderGroups(ctx, entry, { root: true }) : renderChecklist(ctx, entry, focus, { root: true });
+      return type === 'loadouts' || type === 'openworld' ? renderGroups(ctx, entry, { root: true }) : renderChecklist(ctx, entry, focus, { root: true });
+    case 'play':
+      return renderPlay(ctx, entry);
     case 'guides':
       return renderGuides(ctx, entry, { root: true, looseOnly: type === 'maps' });
     case 'next':
@@ -121,7 +125,7 @@ function renderChecklist(ctx, entry, focusId, { root }) {
         <button type="button" class="text-btn" data-act="collapse">Close all</button>
       </div>
     </div>
-    <div class="tree"></div>`,
+    <div class="tree"></div>${game.lockedItems ? laterHTML(`${game.lockedItems} more appear later in the story`) : ''}`,
   });
   if (!main) return null;
   const panel = main;
@@ -167,7 +171,7 @@ function renderChecklist(ctx, entry, focusId, { root }) {
 
   const sectionsHTML = () => {
     const gp = store.game(game.id);
-    if (!game.items.length) return emptyBox('No checklist items yet');
+    if (!game.items.length) return emptyBox(game.lockedItems ? 'Nothing unlocked yet' : 'No checklist items yet');
     let out = '';
     for (const sec of game.sections) {
       const groups = sec.groups.filter((g) => g.items.length && (st.filter === 'all' || visible(g.items, gp).length));
@@ -326,8 +330,12 @@ function renderGuides(ctx, entry, { root, looseOnly = false }) {
           </label>
         </div>
         <div class="guide-list"></div>`
-      : emptyBox('No guides for this game yet'),
+      : emptyBox(game.lockedGuides ? 'No guides unlocked yet' : 'No guides for this game yet'),
   });
+  if (main && game.lockedGuides) {
+    const n = game.lockedGuides;
+    main.insertAdjacentHTML('beforeend', laterHTML(`${n} more ${n === 1 ? 'guide' : 'guides'} later in the story`));
+  }
   if (!main || !pool.length) return null;
   const listEl = main.querySelector('.guide-list');
   const input = main.querySelector('.guide-q');

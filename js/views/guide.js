@@ -45,7 +45,7 @@ export function stepClipHTML(step, opts = {}) {
 
 export function stepImageHTML(src, alt, { lazy = true } = {}) {
   if (!src) return '';
-  return `<figure class="step-figure"><img class="step-img" src="${esc(src)}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async" data-zoom></figure>`;
+  return `<figure class="step-figure"><img class="step-img" src="${esc(src)}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async" referrerpolicy="no-referrer" data-zoom></figure>`;
 }
 
 export function whereChip(where, big = false) {

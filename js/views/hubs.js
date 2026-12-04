@@ -31,12 +31,15 @@ import {
   pulse,
   buzz,
   guideSheet,
+  laterHTML,
+  goneHTML,
 } from '../ui.js';
 import { gameUI } from '../state.js';
 import { icons } from '../icons.js';
-import { hasPictures, displayTitle } from '../ladder.js';
-import { groupTileHTML, renderLadderGroup, isComplete, picHTML } from './ladder.js';
+import { hasPictures, hasBuilds, displayTitle } from '../ladder.js';
+import { groupTileHTML, renderLadderGroup, isComplete, picHTML, tierHTML } from './ladder.js';
 import { tabInfo, tabHref } from '../tabs.js';
+import { openItemSheet as openWorldItemSheet } from './openworld.js';
 
 // Shared pieces -------------------------------------------------------------------
 
@@ -565,15 +568,17 @@ function groupPickRow(game, g, gp) {
   const t = tally(gp, g.items);
   const on = !!gp.starred[g.key];
   return `<div class="gpick${on ? ' is-starred' : ''}${t.total && t.done === t.total ? ' is-complete' : ''}" data-key="${esc(g.key)}">
-    <a class="gpick-main" href="${groupHref(game, g)}"><span class="gpick-title">${esc(g.title)}</span>
-      <span class="gpick-n">${t.done}/${t.total}</span><span class="row-chev">${icons.chevron}</span></a>
+    <a class="gpick-main" href="${groupHref(game, g)}"><span class="gpick-title">${esc(g.title)}</span>${tierHTML(g.tier)}
+      ${t.total ? `<span class="gpick-n">${t.done}/${t.total}</span>` : ''}<span class="row-chev">${icons.chevron}</span></a>
     <button type="button" class="star-btn" data-act="star" aria-pressed="${on}" aria-label="${on ? 'Unstar' : 'Star'} ${esc(g.title)}">${icons.star}</button>
   </div>`;
 }
 
 export function renderGroups(ctx, entry, { root }) {
   const { game } = entry;
-  const groups = game.sections.flatMap((s) => s.groups.filter((g) => g.items.length));
+  // A weapon with builds is listed even before (or without) any camo.
+  const listed = (g) => g.items.length > 0 || hasBuilds(g);
+  const groups = game.sections.flatMap((s) => s.groups.filter(listed));
   if (groups.length === 1) return renderGroup(ctx, entry, groups[0], { root, single: true });
   const st = gameUI(game.id);
   if (!st.groupFilter) st.groupFilter = 'all';
@@ -663,9 +668,9 @@ export function renderGroups(ctx, entry, { root }) {
       html += `<section class="block">${listHTML(starred, gp, { showClass: true })}</section>`;
     }
     if (f !== 'starred') {
-      const multi = game.sections.filter((s) => s.groups.some((g) => g.items.length)).length > 1;
+      const multi = game.sections.filter((s) => s.groups.some(listed)).length > 1;
       for (const s of game.sections) {
-        const all = s.groups.filter((g) => g.items.length);
+        const all = s.groups.filter(listed);
         const list = all.filter((g) => match(g) && !(f === 'all' && gp.starred[g.key]));
         if (!list.length) continue;
         if (all.some((g) => g.class)) {
@@ -690,8 +695,9 @@ export function renderGroups(ctx, entry, { root }) {
         html += `<section class="block">${multi || starred.length ? head(s.title) : ''}${listHTML(list, gp)}</section>`;
       }
     }
-    if (!html) html = emptyBox(terms.length ? `Nothing matches “${esc(st.groupQuery.trim())}”` : 'Nothing here yet');
-    else if (!starred.length && !terms.length && f === 'all') html = `<p class="hint">${icons.star}<span>Star the ones you use and they stay on top</span></p>${html}`;
+    if (!html) html = emptyBox(terms.length ? `Nothing matches “${esc(st.groupQuery.trim())}”` : game.lockedItems ? 'Nothing unlocked yet' : 'Nothing here yet');
+    else if (!starred.length && !terms.length && f === 'all') html = `<p class="hint">${icons.star}<span>${game.layout.type === 'openworld' ? 'Star a group to keep it on top' : 'Star the ones you use and they stay on top'}</span></p>${html}`;
+    if (game.lockedItems) html += laterHTML(`${game.lockedItems} more appear later in the story`);
     picker.innerHTML = html;
   };
   draw();
@@ -757,8 +763,12 @@ export function renderGroup(ctx, entry, group = null, { root = false, single = f
   // Every item points at the same guide (e.g. the camo table): show it once.
   const shared = g.items.length > 1 && g.items[0].guide && g.items.every((it) => it.guide === g.items[0].guide);
   const sharedGuide = shared ? game.guideById.get(g.items[0].guide) : null;
-  // Items with pictures (e.g. one weapon's camos): "Do now" + picture grid.
-  if (hasPictures(g)) return renderLadderGroup(ctx, entry, g, { root, single, sharedGuide });
+  // Items with pictures (e.g. one weapon's camos): "Do now" + picture grid;
+  // a weapon with builds also gets that page (its Builds tab first).
+  if (hasPictures(g) || hasBuilds(g)) {
+    const openItem = game.layout.type === 'openworld' ? (item, opts) => openWorldItemSheet(game, item, opts) : null;
+    return renderLadderGroup(ctx, entry, g, { root, single, sharedGuide, openItem });
+  }
 
   const headHTML = () => {
     const gp = store.game(game.id);
@@ -777,7 +787,10 @@ export function renderGroup(ctx, entry, group = null, { root = false, single = f
     title: single ? g.section.title : g.title,
     body: `${root ? '' : largeTitle(single ? g.section.title : g.title)}<div class="group-head">${headHTML()}</div><div class="item-list">${g.items
       .map((it) => itemRow(game, it, { hideGuide: !!sharedGuide }))
-      .join('')}</div>${sharedGuide ? `<div class="block"><div class="rows">${guideRowHTML(game, sharedGuide, store.game(game.id))}</div></div>` : ''}`,
+      .join('')}</div>${sharedGuide ? `<div class="block"><div class="rows">${guideRowHTML(game, sharedGuide, store.game(game.id))}</div></div>` : ''}${goneHTML(
+      game,
+      g
+    )}${g.locked ? laterHTML(`${g.locked} more later in the story`) : ''}`,
   });
   if (!main) return null;
   const headEl = main.querySelector('.group-head');

@@ -1,5 +1,14 @@
 [
   {
+    "id": "gta6",
+    "title": "GTA VI",
+    "platform": "Console",
+    "status": "playing",
+    "accent": "#f05ca8",
+    "cover": "img/gta6/cover.jpg",
+    "hero": "img/gta6/hero.jpg"
+  },
+  {
     "id": "inazuma-eleven-victory-road",
     "title": "Inazuma Eleven: Victory Road",
     "platform": "Switch",

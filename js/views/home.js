@@ -4,7 +4,7 @@ import * as data from '../data.js';
 import * as store from '../store.js';
 import { esc, enc, relTime, accentStyle, cssEscape } from '../util.js';
 import { STATUS_ORDER, STATUS_LABEL } from '../content.js';
-import { tally, nextItems, effectiveStatus, whereToContinue } from '../progress.js';
+import { tally, nextItems, effectiveStatus, whereToContinue, suggestions, storyReady } from '../progress.js';
 import { navBar, iconLink, largeTitle, errorBox, emptyBox, artImg } from '../ui.js';
 import { icons } from '../icons.js';
 import { markRoot } from '../router.js';
@@ -23,6 +23,13 @@ function nextLine(game, gp) {
     if (starred.length) return ['Starred', starred.map((g) => g.title.replace(/\s*\([^)]*\)\s*$/, '')).join(', ')];
     const classes = game.guides.filter((g) => layout.cards.includes(g.category)).length;
     return ['Classes', classes ? `${classes} ready to copy` : `${game.guides.length} guides`];
+  }
+  if (layout.type === 'openworld') {
+    // `game` is the gated view (js/data.js): only unlocked things can be named.
+    if (!gp.stage) return ['Start', 'Where are you in the story?'];
+    if (storyReady(game, gp)) return ['Next', 'Move the story on'];
+    const first = suggestions(game, gp, { max: 1 })[0];
+    return ['Next', first ? first.title : game.stage.finished ? 'Story finished' : 'Nothing left to suggest'];
   }
   const n = nextItems(game, gp, 1)[0];
   return ['Next', n ? n.item.title : game.items.length ? 'All done' : 'Nothing to track yet'];
@@ -56,6 +63,11 @@ function featuredHTML(g) {
     const t = tally(gp, entry.game.items);
     pct = t.pct;
     bar = t.total > 0 && t.done > 0;
+    if (entry.game.layout.type === 'openworld') {
+      // The bar is the story %.
+      pct = Math.round(entry.game.stage.pct);
+      bar = !!gp.stage && pct > 0;
+    }
   }
   // The banner art fills the card; the box art (if any) sits in front of it,
   // so the game reads at a glance even when the banner's subject is cropped.
@@ -83,7 +95,7 @@ function shelfHTML(g) {
   const gp = store.game(meta.id);
   const entry = data.peekEntry(meta.id) || g.entry || null;
   let pct = 0;
-  if (entry?.game) pct = tally(gp, entry.game.items).pct;
+  if (entry?.game) pct = entry.game.layout.type === 'openworld' ? (gp.stage ? Math.round(entry.game.stage.pct) : 0) : tally(gp, entry.game.items).pct;
   return `<a class="shelf-item${entry?.error ? ' has-error' : ''}" href="#/game/${enc(meta.id)}" data-game="${esc(meta.id)}" style="${accentStyle(meta.accent)}">
     <div class="shelf-art">${artHTML(meta, false)}${pct ? `<span class="shelf-bar" aria-hidden="true"><span style="width:${pct}%"></span></span>` : ''}</div>
     <span class="shelf-title">${esc(meta.title)}</span>
