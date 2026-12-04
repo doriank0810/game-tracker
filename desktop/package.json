@@ -1,0 +1,40 @@
+{
+  "name": "game-tracker-desktop",
+  "productName": "Game Tracker",
+  "version": "1.0.0",
+  "description": "Where you are in each game and what to do next session.",
+  "author": "Dorian Kemtchuaing",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "web": "node scripts/copy-web.mjs",
+    "start": "npm run web && electron .",
+    "dist": "npm run web && electron-builder"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.doriank.gametracker",
+    "productName": "Game Tracker",
+    "files": ["main.js", "web/**"],
+    "asar": false,
+    "directories": { "buildResources": "build", "output": "dist" },
+    "publish": { "provider": "github", "owner": "doriank0810", "repo": "game-tracker", "releaseType": "release" },
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.png" },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Game Tracker",
+      "artifactName": "Game-Tracker-Setup.${ext}"
+    },
+    "mac": { "target": [{ "target": "dmg", "arch": ["arm64", "x64"] }], "icon": "build/icon.png", "category": "public.app-category.utilities" },
+    "dmg": { "artifactName": "Game-Tracker-${arch}.${ext}" }
+  }
+}
