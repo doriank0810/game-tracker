@@ -4,6 +4,7 @@ import * as router from './router.js';
 import * as store from './store.js';
 import * as data from './data.js';
 import * as tabs from './tabs.js';
+import * as sidebar from './sidebar.js';
 import { accentStyle } from './util.js';
 import { topBar, toast, hideToast, emptyBox, openLightbox, closeLightbox, lightboxOpen, closeSheet, sheetOpen } from './ui.js';
 import { initClips } from './clip.js';
@@ -132,6 +133,7 @@ async function doRender(route, { scroll, savedScroll }) {
   }
   if (my !== token) return;
   tabs.endRender(!!route.gameId);
+  sidebar.update(route);
   if (scroll === 'top') window.scrollTo(0, 0);
   else if (scroll === 'restore') window.scrollTo(0, savedScroll);
   updateChrome();
@@ -181,6 +183,16 @@ window.addEventListener(
       e.preventDefault();
       if (lightboxOpen()) closeLightbox();
       else closeSheet({ animate: true });
+      return;
+    }
+    // "/" or Ctrl/Cmd+K: search all games (a keyboard is a desktop thing).
+    const k = e.key.toLowerCase();
+    if (((k === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) || (k === 'k' && (e.ctrlKey || e.metaKey))) && !lightboxOpen() && !sheetOpen()) {
+      if (k === '/' && isTyping()) return;
+      e.preventDefault();
+      const q = root.querySelector('.global-q');
+      if (q) q.focus();
+      else router.navigate('#/search');
     }
   },
   true

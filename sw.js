@@ -16,7 +16,7 @@
  *   youtube.com IFrame API): never touched or cached by this worker; they
  *   always come straight from the network.
  */
-const VERSION = '2.1.1';
+const VERSION = '2.2.0';
 const SHELL_CACHE = `gt-shell-${VERSION}`;
 const DATA_CACHE = 'gt-data';
 const MEDIA_CACHE = 'gt-media';
@@ -41,6 +41,7 @@ const SHELL_FILES = [
   'js/clip.js',
   'js/ladder.js',
   'js/tabs.js',
+  'js/sidebar.js',
   'js/views/home.js',
   'js/views/game.js',
   'js/views/hubs.js',

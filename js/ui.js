@@ -620,7 +620,8 @@ function dragToClose(panel, handle) {
   handle.addEventListener(
     'touchstart',
     (e) => {
-      if (e.touches.length !== 1 || e.target.closest('button')) return;
+      // On desktop the sheet is a centred dialog: nothing to drag.
+      if (e.touches.length !== 1 || e.target.closest('button') || matchMedia('(min-width: 1024px)').matches) return;
       y0 = e.touches[0].clientY;
       dy = 0;
       panel.style.transition = 'none';
