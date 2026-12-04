@@ -8,7 +8,11 @@
    "Hidden quests",
    "Car lists",
    "Best settings",
+   "Robberies",
    "Loadouts",
+   "Outfits for Jason",
+   "Outfits for Lucia",
+   "Clothes shops",
    "How it works",
    "Tips"
   ]
@@ -1111,7 +1115,9 @@
        "detail": "Needs the dye pack jammer.\n\nAfter That's Where the Money Is. Tips cost a fee, or tail vans yourself.\n\n**Reward:** $65k-$205k per vault; 5 big vaults = trophy",
        "activity": "robberies",
        "value": 1,
-       "after": 102
+       "after": 102,
+       "guide": "rob-security-vans",
+       "autoComplete": false
       }
      ]
     },
@@ -1212,7 +1218,7 @@
     },
     {
      "id": "secrets",
-     "title": "Secrets and puzzles",
+     "title": "Secrets and hidden tricks",
      "class": "Side missions",
      "items": [
       {
@@ -1220,6 +1226,351 @@
        "title": "Pelican Valley Outpost puzzle",
        "tip": "Pelican Valley Outpost",
        "detail": "Explore the outpost, find clues and work the equipment.\n\n**Reward:** Secret",
+       "activity": "secrets",
+       "value": 3
+      },
+      {
+       "id": "secret-engine-running",
+       "title": "Leave the engine running",
+       "tip": "Any car",
+       "detail": "Double-tap Triangle / Y when getting out. The engine stays on and you drive off at once. It does not work on helicopters. Add a little throttle while doing it and the empty car shoots forward.\n\n**You get:** Seconds saved on every getaway\n\nSee it: https://www.youtube.com/watch?v=ycphR7kiG3M&t=633s",
+       "activity": "secrets",
+       "value": 3
+      },
+      {
+       "id": "secret-heat-clues",
+       "title": "How police recognise you",
+       "tip": "Icons under the wanted stars",
+       "detail": "Each icon is one clue: partner, clothes, face, car. A visible gun is a clue too. Hollow stars mean incognito. Clear clues one by one: split up, change the full outfit (one hat is not enough), take the mask off and add hat and glasses, swap or respray the car, holster the gun. Inside a car your clothes do not show.\n\n**You get:** You can drive past police with stars still showing",
+       "activity": "secrets",
+       "value": 3
+      },
+      {
+       "id": "secret-mask-rules",
+       "title": "A mask is itself a clue",
+       "tip": "Item wheel",
+       "detail": "Put the mask on just before the crime and take it off right after. Wearing it gives the 'appearance' clue even with no witness. Hat and sunglasses do not. An outfit can become wanted by itself: change it.\n\n**You get:** Fewer clues",
+       "activity": "secrets",
+       "value": 3
+      },
+      {
+       "id": "secret-throwaway-outfits",
+       "title": "Throwaway outfits",
+       "tip": "Clothing stores and gyms",
+       "detail": "Threaten a clothing-store worker and take an outfit off a display. Or buy a gym membership and put on gym clothes in the changing room. Leave wearing it. After the job, open the inventory and take it off: you are back in your own clothes at once, no trunk needed.\n\n**You get:** Instant outfit change anywhere\n\nSee it: https://www.youtube.com/watch?v=RYeZyophzsY&t=15s",
+       "activity": "secrets",
+       "value": 3
+      },
+      {
+       "id": "secret-binoculars-safe-code",
+       "title": "Read safe codes from outside",
+       "tip": "Banks with a glass front",
+       "detail": "Stand outside. Use binoculars. Zoom on the note or screen with the code. Then mask up and go in.\n\n**You get:** Safe code with no search and no threat\n\nSee it: https://www.youtube.com/watch?v=J9_hNtLdk9s&t=733s",
+       "activity": "secrets",
+       "value": 3
+      },
+      {
+       "id": "secret-focus-reads",
+       "title": "What Focus really shows",
+       "tip": "Anywhere",
+       "detail": "Guards tied to the police glow blue. Cameras glow red. Full deposit boxes glow white. A pulse or sound waves on someone means curious, not alerted. Yellow spots on a body are the non-lethal hit points. It sees through walls but not through doors. Security vans leave speed trails. Staff who know a safe code are marked.\n\n**You get:** Faster, cleaner robberies",
+       "activity": "secrets",
+       "value": 3
+      },
+      {
+       "id": "secret-map-arrow",
+       "title": "Your map arrow tells you if you are hidden",
+       "tip": "Minimap",
+       "detail": "Black ring around your arrow: hidden. White: pursued. The arrow also shows how much noise you make. A grey circle with a black pointer means you are concealed in a car or bush.\n\n**You get:** Know when it is safe to move",
+       "activity": "secrets",
+       "value": 3
+      },
+      {
+       "id": "secret-partner-orders",
+       "title": "Partner orders the game barely explains",
+       "tip": "Hold D-pad Right",
+       "detail": "'Distract the law' splits you up and pulls police away. 'Drive' sends them to the car. 'Hand over bag' moves loot. Tag two guards and shoot one: your partner shoots the other. Choke one and your partner takes the second.\n\n**You get:** Two-person stealth\n\nSee it: https://www.youtube.com/watch?v=RYeZyophzsY&t=247s",
+       "activity": "secrets",
+       "value": 3,
+       "after": 40
+      },
+      {
+       "id": "secret-suppressor-rules",
+       "title": "Suppressors are fully silent",
+       "tip": "Any stealth job",
+       "detail": "Nobody hears a suppressed shot. You are caught only if someone sees the hit or the bullet lands in their view. Never fire unsuppressed while hiding: the search circle jumps to you. Gun-butt knockouts need two hits with a pistol, one with a long gun.\n\n**You get:** Quiet takedowns",
+       "activity": "secrets",
+       "value": 3
+      },
+      {
+       "id": "secret-garage-doors-no-alarm",
+       "title": "Garage doors never trip an alarm",
+       "tip": "Stores, banks and compounds with a roll-up door",
+       "detail": "Crouch, open the garage door, go in. No alarm. Normal doors burst open if you sprint or press reload next to them: walk up and use the snap gun.\n\n**You get:** Free silent entry\n\nSee it: https://www.youtube.com/watch?v=PN-e-pnnXwk&t=0s",
+       "activity": "secrets",
+       "value": 3
+      },
+      {
+       "id": "secret-bank-body-armor",
+       "title": "Free body armor inside banks",
+       "tip": "Back rooms of the big banks, on the wall",
+       "detail": "Take the vest off the wall on your way through. Put it on before you walk out.\n\n**You get:** Free armor on every bank run",
+       "activity": "secrets",
+       "value": 3,
+       "after": 62
+      },
+      {
+       "id": "secret-pay-n-spray-cop",
+       "title": "Pay 'n' Spray with one police car behind you",
+       "tip": "Any Pay 'n' Spray; the best is the one between two alleys in Vice City",
+       "detail": "The shop will not open while you are seen. If only one officer follows you into the alley, shoot his knee. Once unseen, the door opens and the other cars often give up.\n\n**You get:** Car clue cleared mid-chase\n\nSee it: https://www.youtube.com/watch?v=eOMbST9pga4&t=1125s\n\n*From one source only.*",
+       "activity": "secrets",
+       "value": 3,
+       "after": 44
+      },
+      {
+       "id": "secret-ride-app-getaway",
+       "title": "Ride-app getaway",
+       "tip": "RydeMe app",
+       "detail": "Order a ride before the robbery. Get in before the crime is reported and skip the journey. If it is already reported, get in unseen and pay to speed up. Skip journey is blocked while the stars blink.\n\n**You get:** Leave the area with no chase\n\nSee it: https://www.youtube.com/watch?v=eOMbST9pga4&t=1502s\n\n*From one source only.*",
+       "activity": "secrets",
+       "value": 3,
+       "after": 13
+      },
+      {
+       "id": "secret-dive-escape",
+       "title": "Swim under the search",
+       "tip": "Any water in the red zone",
+       "detail": "Dive and swim underwater out of the red area. Surface for air, dive again. Watch for alligators in canals. Never come ashore at the Coast Guard station: instant 5 stars.\n\n**You get:** Lose police and helicopters",
+       "activity": "secrets",
+       "value": 3
+      },
+      {
+       "id": "secret-six-star-bunker",
+       "title": "The hidden bunker wipes a 6-star wanted level",
+       "tip": "North Mariana County: hatch in the forest west of Big Pine, north-west of Grassrivers. Keypad on the tree trunk behind you as you face away from the hatch.",
+       "detail": "Enter 085355. Go down. Restore power at the switch box. Stay inside until the stars blink out. The underwater facility does not work for this.\n\n**You get:** Wanted level gone, even 6 stars\n\nSee it: https://www.youtube.com/watch?v=LNuVDM-bApA&t=1193s",
+       "activity": "secrets",
+       "value": 3,
+       "image": "img/gta6/bb-a9885d-clear-the-six-star-wanted-level-by-entering-the-tank-bunker-in-gta-6.jpg"
+      },
+      {
+       "id": "secret-six-star-portal",
+       "title": "The time portal also wipes 6 stars",
+       "tip": "Reactor 2 at the Turtle Head power station, open 7 PM to 6 AM, after the 12-substation puzzle",
+       "detail": "Step through with any wanted level. It is zero on the other side and stays zero when you return. Fast travel, switching character or dying resets the puzzle switches, so finish it in one go.\n\n**You get:** Wanted level cleared",
+       "activity": "secrets",
+       "value": 3,
+       "image": "img/gta6/bm-84b917-tommy-vercetti-ee-featured-image.jpg"
+      },
+      {
+       "id": "secret-domestobot",
+       "title": "The robot with a hidden compartment",
+       "tip": "Vice City, Salton: Levelheaded Co. building just south of the Salton gun store. Go under the elevated highway to the back lot, past the parked semi, grey metal door right of the upright pallet. Last room past the white double doors.",
+       "detail": "Lock on to the robot. Make the rude gesture (hold L2, press R1). His torso opens. Loot it.\n\n**You get:** Crowex Submerge watch plus narcotics and marked bills, about $3,000",
+       "activity": "secrets",
+       "value": 3,
+       "image": "img/gta6/bm-ef8009-how-to-find-domestobot-in-gta-6-and-open-his-secret-loot-4.jpg",
+       "after": 44
+      },
+      {
+       "id": "secret-exploding-whale",
+       "title": "The beached whale",
+       "tip": "Northern tip of the beach just north of Capri, south-west of Gellhorn Raceway. No map icon.",
+       "detail": "Walk over the dunes to the carcass. Walk up to its belly or shoot it. Pick up everything that falls out.\n\n**You get:** 3 narcotics packets ($1,200 each), sometimes a meteorite fragment",
+       "activity": "secrets",
+       "value": 3,
+       "image": "img/gta6/bm-3b3963-gta-6-exploding-whale-location-and-loot-1.jpg"
+      },
+      {
+       "id": "secret-parrot-stash",
+       "title": "The talking parrot's stash",
+       "tip": "Behind Three Sheets Liquor in the Keys",
+       "detail": "Follow the parrot's voice out the back. Deal with the four guards (a bat lies nearby). Talk to the parrot. Go to the generator it mentions. Open the vent in the wall beside it.\n\n**You get:** Just under $1,500",
+       "activity": "secrets",
+       "value": 3,
+       "image": "https://i0.wp.com/playday.one/wp-content/uploads/2026/11/image-226-scaled.png"
+      },
+      {
+       "id": "secret-jetski-dog",
+       "title": "The dog on a jet ski",
+       "tip": "Gambit Bay, far offshore",
+       "detail": "Take a boat out. Jump in and swim away until you are stranded. A dog in sunglasses arrives on a jet ski. Ride with it to the dog beach. Find the stash there.\n\n**You get:** About $1,200",
+       "activity": "secrets",
+       "value": 3
+      },
+      {
+       "id": "secret-skydive-prank",
+       "title": "The storage-unit skydive",
+       "tip": "Vice City, southern Crosstown: Big House Storage Inc. Rear glass doors, doorway right of the yellow counter, lift to Storage Units.",
+       "detail": "Left out of the lift, left at the ladder, past the metal stairs, right at the end. Open the second blue shutter on the left. Drink from the white cup. You wake up falling: press the parachute prompt at once. Bring a parachute to be safe.\n\n**You get:** A unique coveralls outfit in your wardrobe",
+       "activity": "secrets",
+       "value": 3,
+       "image": "img/gta6/bm-3d3465-heli-drop-482a2a212ef0bf06.jpg",
+       "after": 44
+      },
+      {
+       "id": "secret-simulation-garage",
+       "title": "The conspiracy garage",
+       "tip": "Northern Belville: yellow house with a white picket fence, two palms and a San Andreas painting",
+       "detail": "Break into the garage. Read the board. Take the loot.\n\n**You get:** A meteorite (sells at pawn shops) and a rare purple collectible card",
+       "activity": "secrets",
+       "value": 3,
+       "image": "img/gta6/bm-54fe1f-garage-house-1f6860971be756eb.jpg",
+       "after": 26
+      },
+      {
+       "id": "secret-robot-warehouse",
+       "title": "The robot warehouse",
+       "tip": "Half-open warehouse at the edge of Vice City (no address published)",
+       "detail": "Walk in. The door shuts. Fight through the robots to the exit. Grab the card inside.\n\n**You get:** A collectible card\n\n*From one source only.*",
+       "activity": "secrets",
+       "value": 3,
+       "after": 44
+      },
+      {
+       "id": "secret-tower-man",
+       "title": "The man on the tower",
+       "tip": "Top of an R&D tower (place not published)",
+       "detail": "Spot the figure with a scope. Climb. He punches you and takes your cash. Block the ladder until the music stops, or make him fall. Loot him.\n\n**You get:** $2,000\n\n*From one source only.*",
+       "activity": "secrets",
+       "value": 3
+      },
+      {
+       "id": "secret-sos-island",
+       "title": "The SOS island",
+       "tip": "Small island past Leonida Bay with SOS spelled in trash",
+       "detail": "Land. Find the phone under the letters. Pick up the meteorite piece.\n\n**You get:** A meteorite piece to sell\n\n*From one source only.*",
+       "activity": "secrets",
+       "value": 3
+      },
+      {
+       "id": "secret-underwater-lab",
+       "title": "Underwater research facility",
+       "tip": "Seabed off the southern tip of Belpoint, Mariana County, west of Bobcat Bight. No wreck marks it.",
+       "detail": "Go by the dive boat. Anchor. Use scuba and the metal detector and follow the beeps. Inside, log on at the terminal. Collect the nearby five-piece treasure set too: it pays extra as a full set.\n\n**You get:** Meteorite, narcotics, adrenaline, first aid kit, plus a bonus treasure set\n\n*From one source only.*",
+       "activity": "secrets",
+       "value": 3,
+       "after": 9
+      },
+      {
+       "id": "secret-farm-job-armor",
+       "title": "Free armor and explosives on a farm job",
+       "tip": "Belville, Farm Fix compound storage room, during the crop-duster contact's chemicals job",
+       "detail": "At the wooden workbench by the exit door, take the body armor. Open the white explosives box on the counter to the left. Take the grenades and sticky bombs.\n\n**You get:** Free vest, frag grenades, sticky bombs",
+       "activity": "secrets",
+       "value": 3,
+       "image": "https://cdn.nerdschalk.com/wp-content/uploads/2026/11/free-body-armor-location-where-to-find-it-during-hazardous-m-shot-05-8d9ff218-wm-br.jpg",
+       "after": 26
+      },
+      {
+       "id": "secret-gang-lockers",
+       "title": "Free explosives in gang sites",
+       "tip": "White lockers inside gang bases",
+       "detail": "Open the white locker. Take frag grenades and sticky bombs. Some sites have Molotovs: they alert police far less than grenades.\n\n**You get:** Free throwables\n\n*From one source only.*",
+       "activity": "secrets",
+       "value": 3
+      },
+      {
+       "id": "secret-crab-hut-extras",
+       "title": "Crab hut: the parts people miss",
+       "tip": "Island hut in the swamp county near Pelican Valley, by boat",
+       "detail": "Pull the power switch behind the house first. Computer password CLEAVES. Big safe 0072. Dock shack keypad 0212: SMG on the floor and a stash bag worth $10,000. Jump down in that room and open the garage door: a free jet ski. Come back with the cut-off tool for the locked crate.\n\n**You get:** $10,000 stash bag, cash, a jet ski\n\nSee it: https://www.youtube.com/watch?v=5ap9-onXybw&t=185s",
+       "activity": "secrets",
+       "value": 3,
+       "image": "img/gta6/mw-241855-codes-outpost-note.webp"
+      },
+      {
+       "id": "secret-radio-tower-parachute",
+       "title": "Radio tower in the Keys",
+       "tip": "Radio tower near the first fence's place in the Keys",
+       "detail": "Scan it with the phone (it is a landmark). Climb; sprint on ladders to go faster. Take the card inside, the cash in the side compartment (about $150) and the parachute bag at the very top. Jump.\n\n**You get:** Collectible card, cash, a free parachute\n\nSee it: https://www.youtube.com/watch?v=5ap9-onXybw&t=823s",
+       "activity": "secrets",
+       "value": 3
+      },
+      {
+       "id": "secret-fixed-safe-codes",
+       "title": "Fixed safe codes outside robberies",
+       "tip": "Named safes with a code that is the same for everyone",
+       "detail": "Cottonmouth Lake abandoned trailer, safe under the microwave: 44017 (rare card and cash). Deserted house in Emerald Springs: 23554 (cash and a rare card). Marbelle Hotel roof safe: 955214 (luxury watch). Stone Hills firewatch shed: 69185. Port Gellhorn trailer with the green note: 5710. Bank, store, pawn and loan safes are random per save: never copy those from a video.\n\n**You get:** Cash, rare cards, a watch",
+       "activity": "secrets",
+       "value": 3,
+       "image": "img/gta6/mw-97de12-robbery-safe-code-help.webp"
+      },
+      {
+       "id": "secret-garage-codes",
+       "title": "Keypad codes for garages with rare cars",
+       "tip": "Locked garages around Leonida (the cars are already in the vehicle list)",
+       "detail": "Orchard garage near Manifest Canyon: 360782. Key Lento party house on Dolphin Dr: 092319. Trailer-home garage in Moreau: 6156. Garage on the east edge of Grayson: 2727. Locked barn in Frogswater, west of Ambrosia: 120113 (code found on a card in the mining tunnel north of the state prison).\n\n**You get:** Entry to five hidden cars",
+       "activity": "secrets",
+       "value": 3
+      },
+      {
+       "id": "secret-black-eagle",
+       "title": "Black Eagle door and safe",
+       "tip": "Balsero",
+       "detail": "Door code 789987. Safe code 031462.\n\n**You get:** About $5,100 and a unique heavy pistol\n\n*From one source only.*",
+       "activity": "secrets",
+       "value": 3,
+       "after": 44
+      },
+      {
+       "id": "secret-forklift-theft",
+       "title": "A forklift is not theft",
+       "tip": "Supercar dealership; forklifts at the construction site next door",
+       "detail": "Winching a car away counts as theft. Lifting it with a forklift does not: staff ignore it.\n\n**You get:** A supercar with no wanted level\n\nSee it: https://www.youtube.com/watch?v=eOMbST9pga4&t=1426s\n\n*From one source only.*",
+       "activity": "secrets",
+       "value": 3,
+       "after": 44
+      },
+      {
+       "id": "secret-own-your-guns",
+       "title": "Picked-up guns are not yours yet",
+       "tip": "Your own car's trunk",
+       "detail": "A found gun is lost if you are wasted or busted. Store it in a car you own and it becomes permanent. Open the loadout from the driver's seat; no need to walk to the trunk.\n\n**You get:** Keep rare guns for good",
+       "activity": "secrets",
+       "value": 3
+      },
+      {
+       "id": "secret-hidden-buildings",
+       "title": "Which buildings you can enter",
+       "tip": "Map",
+       "detail": "Dark blue buildings can be entered. Light blue ones cannot. Unmarked houses and trailers can hold drugs and guns. Some rooftops hide cash boxes; one is on a tattoo parlor roof.\n\n**You get:** Free loot\n\n*From one source only.*",
+       "activity": "secrets",
+       "value": 3
+      },
+      {
+       "id": "secret-film-the-cops",
+       "title": "Odd street events worth a try",
+       "tip": "Random events",
+       "detail": "See police planting evidence on someone? Film it from a distance with the phone: they let the person go. Stay back or they draw. Banana robber in a store: tell the clerk it is only a banana for free items.\n\n**You get:** Free items, a clean conscience\n\n*From one source only.*",
+       "activity": "secrets",
+       "value": 3
+      },
+      {
+       "id": "secret-cheat-codes",
+       "title": "Cheat codes exist, with a price",
+       "tip": "Phone out (D-pad Up), hold L1+R1, enter the code. The list shows under Progress after the credits.",
+       "detail": "Unlimited Focus: Down Up Up Down Down Down Up Down Up Right. Cycle weather: Down Right Up Down Right Up Right. $250,000: Up Right Down Left Up Left Down Right (needs $250,000 fenced). Others unlock through challenges (workouts, range medals, sets). 61 cheats in all. Any cheat switches off saving and trophies for that session.\n\n**You get:** Sandbox fun after the story",
+       "activity": "secrets",
+       "value": 3,
+       "image": "img/gta6/mw-41550e-img25-cheat-menu-250000.webp",
+       "after": 114
+      },
+      {
+       "id": "secret-npc-robbers",
+       "title": "Other robbers hit banks too",
+       "tip": "Any bank",
+       "detail": "NPC crews can rob a bank before you. It then stays shut even when the map says open. A van can also turn up without a tip and leave a vault open: if you see one stopped at a big bank, go.\n\n**You get:** A free vault now and then\n\n*From one source only.*",
+       "activity": "secrets",
+       "value": 3,
+       "after": 62
+      },
+      {
+       "id": "secret-dog-petting",
+       "title": "Quiet a guard dog",
+       "tip": "Gang sites with dogs",
+       "detail": "Walk up and pet the barking dog. It calms down and stops giving you away.\n\n**You get:** Stealth kept\n\n*From one source only.*",
        "activity": "secrets",
        "value": 3
       }
@@ -7586,9 +7937,608 @@
        "activity": "editions",
        "value": 3,
        "image": "img/gta6/mw-d00c29-launch-pastel-linen-suit.webp"
+      },
+      {
+       "id": "look-gloves-glitch",
+       "title": "Gloves (the only way to get them)",
+       "tip": "Ocean Beach, Vice City",
+       "detail": "No shop sells gloves. They can be kept from the side job Mall Rats (starts on the south side of Ocean Beach). Before starting: make a manual save and leave one saved-outfit slot empty. During the job, while wearing its outfit with gloves, enter the Nola store (first on the right), put a pair of glasses on and off, equip a pair of shoes, then choose Save Outfit. The gloves stay on that saved outfit and every other piece of it can be changed afterwards. Repeat for the other character. It is a glitch, so a patch may remove it. Gloves change nothing in gameplay.",
+       "tags": [
+        "Worth it"
+       ],
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/gr-78199f-how-to-get-gloves-in-gta-6-1.jpg",
+       "after": 44
+      },
+      {
+       "id": "look-throwaway-outfit",
+       "title": "Free throwaway outfit",
+       "tip": "Any clothing shop",
+       "detail": "Aim a gun at the cashier: a rack is marked Take Outfit and gives a free full change of clothes. One at a time, it is lost if you are busted or killed, and that shop will not serve you again until you sleep.",
+       "tags": [
+        "Worth it"
+       ],
+       "activity": "clothes",
+       "value": 3
+      },
+      {
+       "id": "look-king-gator-cap",
+       "title": "King Gator Cap (Fern Green & White)",
+       "tip": "King Gator Adventure Golf",
+       "detail": "Finish one game of mini golf to unlock the cap.",
+       "tags": [
+        "Worth it"
+       ],
+       "activity": "clothes",
+       "value": 3
+      },
+      {
+       "id": "look-ajax-gym-shirt",
+       "title": "Ajax Sports T-Shirt",
+       "tip": "Ajax Gym",
+       "detail": "Comes with the $1,800 gym membership. Gym locker rooms also let you change outfit.",
+       "tags": [
+        "Worth it"
+       ],
+       "activity": "clothes",
+       "value": 3
+      },
+      {
+       "id": "look-ultimate-good-time-gear",
+       "title": "Good Time Gear outfit",
+       "tip": "Wardrobe at home",
+       "detail": "Ultimate Edition only. Appears in the wardrobe from Chapter 4.",
+       "tags": [
+        "Worth it"
+       ],
+       "activity": "clothes",
+       "value": 3,
+       "after": 77
+      },
+      {
+       "id": "look-ultimate-vice-city-style",
+       "title": "Vice City Style outfit",
+       "tip": "Wardrobe at home",
+       "detail": "Ultimate Edition only. Appears in the wardrobe from Chapter 5.",
+       "tags": [
+        "Worth it"
+       ],
+       "activity": "clothes",
+       "value": 3,
+       "after": 106
+      },
+      {
+       "id": "look-found-sunglasses",
+       "title": "Sunglasses found in the world",
+       "tip": "Anywhere",
+       "detail": "Glasses picked up outside shops are only kept once you store them at the wardrobe.\n\n*From one source only.*",
+       "tags": [
+        "Worth it"
+       ],
+       "activity": "clothes",
+       "value": 3
+      },
+      {
+       "id": "look-police-armor-trunk",
+       "title": "Body armor from police car trunks",
+       "tip": "Parked police cars",
+       "detail": "Reported: plate carriers can be taken from the trunk of police cars instead of paying $250. A police hat is also reported as lootable from an officer. Neither is confirmed by a second source.\n\n*From one source only.*",
+       "tags": [
+        "Worth it"
+       ],
+       "activity": "clothes",
+       "value": 3
+      },
+      {
+       "id": "look-eris-locked-rewards",
+       "title": "Two locked Eris items",
+       "tip": "Eris flagship store, Vice City",
+       "detail": "Two items on the shelves are shown as locked rewards. What unlocks them is not documented yet.\n\n*From one source only.*",
+       "tags": [
+        "Worth it"
+       ],
+       "activity": "clothes",
+       "value": 3
       }
      ],
      "image": "img/gta6/mw-e62db3-c30r-tommy-shirt.webp"
+    },
+    {
+     "id": "outfits-jason",
+     "title": "Outfits for Jason",
+     "class": "Outfits",
+     "note": "Full looks, piece by piece, with the shop for each",
+     "items": [
+      {
+       "id": "fit-jason-tactical-black-ops",
+       "title": "Black ops tactical",
+       "tip": "Tactical · about $604",
+       "detail": "The full black tactical kit from the video: gray camo combat shirt, black camo kneepad cargos, plate carrier, face bandana and tactical boots. Looks like a special forces operator.",
+       "guide": "outfit-jason-tactical-black-ops",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 2,
+       "image": "img/gta6/kg-b05324-gta-6-tactical-and-military-outfits-1024x577.jpg",
+       "after": 44
+      },
+      {
+       "id": "fit-jason-tactical-tan-camo",
+       "title": "Tan camo tactical",
+       "tip": "Tactical · about $440",
+       "detail": "The second kit from the same video: the brown camo Big Shots set with a brown plate carrier and an olive neck gaiter. Desert soldier look, and the cheapest full tactical outfit.",
+       "guide": "outfit-jason-tactical-tan-camo",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 2,
+       "image": "img/gta6/mw-4daa7f-c27c-big-shots-tactical-gear.webp",
+       "after": 34
+      },
+      {
+       "id": "fit-jason-tactical-operator",
+       "title": "Operator: tee and plate carrier",
+       "tip": "Tactical · about $546",
+       "detail": "The tryhard look: plain faded black tee under a black plate carrier, black gaiter, kneepad cargos. Lighter than the full combat shirt and works in the city.",
+       "guide": "outfit-jason-tactical-operator",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 2,
+       "image": "img/gta6/gf-465c16-7bda611f-e4d2-44e3-a741-6aa06f5a07be.jpg",
+       "after": 34
+      },
+      {
+       "id": "fit-jason-tactical-blackout",
+       "title": "Blackout stealth",
+       "tip": "All-black stealth / heist · about $605",
+       "detail": "Everything black: hoodie, cargos, plate carrier, gaiter up over the face. The heist outfit.",
+       "guide": "outfit-jason-tactical-blackout",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/gf-51fe35-143c0b7d-0237-4d37-8777-02929bcb544d.jpg",
+       "after": 44
+      },
+      {
+       "id": "fit-jason-tactical-contractor",
+       "title": "Private contractor",
+       "tip": "Military surplus · about $560",
+       "detail": "Gray hoodie under a brown plate carrier with digital camo cargos and a camo cap. The off-duty mercenary look.",
+       "guide": "outfit-jason-tactical-contractor",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/gf-aa3bba-85d3d96a-fbb8-4eca-ae24-e12a28c4b318.jpg",
+       "after": 34
+      },
+      {
+       "id": "fit-jason-surplus-bickle",
+       "title": "Army surplus jacket (Travis Bickle)",
+       "tip": "Military surplus · about $821",
+       "detail": "Olive jungle jacket, gray jeans, beaten brown boots and gold aviators.",
+       "guide": "outfit-jason-surplus-bickle",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/gf-0a254e-7b6967ee-674f-4ce2-ba65-61c83dddf220.jpg",
+       "after": 44
+      },
+      {
+       "id": "fit-jason-stealth-utility",
+       "title": "Black utility (Chris Redfield)",
+       "tip": "All-black stealth / heist · about $287",
+       "detail": "Tight black long sleeve, faded black cargos, black logger boots. Stealth without the armor.",
+       "guide": "outfit-jason-stealth-utility",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/gf-4edc81-b9518829-a76e-46fd-a3d0-5f6148a1cf33.jpg",
+       "after": 34
+      },
+      {
+       "id": "fit-jason-suit-black",
+       "title": "All-black suit (John Wick)",
+       "tip": "Suit / formal · about $1,968",
+       "detail": "Black blazer, black shirt, black pressed pants, black brogues. Nothing else.",
+       "guide": "outfit-jason-suit-black",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/gf-e0b950-80df6805-4fc3-426d-99b4-8acfb3b90b4d.jpg",
+       "after": 44
+      },
+      {
+       "id": "fit-jason-nightlife-montana",
+       "title": "Vice City nightlife (Tony Montana)",
+       "tip": "Vice City nightlife · about $1,715",
+       "detail": "Taupe pinstripe suit over an open burgundy Cuban shirt with a gold chain. The 80s Vice City kingpin.",
+       "guide": "outfit-jason-nightlife-montana",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/gf-e368a7-c6a1ab35-35a6-40cb-bf44-336309108f60.jpg",
+       "after": 34
+      },
+      {
+       "id": "fit-jason-biker",
+       "title": "Biker",
+       "tip": "Biker · about $289",
+       "detail": "Black Harrington jacket, black leather jeans and tan logger boots, with gold jewellery.",
+       "guide": "outfit-jason-biker",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/gf-bd7f36-01e9183e-7167-44ed-bb9b-0d7fbcd3c06b.jpg",
+       "after": 34
+      },
+      {
+       "id": "fit-jason-cowboy",
+       "title": "Leonida cowboy (Arthur Morgan)",
+       "tip": "Cowboy / Leonida country · about $398",
+       "detail": "Leather cowboy hat, tan chore jacket over a denim shirt, black jeans and brown work boots.",
+       "guide": "outfit-jason-cowboy",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/gf-48cbb7-48967f8e-981d-471d-9bbd-26fbde16829d.jpg",
+       "after": 34
+      },
+      {
+       "id": "fit-jason-streetwear-denim",
+       "title": "Double denim streetwear",
+       "tip": "Streetwear · about $584",
+       "detail": "Dark trucker jacket over a navy tee with raw indigo jeans and a navy cap. All Slinger.",
+       "guide": "outfit-jason-streetwear-denim",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/mw-a1b047-c27c-slinger-apparel-jason.webp",
+       "after": 34
+      },
+      {
+       "id": "fit-jason-streetwear-dark",
+       "title": "Dark street casual",
+       "tip": "Streetwear · about $89",
+       "detail": "Black long sleeve, mesh shorts, camo trainers, white socks and a heavy chain.",
+       "guide": "outfit-jason-streetwear-dark",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/gf-9dc64d-02f21108-f891-40ea-b794-804ee31f294e.jpg",
+       "after": 34
+      },
+      {
+       "id": "fit-jason-sport-eris-red",
+       "title": "Eris sportswear, dark red",
+       "tip": "Sportswear · about $800",
+       "detail": "Matching dark red Eris top, cap and shorts with black slides.",
+       "guide": "outfit-jason-sport-eris-red",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "after": 44
+      },
+      {
+       "id": "fit-jason-beach-magnum",
+       "title": "Beach (Magnum P.I.)",
+       "tip": "Beach · about $562",
+       "detail": "Black botanical Cuban shirt, light jeans and worn black boots.",
+       "guide": "outfit-jason-beach-magnum",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/gf-e81fc8-c673f419-8cee-48e2-8066-fcc28e2a0edb.jpg",
+       "after": 34
+      },
+      {
+       "id": "fit-jason-vice-classic",
+       "title": "Classic Vice City (Tommy Vercetti)",
+       "tip": "Vice City classic · about $2,387",
+       "detail": "Teal palm Hawaiian shirt, dark jeans, white tennis shoes, gold chain and gold watch.",
+       "guide": "outfit-jason-vice-classic",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/gf-601ea2-ecba8a2b-c638-471e-bc47-b9f14055452e.jpg",
+       "after": 44
+      },
+      {
+       "id": "fit-jason-racer-driver",
+       "title": "The Driver",
+       "tip": "Racer / driver · about $566",
+       "detail": "White henley, slim black jeans, black brogues. Clean getaway-driver look.",
+       "guide": "outfit-jason-racer-driver",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/gf-3c77ed-a2705efc-787b-4eaa-afa0-f96cac01e59a.jpg",
+       "after": 34
+      },
+      {
+       "id": "fit-jason-suit-grey-pinstripe",
+       "title": "Gray pinstripe heist suit",
+       "tip": "Suit / formal · about $1,890",
+       "detail": "Deep gray pinstripe blazer, pewter pinstripe pants, white shirt, patent brogues.",
+       "guide": "outfit-jason-suit-grey-pinstripe",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/gf-321e62-68ab2d16-7189-47bf-a007-29ffbc610f83.jpg",
+       "after": 44
+      },
+      {
+       "id": "fit-jason-luxury-tucci",
+       "title": "Ferruccio Tucci Finery",
+       "tip": "Luxury designer · about $2,899",
+       "detail": "The most expensive ready-made look for Jason, bought as one set.",
+       "guide": "outfit-jason-luxury-tucci",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/mw-036f64-c22h-clothes-ferruccio-tucci-finery.webp",
+       "after": 34
+      },
+      {
+       "id": "fit-jason-luxury-nola",
+       "title": "Nola Finery",
+       "tip": "Luxury designer · about $2,229",
+       "detail": "Gator print shirt and linen pants, sold as one set. Rich and relaxed.",
+       "guide": "outfit-jason-luxury-nola",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/mw-8a7ce8-c03v-jason-nola-nola-finery-gator-shirt-linen-pants.webp",
+       "after": 44
+      }
+     ],
+     "image": "img/gta6/kg-b05324-gta-6-tactical-and-military-outfits-1024x577.jpg"
+    },
+    {
+     "id": "outfits-lucia",
+     "title": "Outfits for Lucia",
+     "class": "Outfits",
+     "note": "Full looks, piece by piece, with the shop for each",
+     "items": [
+      {
+       "id": "fit-lucia-tactical-black-ops",
+       "title": "Black ops tactical",
+       "tip": "Tactical · about $547",
+       "detail": "Lucia's version of the full tactical kit: gray camo combat shirt, plate carrier, black gaiter and beanie, tactical boots.",
+       "guide": "outfit-lucia-tactical-black-ops",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 2,
+       "image": "img/gta6/gf-267650-e707b5bf-30ef-42dd-b9f8-74d7b453e262.jpg",
+       "after": 44
+      },
+      {
+       "id": "fit-lucia-tactical-lu",
+       "title": "Tactical Lu",
+       "tip": "Tactical · about $510",
+       "detail": "Black long sleeve under a plate carrier, green tactical cargos, beanie, gaiter and wraparound shades.",
+       "guide": "outfit-lucia-tactical-lu",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 2,
+       "image": "img/gta6/gf-dc010c-05ccf24c-bd1e-4c1c-9f27-b6b8fe41943a.jpg",
+       "after": 34
+      },
+      {
+       "id": "fit-lucia-tactical-woodland",
+       "title": "Woodland recon",
+       "tip": "Military surplus · about $300",
+       "detail": "Forest camo windbreaker, green cargos, green tactical boots, leafy camo gaiter and beanie. Made for the swamps and the north.",
+       "guide": "outfit-lucia-tactical-woodland",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/gf-a93b63-1d3d2af0-b3ee-45b0-8cb3-85b570c7c9b5.jpg",
+       "after": 34
+      },
+      {
+       "id": "fit-lucia-stealth-mesh-cargos",
+       "title": "Black mesh and cargos",
+       "tip": "All-black stealth / heist · about $249",
+       "detail": "Black mesh top, black utility cargos, black low tops. Cheap, dark and sharp.",
+       "guide": "outfit-lucia-stealth-mesh-cargos",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/gf-04ac59-7e1a0ba8-628f-497f-a32b-00488ba76bc7.jpg",
+       "after": 34
+      },
+      {
+       "id": "fit-lucia-goth",
+       "title": "Goth",
+       "tip": "All-black stealth / heist · about $1,259",
+       "detail": "Black distressed biker jacket over a black mesh top with a black satin maxi skirt and beanie.",
+       "guide": "outfit-lucia-goth",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/gf-45a552-c2d8eb2a-6519-44be-85af-58ce3ffabf6d.jpg",
+       "after": 44
+      },
+      {
+       "id": "fit-lucia-biker",
+       "title": "Biker girl",
+       "tip": "Biker / racer · about $522",
+       "detail": "Nagasaki racing jacket over a black crop tank with black cargos.",
+       "guide": "outfit-lucia-biker",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/gf-68e932-00b7ca89-c6d8-4477-81b3-c0eed5037613.jpg",
+       "after": 34
+      },
+      {
+       "id": "fit-lucia-cowgirl",
+       "title": "Cowgirl",
+       "tip": "Cowboy / Leonida country · about $146",
+       "detail": "Leather cowboy hat, white worn shirt, denim cutoffs and snakeskin cowboy boots.",
+       "guide": "outfit-lucia-cowgirl",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/gf-4796f0-aea0aca7-50ed-4ca0-ab8f-0e28cd0b962f.jpg",
+       "after": 34
+      },
+      {
+       "id": "fit-lucia-formal-trinity",
+       "title": "All-black formal (Trinity)",
+       "tip": "Suit / formal · about $3,035",
+       "detail": "Black turtleneck bodysuit, pinstripe dress pants, patent court shoes and cat eye shades. The assassin look.",
+       "guide": "outfit-lucia-formal-trinity",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/gf-127b94-a4bae5a4-9cf7-42bc-bc2f-5eb4a065b4a8.jpg",
+       "after": 34
+      },
+      {
+       "id": "fit-lucia-nightlife-satin",
+       "title": "Black satin night out",
+       "tip": "Vice City nightlife · about $3,592",
+       "detail": "Black satin halter top and high split maxi skirt with gold jewellery.",
+       "guide": "outfit-lucia-nightlife-satin",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "after": 44
+      },
+      {
+       "id": "fit-lucia-nightlife-fur",
+       "title": "Vice City night out",
+       "tip": "Vice City nightlife · about $3,850",
+       "detail": "Snow leopard fur jacket over a glitter top, black pencil skirt, diamonds and black heels.",
+       "guide": "outfit-lucia-nightlife-fur",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/gf-3fe4ae-b4c30c5a-fa11-48a1-bccf-38dcd048a30b.jpg",
+       "after": 44
+      },
+      {
+       "id": "fit-lucia-business-camel",
+       "title": "Camel business suit",
+       "tip": "Suit / formal · about $1,189",
+       "detail": "Camel blazer and linen pants over a white tee with champagne heels.",
+       "guide": "outfit-lucia-business-camel",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/gf-4e8651-1138b114-2283-43d4-941c-39a63fdf5a9c.jpg",
+       "after": 34
+      },
+      {
+       "id": "fit-lucia-beach-boho",
+       "title": "Boho beach",
+       "tip": "Beach · about $2,568",
+       "detail": "Head scarf, black bikini top, white lace shrug, ecru cutoffs and tall suede boots.",
+       "guide": "outfit-lucia-beach-boho",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/gf-ef71c3-1d5c40bb-c77d-44b7-92d3-c9be5ae7230c.jpg",
+       "after": 34
+      },
+      {
+       "id": "fit-lucia-old-money",
+       "title": "Old money",
+       "tip": "Luxury designer · about $3,599",
+       "detail": "Glitter strappy top, ivory linen pants and black crocodile knee boots.",
+       "guide": "outfit-lucia-old-money",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/gf-f4a575-2cd16c57-9ae4-4ebb-8c93-937e9464a816.jpg",
+       "after": 44
+      },
+      {
+       "id": "fit-lucia-luxury-mafia-wife",
+       "title": "Mafia wife",
+       "tip": "Luxury designer · about $4,847",
+       "detail": "Plaid corset and mini skirt, burgundy knee boots and a lot of gold and diamonds.",
+       "guide": "outfit-lucia-luxury-mafia-wife",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/gf-a9c497-fd982ae8-ad82-431e-a1d2-3ab6eed2f359.jpg",
+       "after": 44
+      },
+      {
+       "id": "fit-lucia-luxury-nola",
+       "title": "Nola Finery",
+       "tip": "Luxury designer · about $4,249",
+       "detail": "The Nola dress and boots, sold as one set. Her most expensive ready-made look.",
+       "guide": "outfit-lucia-luxury-nola",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/mw-aebab8-c23a-nola-finery-nola.webp",
+       "after": 44
+      },
+      {
+       "id": "fit-lucia-gym",
+       "title": "Gym day",
+       "tip": "Sportswear · about $1,291",
+       "detail": "White cross strap sports bra, teal training shorts and white trainers.",
+       "guide": "outfit-lucia-gym",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/gf-fdfae7-ca7dff94-d7ea-4df2-a2af-e7a873f808a5.jpg",
+       "after": 44
+      },
+      {
+       "id": "fit-lucia-streetwear-suburban",
+       "title": "Suburban streetwear",
+       "tip": "Streetwear · about $310",
+       "detail": "Bigness bra top and denim shorts, sold as one Suburban set.",
+       "guide": "outfit-lucia-streetwear-suburban",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/mw-e4ae72-c27c-suburban-fit-lucia.webp",
+       "after": 34
+      },
+      {
+       "id": "fit-lucia-y2k-pink",
+       "title": "Y2K pink denim",
+       "tip": "Streetwear · about $787",
+       "detail": "Light pink cropped denim jacket, blossom pink baggy jeans and white high tops.",
+       "guide": "outfit-lucia-y2k-pink",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/gf-a401b8-68d3e4e3-0eae-4dc0-9a6b-687cfb2855fb.jpg",
+       "after": 44
+      },
+      {
+       "id": "fit-lucia-racer-orange",
+       "title": "Orange racer",
+       "tip": "Biker / racer · about $756",
+       "detail": "Racing jacket over a neon orange crop top, black leather baggy jeans and orange trainers.",
+       "guide": "outfit-lucia-racer-orange",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/gf-93bb21-0879572b-c0e2-406d-8150-83b2b2047034.jpg",
+       "after": 34
+      },
+      {
+       "id": "fit-lucia-90s-slip",
+       "title": "90s slip dress",
+       "tip": "Vintage · about $891",
+       "detail": "Green tartan satin slip dress with black pearl heels. One $22 dress does the whole look.",
+       "guide": "outfit-lucia-90s-slip",
+       "autoComplete": false,
+       "activity": "clothes",
+       "value": 3,
+       "image": "img/gta6/mw-e1cc35-lucia-bargain-satin-slip-dress.webp",
+       "after": 44
+      }
+     ],
+     "image": "img/gta6/gf-267650-e707b5bf-30ef-42dd-b9f8-74d7b453e262.jpg"
     }
    ]
   },
@@ -7690,7 +8640,9 @@
        "detail": "**Pays:** ~$10,000 a run\n\n1. Drive a car you own (a pickup holds 4 bags) to the red warehouse east of Hamlet by the three pools off the highway.\n2. Take the cocaine from the teddy-bear van, the office tables and the safe, and the marked bills by the middle van.\n3. Stow the bags in your trunk and escape.\n4. Sell at a narcotics/marked-bills buyer (Brian's lockup).\nNote: players found the loot respawns after a save-load or a half-mile drive; it may be patched.\n\n*From one source only.*",
        "activity": "robberies",
        "value": 3,
-       "image": "img/gta6/mw-ae1062-apollo-exterior.webp"
+       "image": "img/gta6/mw-ae1062-apollo-exterior.webp",
+       "guide": "rob-apollo-warehouse",
+       "autoComplete": false
       },
       {
        "id": "cash-hyde-island-hunt",
@@ -7706,7 +8658,9 @@
        "tip": "All over Leonida (39 sites)",
        "detail": "**Pays:** take shown on the map card, e.g. $11,300-16,800\n\n1. Map > Robberies filter > Illegal Operations (yellow icons). Hover to see the estimated take.\n2. Bring armour and a shotgun or rifle; clear the compound.\n3. Loot cash, drugs and the safe; stow bags in the trunk.\n4. Escape, then sell drugs at the right fence. Bank the cash.",
        "activity": "robberies",
-       "value": 3
+       "value": 3,
+       "guide": "rob-gang-operations",
+       "autoComplete": false
       },
       {
        "id": "cash-store-stickups",
@@ -7714,7 +8668,9 @@
        "tip": "91 stores",
        "detail": "**Pays:** $50-500 a store (more if you crack the back safe)\n\n1. Walk into almost any store, aim at the clerk.\n2. Loot the register; look for the back-room safe and its combination clue.\n3. Destroy the on-site CCTV recorder if there is one; leave by the back door.\n4. Put on a hat/bandana from the item wheel to avoid being recognised.",
        "activity": "robberies",
-       "value": 3
+       "value": 3,
+       "guide": "rob-store-stickups",
+       "autoComplete": false
       },
       {
        "id": "cash-pawn-smash-and-grab",
@@ -7723,7 +8679,9 @@
        "detail": "**Pays:** $4,500-12,000 a shop\n\n1. Map > Robberies > Smash 'n' Grabs; hover for the take.\n2. Go in masked, smash cases, grab the safe if quick.\n3. Leave on a fast bike; bank the cash and fence the goods.\n\n*From one source only.*",
        "activity": "robberies",
        "value": 3,
-       "after": 40
+       "after": 40,
+       "guide": "rob-pawn-shops",
+       "autoComplete": false
       },
       {
        "id": "cash-pay-n-spray-cars",
@@ -7741,7 +8699,9 @@
        "detail": "**Pays:** $10,000-25,000 a store\n\n1. Get in quietly with the snap gun.\n2. Grab the cases, then open the back-room safe if time allows.\n3. Leave before the cops arrive; chain several stores.\n4. Sell the jewelry to the jewelry buyer, who pays the most for it.",
        "activity": "robberies",
        "value": 2,
-       "after": 55
+       "after": 55,
+       "guide": "rob-jewelry-stores",
+       "autoComplete": false
       },
       {
        "id": "cash-scoop-containers",
@@ -7750,7 +8710,9 @@
        "detail": "1. Find orange SCOOP containers (port areas).\n2. Use the cut-off tool; press R2 to match the moving bar for a faster cut.\n3. Take loot, unique guns and hidden cars inside.",
        "activity": "robberies",
        "value": 3,
-       "after": 46
+       "after": 46,
+       "guide": "rob-scoop-containers",
+       "autoComplete": false
       },
       {
        "id": "cash-supercar-deliveries",
@@ -7768,7 +8730,9 @@
        "detail": "**Pays:** $10,000-30,000 a bank (map card)\n\n1. Map > Robberies > Banks; hover for the take.\n2. Use the dye pack jammer so the marked bills stay clean.\n3. Escape on a fast motorbike, swap cars, then fence the marked bills.",
        "activity": "robberies",
        "value": 2,
-       "after": 62
+       "after": 62,
+       "guide": "rob-small-banks",
+       "autoComplete": false
       },
       {
        "id": "cash-bank-vaults",
@@ -7777,7 +8741,9 @@
        "detail": "**Pays:** $100,000-205,000 per vault, ~5 minutes each\n\n1. Do the optional cafe job that teaches vaults.\n2. Follow a security van to a large bank (or pay $10,000 for a van tip after two payday-loan jobs).\n3. Slip into the vault behind the guard while it's open.\n4. Instant 4 stars: flee on a fast motorbike, follow train tracks if a helicopter is on you, swap cars.\n5. Drop the cash at the buyer or a garage; repeat.",
        "activity": "robberies",
        "value": 2,
-       "after": 103
+       "after": 103,
+       "guide": "rob-bank-vaults",
+       "autoComplete": false
       },
       {
        "id": "cash-kenton-diving",
@@ -7798,6 +8764,84 @@
        "inStory": true,
        "after": 73,
        "before": 75
+      },
+      {
+       "id": "cash-vault-shorefront-ocean-beach",
+       "title": "Shorefront Ocean Beach vault: the parking-garage bank",
+       "tip": "Ocean Beach waterfront",
+       "detail": "**Take:** $95,000-140,000 take. One clean run shown: $76,000 on one character plus $49,000 on the other.\n\nEvery step is in the guide.",
+       "guide": "rob-vault-shorefront-ocean-beach",
+       "autoComplete": false,
+       "activity": "robberies",
+       "value": 2,
+       "after": 102
+      },
+      {
+       "id": "cash-vault-lombank-ocean-beach",
+       "title": "Lombank Ocean Beach: the repeatable back-door route",
+       "tip": "Ocean Beach, just south of the Shorefront bank",
+       "detail": "**Take:** $135,000-205,000 (large branch) or $75,000-135,000 (second branch) with the vault; the safe alone is one bag.\n\nEvery step is in the guide.",
+       "guide": "rob-vault-lombank-ocean-beach",
+       "autoComplete": false,
+       "activity": "robberies",
+       "value": 2,
+       "after": 62
+      },
+      {
+       "id": "cash-vault-downtown-fleeca-lombank",
+       "title": "Downtown Fleeca and Lombank: two banks, one garage",
+       "tip": "Downtown Vice City",
+       "detail": "**Take:** Fleeca $100,000-150,000 and Lombank $135,000-205,000 with the vault. Safe-only runs fill about one bag.\n\nEvery step is in the guide.",
+       "guide": "rob-vault-downtown-fleeca-lombank",
+       "autoComplete": false,
+       "activity": "robberies",
+       "value": 2,
+       "after": 62
+      },
+      {
+       "id": "cash-vault-fleeca-tequesta",
+       "title": "Fleeca Tequesta: bank below, jewelry store above",
+       "tip": "Tequesta",
+       "detail": "**Take:** $65,000-110,000 with the vault, plus the jewelry store upstairs.\n\nEvery step is in the guide.",
+       "guide": "rob-vault-fleeca-tequesta",
+       "autoComplete": false,
+       "activity": "robberies",
+       "value": 2,
+       "after": 62
+      },
+      {
+       "id": "cash-payday-loans",
+       "title": "Payday loan stores (7 stores)",
+       "tip": "Map > Robberies > Payday Loans",
+       "detail": "**Take:** $2,000-25,000 take. One fenced stash from Rockridge: $18,000. Missing the back room leaves you with about $8,000-12,000.\n\nEvery step is in the guide.",
+       "guide": "rob-payday-loans",
+       "autoComplete": false,
+       "activity": "robberies",
+       "value": 2,
+       "after": 62
+      },
+      {
+       "id": "cash-atms",
+       "title": "ATMs: rip them out with a winch",
+       "tip": "Only outdoor ATMs marked as towable (green marker)",
+       "detail": "**Take:** About $11,000 per tipped ATM in one player's report. Indoor ATMs shot open give about $185-195 each.\n\nEvery step is in the guide.",
+       "guide": "rob-atms",
+       "autoComplete": false,
+       "activity": "robberies",
+       "value": 2,
+       "image": "img/gta6/bm-d0d4e9-atm-winch-alignment-1057fa20477e9393.jpg",
+       "after": 62
+      },
+      {
+       "id": "cash-car-trunks",
+       "title": "Cash in parked car trunks",
+       "tip": "Parking lots and wealthy streets",
+       "detail": "**Take:** Called 'thousands in no time' by the source; no exact figure.\n\nEvery step is in the guide.",
+       "guide": "rob-car-trunks",
+       "autoComplete": false,
+       "activity": "robberies",
+       "value": 3,
+       "after": 32
       }
      ]
     },
@@ -8974,6 +10018,316 @@
    "after": 104
   },
   {
+   "id": "outfit-jason-tactical-black-ops",
+   "title": "Jason: Black ops tactical",
+   "category": "Outfits for Jason",
+   "body": "![Black ops tactical](img/gta6/kg-b05324-gta-6-tactical-and-military-outfits-1024x577.jpg)\n\nThe full black tactical kit from the video: gray camo combat shirt, black camo kneepad cargos, plate carrier, face bandana and tactical boots. Looks like a special forces operator.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Head | **Army Cap** (Black) | Phil's Ammu-Nation, Southside, Vice City | $17 |\n| Mask | **Bandana** (Charcoal Gun Paisley) | Phil's Ammu-Nation, Southside, Vice City | $23 |\n| Glasses | **Rectangle Shades** (Silver & Black) * | Dr Froogal, Stockyard, Vice City | $52 |\n| Top | **Quarter Zip Tactical Shirt** (Gray Camo) | Iron & Oak, Stockyard, Vice City | $45 |\n| Vest/armor | **Body Armor** (Black) | Any gun store with armor, About 26 gun stores sell it: Phil's (Southside), Iron & Oak (Stockyard), Big Shots (Hamlet), Quickscope, Vice City Firearms, Jackson Firearms, Gellhorn Outfitters | $250 |\n| Pants | **Kneepad Utility Cargos** (Black Camo) | Phil's Ammu-Nation, Southside, Vice City | $52 |\n| Shoes | **Lightweight Tactical Boots** (Black) | Iron & Oak, Stockyard, Vice City | $165 |\n| Gloves | **Gloves (optional, no shop sells them)** (Black) * | Side job glitch, Ocean Beach, see the Gloves entry under pickups | free |\n\n\\* exact name not confirmed: look for the item that matches the picture.\n\n**Total:** $604\n\nThree shops, all in Vice City: Phil's Ammu-Nation, Iron & Oak and Dr Froogal. In the shop press Triangle / Y to preview with the vest on. The shades are the vintage rectangle pair at Dr Froogal.\n\nSee it: https://www.youtube.com/watch?v=I8dLeUvlUD0&t=0s\n\n*As of 2026-12-04.*",
+   "after": 44
+  },
+  {
+   "id": "outfit-jason-tactical-tan-camo",
+   "title": "Jason: Tan camo tactical",
+   "category": "Outfits for Jason",
+   "body": "![Tan camo tactical](img/gta6/mw-4daa7f-c27c-big-shots-tactical-gear.webp)\n\n*Picture shows the Big Shots set alone, without the vest and gaiter.*\n\nThe second kit from the same video: the brown camo Big Shots set with a brown plate carrier and an olive neck gaiter. Desert soldier look, and the cheapest full tactical outfit.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Head | **Army Cap** (Earthy Green) | Phil's Ammu-Nation, Southside, Vice City | $17 |\n| Mask | **Neck Gaiter** (Dark Olive) | Big Shots, Hamlet | $35 |\n| Glasses | **Fishing shades, black frame with blue lenses** (Black & Blue) * | Chuck's Tackle & Shot, Key Lento | $42 |\n| Top | **Big Shots Tactical Gear (one set: cargos, T-shirt, cap and boots)** (Brown camo) | Big Shots, Hamlet | $96 |\n| Vest/armor | **Body Armor** (Brown) | Any gun store with armor, About 26 gun stores sell it: Phil's (Southside), Iron & Oak (Stockyard), Big Shots (Hamlet), Quickscope, Vice City Firearms, Jackson Firearms, Gellhorn Outfitters | $250 |\n\n\\* exact name not confirmed: look for the item that matches the picture.\n\n**Total:** $440\n\nThe set is sold as one item at Big Shots, often on sale at $86. The cap from the set can be swapped for the Army Cap.\n\nSee it: https://www.youtube.com/watch?v=I8dLeUvlUD0&t=100s\n\n*As of 2026-12-04.*",
+   "after": 34
+  },
+  {
+   "id": "outfit-jason-tactical-operator",
+   "title": "Jason: Operator: tee and plate carrier",
+   "category": "Outfits for Jason",
+   "body": "![Operator: tee and plate carrier](img/gta6/gf-465c16-7bda611f-e4d2-44e3-a741-6aa06f5a07be.jpg)\n\nThe tryhard look: plain faded black tee under a black plate carrier, black gaiter, kneepad cargos. Lighter than the full combat shirt and works in the city.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Head | **Army Cap** (Black) | Iron & Oak, Stockyard, Vice City | $17 |\n| Mask | **Neck Gaiter** (Black) | Big Shots, Hamlet | $35 |\n| Glasses | **Thick Wrap Shades** (Black & Gray) | Unknown, Shop not confirmed | ? |\n| Top | **Basic Jersey T-Shirt** (Faded Black) | Iron & Oak, Stockyard, Vice City | $27 |\n| Vest/armor | **Body Armor** (Black) | Any gun store with armor, About 26 gun stores sell it: Phil's (Southside), Iron & Oak (Stockyard), Big Shots (Hamlet), Quickscope, Vice City Firearms, Jackson Firearms, Gellhorn Outfitters | $250 |\n| Pants | **Kneepad Utility Cargos** (Black Camo) | Phil's Ammu-Nation, Southside, Vice City | $52 |\n| Shoes | **Lightweight Tactical Boots** (Black) | Iron & Oak, Stockyard, Vice City | $165 |\n| Accessories | **Clef Earbuds** (White) | Unknown, Electronics stores sell earbuds and headphones | ? |\n\n**Total:** $546 (2 piece(s) have no listed price, so the real total is higher)\n\nThe video uses Hinterland Logger Pants from Suburban instead of the cargos and suggests the Undercut Top Knot haircut at A Better You.\n\nSee it: https://www.youtube.com/watch?v=lgNaPzgwnic&t=232s\n\n*As of 2026-12-04.*",
+   "after": 34
+  },
+  {
+   "id": "outfit-lucia-tactical-black-ops",
+   "title": "Lucia: Black ops tactical",
+   "category": "Outfits for Lucia",
+   "body": "![Black ops tactical](img/gta6/gf-267650-e707b5bf-30ef-42dd-b9f8-74d7b453e262.jpg)\n\n*Picture shows both characters in the same kit, without the vest.*\n\nLucia's version of the full tactical kit: gray camo combat shirt, plate carrier, black gaiter and beanie, tactical boots.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Head | **Rib Knit Beanie** (Black) | Suburban, Downtown Vice City | ? |\n| Mask | **Neck Gaiter** (Black) | Big Shots, Hamlet | $35 |\n| Top | **Quarter Zip Tactical Shirt** (Gray Camo) | Iron & Oak, Stockyard, Vice City | $45 |\n| Vest/armor | **Body Armor** (Black) | Any gun store with armor, About 26 gun stores sell it: Phil's (Southside), Iron & Oak (Stockyard), Big Shots (Hamlet), Quickscope, Vice City Firearms, Jackson Firearms, Gellhorn Outfitters | $250 |\n| Pants | **Kneepad Utility Cargos** (Black Camo) | Phil's Ammu-Nation, Southside, Vice City | $52 |\n| Shoes | **Lightweight Tactical Boots** (Black) | Iron & Oak, Stockyard, Vice City | $165 |\n| Gloves | **Gloves (optional, no shop sells them)** (Black) * | Side job glitch, Ocean Beach, see the Gloves entry under pickups | free |\n\n\\* exact name not confirmed: look for the item that matches the picture.\n\n**Total:** $547 (1 piece(s) have no listed price, so the real total is higher)\n\nThe video uses the Cuffed Utility Cargos she already owns instead of the kneepad cargos, and the Straight Lob haircut from A Better You.\n\nSee it: https://www.youtube.com/watch?v=lgNaPzgwnic&t=232s\n\n*As of 2026-12-04.*",
+   "after": 44
+  },
+  {
+   "id": "outfit-lucia-tactical-lu",
+   "title": "Lucia: Tactical Lu",
+   "category": "Outfits for Lucia",
+   "body": "![Tactical Lu](img/gta6/gf-dc010c-05ccf24c-bd1e-4c1c-9f27-b6b8fe41943a.jpg)\n\nBlack long sleeve under a plate carrier, green tactical cargos, beanie, gaiter and wraparound shades.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Head | **Rib Knit Beanie** (Black) | Suburban, Downtown Vice City | ? |\n| Mask | **Neck Gaiter** (Black) | Big Shots, Hamlet | $35 |\n| Glasses | **Wraparound Shades** (Silver & Black) | Unknown, Suburban sells other colours at $159; this colour's shop is not confirmed | ? |\n| Top | **Long Sleeve Top** (Black) | Unknown, Shop not confirmed | ? |\n| Vest/armor | **Body Armor** (Black) | Any gun store with armor, About 26 gun stores sell it: Phil's (Southside), Iron & Oak (Stockyard), Big Shots (Hamlet), Quickscope, Vice City Firearms, Jackson Firearms, Gellhorn Outfitters | $250 |\n| Pants | **Tactical Cargos** (Muted Green) | Iron & Oak, Stockyard, Vice City | $60 |\n| Shoes | **Lightweight Tactical Boots** (Black) | Iron & Oak, Stockyard, Vice City | $165 |\n| Accessories | **Paperclip Chain Necklace** (Rose Gold) | Unknown, Shop not confirmed | ? |\n\n**Total:** $510 (4 piece(s) have no listed price, so the real total is higher)\n\n*As of 2026-12-04.*",
+   "after": 34
+  },
+  {
+   "id": "outfit-jason-tactical-blackout",
+   "title": "Jason: Blackout stealth",
+   "category": "Outfits for Jason",
+   "body": "![Blackout stealth](img/gta6/gf-51fe35-143c0b7d-0237-4d37-8777-02929bcb544d.jpg)\n\nEverything black: hoodie, cargos, plate carrier, gaiter up over the face. The heist outfit.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Head | **Bargain Cap** (Faded Black) | Nifty Threads Island Wear, Key Lento | $15 |\n| Mask | **Neck Gaiter** (Black) | Big Shots, Hamlet | $35 |\n| Glasses | **Thick Wrap Shades** (Black) | Flip Flop House, Key Lento | ? |\n| Top | **MID Logo Pullover Hoodie** (Black) | MID, Ocean Beach (2 branches) or Waning Sands | $60 |\n| Vest/armor | **Body Armor** (Black) | Any gun store with armor, About 26 gun stores sell it: Phil's (Southside), Iron & Oak (Stockyard), Big Shots (Hamlet), Quickscope, Vice City Firearms, Jackson Firearms, Gellhorn Outfitters | $250 |\n| Pants | **Slim Classic Cargos** (Black Contrast Stitch) | Suburban, Downtown Vice City | $80 |\n| Shoes | **Lightweight Tactical Boots** (Black) | Iron & Oak, Stockyard, Vice City | $165 |\n| Gloves | **Gloves (optional, no shop sells them)** (Black) * | Side job glitch, Ocean Beach, see the Gloves entry under pickups | free |\n\n\\* exact name not confirmed: look for the item that matches the picture.\n\n**Total:** $605 (1 piece(s) have no listed price, so the real total is higher)\n\n*As of 2026-12-04.*",
+   "after": 44
+  },
+  {
+   "id": "outfit-jason-tactical-contractor",
+   "title": "Jason: Private contractor",
+   "category": "Outfits for Jason",
+   "body": "![Private contractor](img/gta6/gf-aa3bba-85d3d96a-fbb8-4eca-ae24-e12a28c4b318.jpg)\n\nGray hoodie under a brown plate carrier with digital camo cargos and a camo cap. The off-duty mercenary look.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Head | **Baseball Cap** (Olive Camo & Black) | Flip Flop House, Key Lento | $27 |\n| Mask | **Neck Gaiter** (Dark Olive) | Quickscope, Vice City (district not confirmed) | $35 |\n| Glasses | **Shooting Glasses** (Black & Smoky) | Thrillbilly Mud Club, Shop at the Thrillbilly Mud Club grounds | $40 |\n| Top | **Pullover Hoodie** (Light Gray Heather Melange) | Unknown, Any plain gray hoodie works; the exact shop is not confirmed | ? |\n| Vest/armor | **Body Armor** (Brown) | Any gun store with armor, About 26 gun stores sell it: Phil's (Southside), Iron & Oak (Stockyard), Big Shots (Hamlet), Quickscope, Vice City Firearms, Jackson Firearms, Gellhorn Outfitters | $250 |\n| Pants | **Slim Second-Hand Cargos** (Earthy Digital Camo) | Nifty Threads Island Wear, Key Lento | $28 |\n| Shoes | **Lightweight Tactical Boots** (Gray) | Iron & Oak, Stockyard, Vice City | $180 |\n\n**Total:** $560 (1 piece(s) have no listed price, so the real total is higher)\n\nSee it: https://www.youtube.com/watch?v=nI65gzNjVC4&t=771s\n\n*As of 2026-12-04.*",
+   "after": 34
+  },
+  {
+   "id": "outfit-jason-surplus-bickle",
+   "title": "Jason: Army surplus jacket (Travis Bickle)",
+   "category": "Outfits for Jason",
+   "body": "![Army surplus jacket (Travis Bickle)](img/gta6/gf-0a254e-7b6967ee-674f-4ce2-ba65-61c83dddf220.jpg)\n\nOlive jungle jacket, gray jeans, beaten brown boots and gold aviators.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Glasses | **Double Bar Aviators** (Gold & Brown) | Nola, Capri, Peacock Bay, Ocean Beach (2 branches) or Decor District | $669 |\n| Jacket | **Jungle Jacket** (Earthy Green) | Nifty Threads Island Wear, Key Lento | $34 |\n| Top | **Basic Jersey T-Shirt** (Muted Brown) | Iron & Oak, Stockyard, Vice City | $27 |\n| Pants | **Pre-Owned Straight Jeans** (Light Gray Wash) | Hamlet Thrift, Hamlet | $16 |\n| Shoes | **Old Leather Work Boots** (Distressed Dark Brown) | Hamlet Thrift, Hamlet | $75 |\n\n**Total:** $821\n\nThe haircut in the picture is the Shaved Close Mohawk, about $50 at Clip & Fade (Stockyard).\n\nSee it: https://www.youtube.com/watch?v=cdbGMdH_aNM&t=203s\n\n*As of 2026-12-04.*",
+   "after": 44
+  },
+  {
+   "id": "outfit-jason-stealth-utility",
+   "title": "Jason: Black utility (Chris Redfield)",
+   "category": "Outfits for Jason",
+   "body": "![Black utility (Chris Redfield)](img/gta6/gf-4edc81-b9518829-a76e-46fd-a3d0-5f6148a1cf33.jpg)\n\n*Picture shows both characters in the matching look.*\n\nTight black long sleeve, faded black cargos, black logger boots. Stealth without the armor.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Top | **Eris Elite Long Sleeve Top** (Black Space Dye Melange) | Eris, Eris flagship store by the Sahara Arena, east Vice City | $95 |\n| Pants | **Slim Classic Cargos** (Medium Faded Black) | MID, Ocean Beach (2 branches) or Waning Sands | $55 |\n| Shoes | **Ankle Cushion Logger Boots** (Black) | Dr Froogal, Stockyard, Vice City | $137 |\n\n**Total:** $287\n\nSee it: https://www.youtube.com/watch?v=nI65gzNjVC4&t=1511s\n\n*As of 2026-12-04.*",
+   "after": 34
+  },
+  {
+   "id": "outfit-lucia-tactical-woodland",
+   "title": "Lucia: Woodland recon",
+   "category": "Outfits for Lucia",
+   "body": "![Woodland recon](img/gta6/gf-a93b63-1d3d2af0-b3ee-45b0-8cb3-85b570c7c9b5.jpg)\n\nForest camo windbreaker, green cargos, green tactical boots, leafy camo gaiter and beanie. Made for the swamps and the north.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Head | **Rib Knit Beanie** (Earthy Camo) | Suburban, Downtown Vice City | ? |\n| Mask | **Neck Gaiter** (Leafy Camo) | Gun stores, Phil's, Big Shots, Quickscope, Vice City Firearms, Jackson Firearms, Gellhorn Outfitters, Woodhatch | $40 |\n| Glasses | **Hunting Shades** (Leafy Camo & Orange) | Gellhorn Outfitters, Port Gellhorn | ? |\n| Jacket | **Lightweight Windbreaker** (Forest Camo) | Unknown, Shop not confirmed | ? |\n| Top | **Slim Crew Neck T-Shirt** (Moss Green) | This / That, Decor District, Ocean Beach (2 branches) or Waning Sands | ? |\n| Pants | **Loose Fit Utility Cargos** (Earthy Green) | Suburban, Downtown Vice City | $80 |\n| Shoes | **Lightweight Tactical Boots** (Earthy Green) | Iron & Oak, Stockyard, Vice City | $180 |\n\n**Total:** $300 (4 piece(s) have no listed price, so the real total is higher)\n\n*As of 2026-12-04.*",
+   "after": 34
+  },
+  {
+   "id": "outfit-lucia-stealth-mesh-cargos",
+   "title": "Lucia: Black mesh and cargos",
+   "category": "Outfits for Lucia",
+   "body": "![Black mesh and cargos](img/gta6/gf-04ac59-7e1a0ba8-628f-497f-a32b-00488ba76bc7.jpg)\n\n*Picture shows the same mesh top with denim cutoffs and boots instead of the cargos.*\n\nBlack mesh top, black utility cargos, black low tops. Cheap, dark and sharp.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Top | **Mesh Long Sleeve Top** (Black) | Suburban, Downtown Vice City | $110 |\n| Pants | **Loose Fit Utility Cargos** (Black Contrast Stitch) | Suburban, Downtown Vice City | $80 |\n| Shoes | **Canvas Low Tops** (Black & White) | MID, Ocean Beach (2 branches) or Waning Sands | $45 |\n| Accessories | **Small Double Pendant** (Black & Silver) | Bargain World, Port Gellhorn | $14 |\n\n**Total:** $249\n\nAdd the 1 Hole Ski Mask (Black Rib Knit, $115, Suburban) for a heist.\n\nSee it: https://www.youtube.com/watch?v=QhthITgrG38&t=644s\n\n*As of 2026-12-04.*",
+   "after": 34
+  },
+  {
+   "id": "outfit-lucia-goth",
+   "title": "Lucia: Goth",
+   "category": "Outfits for Lucia",
+   "body": "![Goth](img/gta6/gf-45a552-c2d8eb2a-6519-44be-85af-58ce3ffabf6d.jpg)\n\nBlack distressed biker jacket over a black mesh top with a black satin maxi skirt and beanie.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Head | **Rib Knit Beanie** (Black) | Suburban, Downtown Vice City | ? |\n| Jacket | **Classic Biker Jacket** (Black Distressed Leather) | Dr Froogal, Stockyard, Vice City | ? |\n| Top | **Mesh Long Sleeve Top** (Black) | Suburban, Downtown Vice City | $110 |\n| Pants | **High Split Maxi Skirt** (Black Satin) | Nola, Capri, Peacock Bay, Ocean Beach (2 branches) or Decor District | $539 |\n| Shoes | **Pointed Toe Court Shoes** (Light Pink Leather) | Callus, Capri, Decor District, Ocean Beach (2 branches) or Waning Sands | $610 |\n\n**Total:** $1,259 (2 piece(s) have no listed price, so the real total is higher)\n\nThe video's version swaps the skirt for Distressed High Waisted Jeans (Dr Froogal) and Leather Platform Boots (Nifty Threads).\n\nSee it: https://www.youtube.com/watch?v=lgNaPzgwnic&t=38s\n\n*As of 2026-12-04.*",
+   "after": 44
+  },
+  {
+   "id": "outfit-jason-suit-black",
+   "title": "Jason: All-black suit (John Wick)",
+   "category": "Outfits for Jason",
+   "body": "![All-black suit (John Wick)](img/gta6/gf-e0b950-80df6805-4fc3-426d-99b4-8acfb3b90b4d.jpg)\n\n*Picture is the same look built with a fitted suit jacket and straight pants.*\n\nBlack blazer, black shirt, black pressed pants, black brogues. Nothing else.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Jacket | **Single Breasted Blazer** (Black) | Ferruccio Tucci, Capri, Ocean Beach (2 branches), Decor District or Waning Sands | $640 |\n| Top | **Slim Fit Long Sleeve Shirt** (Black) | Nola, Capri, Peacock Bay, Ocean Beach (2 branches) or Decor District | $249 |\n| Pants | **Relaxed Pressed Crease Pants** (Black) | Ferruccio Tucci, Capri, Ocean Beach (2 branches), Decor District or Waning Sands | $629 |\n| Shoes | **Wingtip Brogues** (Black Leather) | Callus, Capri, Decor District, Ocean Beach (2 branches) or Waning Sands | $450 |\n\n**Total:** $1,968\n\nPurchases over $1,000 need the bank account, under that it is cash.\n\nSee it: https://www.youtube.com/watch?v=nI65gzNjVC4&t=197s\n\n*As of 2026-12-04.*",
+   "after": 44
+  },
+  {
+   "id": "outfit-jason-nightlife-montana",
+   "title": "Jason: Vice City nightlife (Tony Montana)",
+   "category": "Outfits for Jason",
+   "body": "![Vice City nightlife (Tony Montana)](img/gta6/gf-e368a7-c6a1ab35-35a6-40cb-bf44-336309108f60.jpg)\n\n*Picture is a close variant: cream pinstripe Nola suit with a burgundy satin shirt and gold aviators.*\n\nTaupe pinstripe suit over an open burgundy Cuban shirt with a gold chain. The 80s Vice City kingpin.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Jacket | **Peaked Lapel Blazer** (Taupe Pinstripe) | This / That, Decor District, Ocean Beach (2 branches) or Waning Sands | $420 |\n| Top | **Long Sleeve Cuban Shirt** (Burgundy) | This / That, Decor District, Ocean Beach (2 branches) or Waning Sands | $210 |\n| Pants | **Loose Linen Pants** (Taupe Pinstripe) | This / That, Decor District, Ocean Beach (2 branches) or Waning Sands | $395 |\n| Accessories | **Classic Curb Chain** (Gold) | This / That, Decor District, Ocean Beach (2 branches) or Waning Sands | $240 |\n| Shoes | **Wingtip Brogues** (Black Leather) | Callus, Capri, Decor District, Ocean Beach (2 branches) or Waning Sands | $450 |\n\n**Total:** $1,715\n\nSee it: https://www.youtube.com/watch?v=nI65gzNjVC4&t=51s\n\n*As of 2026-12-04.*",
+   "after": 34
+  },
+  {
+   "id": "outfit-jason-biker",
+   "title": "Jason: Biker",
+   "category": "Outfits for Jason",
+   "body": "![Biker](img/gta6/gf-bd7f36-01e9183e-7167-44ed-bb9b-0d7fbcd3c06b.jpg)\n\nBlack Harrington jacket, black leather jeans and tan logger boots, with gold jewellery.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Jacket | **Moth Graphic Harrington Jacket** (Black) | MID, Ocean Beach (2 branches) or Waning Sands | $105 |\n| Pants | **Worn Leather Jeans** (Black) | Dr Froogal, Stockyard, Vice City | $79 |\n| Shoes | **Ankle Cushion Logger Boots** (Tan Suede) | Dr Froogal, Stockyard, Vice City (Dr Froogal sells the Brown pair at $142; the Tan Suede shop is not confirmed) | ? |\n| Accessories | **Sovereign Pendant** (Gold) | MID, Ocean Beach (2 branches) or Waning Sands | $105 |\n| Accessories | **Signet Ring** (Gold) | Bargain World, Port Gellhorn | ? |\n\n**Total:** $289 (2 piece(s) have no listed price, so the real total is higher)\n\nOutlaw club version from the 35 outfits video (6:30): Old Flannel Shirt (Black & Beige Plaid, Nifty Threads, $23) under a Hinterland Gilet and Hinterland Logger Pants from Suburban.\n\n*As of 2026-12-04.*",
+   "after": 34
+  },
+  {
+   "id": "outfit-jason-cowboy",
+   "title": "Jason: Leonida cowboy (Arthur Morgan)",
+   "category": "Outfits for Jason",
+   "body": "![Leonida cowboy (Arthur Morgan)](img/gta6/gf-48cbb7-48967f8e-981d-471d-9bbd-26fbde16829d.jpg)\n\nLeather cowboy hat, tan chore jacket over a denim shirt, black jeans and brown work boots.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Head | **Genuine Cowboy Hat** (Brown Leather) | Yard sale, Yard sale on the south side of Port Gellhorn | $35 |\n| Mask | **Face Wrap** (Charcoal & Gray Paisley) | Wardrobe, Already in the wardrobe at home, nothing to buy | free |\n| Jacket | **Canvas Chore Jacket** (Tan) | Wardrobe, In the wardrobe; Hamlet Thrift sells a Stained Light Tan one for about $41 | free |\n| Top | **Distressed Denim Shirt** (Medium Faded Indigo) | Hamlet Thrift, Hamlet | $33 |\n| Pants | **Regular Fit Jeans** (Dark Faded Black) | Bargain World, Port Gellhorn | ? |\n| Shoes | **Leather Work Boots** (Dark Brown) | Callus, Capri, Decor District, Ocean Beach or Waning Sands (shop lists Dark Taupe and Light Brown at $330) | $330 |\n\n**Total:** $398 (1 piece(s) have no listed price, so the real total is higher)\n\nSee it: https://www.youtube.com/watch?v=nI65gzNjVC4&t=676s\n\n*As of 2026-12-04.*",
+   "after": 34
+  },
+  {
+   "id": "outfit-jason-streetwear-denim",
+   "title": "Jason: Double denim streetwear",
+   "category": "Outfits for Jason",
+   "body": "![Double denim streetwear](img/gta6/mw-a1b047-c27c-slinger-apparel-jason.webp)\n\n*Picture shows the Slinger store set (denim shirt and slim jeans, $320 as one buy), not this exact combination.*\n\nDark trucker jacket over a navy tee with raw indigo jeans and a navy cap. All Slinger.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Head | **Heat Baseball Cap** (Midnight Blue) | Alpha Sports, Downtown, Ocean Beach (4 branches) or Waning Sands | $36 |\n| Jacket | **Long Sleeve Trucker Jacket** (Dark Faded Indigo) | Slinger, Southside, Peacock Bay, Tequesta, Downtown, Decor District or Ocean Beach | $150 |\n| Top | **Slinger Graphic T-Shirt** (Midnight Blue) | Slinger, Southside, Peacock Bay, Tequesta, Downtown, Decor District or Ocean Beach | $60 |\n| Pants | **Slinger Regular Fit Jeans** (Raw Indigo) | Slinger, Southside, Peacock Bay, Tequesta, Downtown, Decor District or Ocean Beach | $148 |\n| Shoes | **Eris Strife 360 Elite** (Navy & Black) * | Eris, Eris flagship store by the Sahara Arena, east Vice City | $190 |\n\n\\* exact name not confirmed: look for the item that matches the picture.\n\n**Total:** $584\n\nSee it: https://www.youtube.com/watch?v=cdbGMdH_aNM&t=32s\n\n*As of 2026-12-04.*",
+   "after": 34
+  },
+  {
+   "id": "outfit-jason-streetwear-dark",
+   "title": "Jason: Dark street casual",
+   "category": "Outfits for Jason",
+   "body": "![Dark street casual](img/gta6/gf-9dc64d-02f21108-f891-40ea-b794-804ee31f294e.jpg)\n\nBlack long sleeve, mesh shorts, camo trainers, white socks and a heavy chain.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Top | **Adorn Long Sleeve Top** (Black) | Suburban, Downtown Vice City | ? |\n| Pants | **Eris Elite Shorts** (Gray Gradient Mesh & Red Logo) | Eris, Eris flagship store by the Sahara Arena, east Vice City | $89 |\n| Shoes | **Eris Strife 360** (Olive Camo & Black) | Eris, Eris flagship store by the Sahara Arena, east Vice City | ? |\n| Accessories | **Plain Sports Socks** (White) | Wardrobe, Already in the wardrobe at home, nothing to buy | free |\n| Accessories | **Chunky Curb Chain** (Platinum) | Unknown, Shop not confirmed | ? |\n\n**Total:** $89 (3 piece(s) have no listed price, so the real total is higher)\n\n*As of 2026-12-04.*",
+   "after": 34
+  },
+  {
+   "id": "outfit-jason-sport-eris-red",
+   "title": "Jason: Eris sportswear, dark red",
+   "category": "Outfits for Jason",
+   "body": "Matching dark red Eris top, cap and shorts with black slides.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Head | **Eris Origins Cap** (Dark Red & White) | Eris, Eris flagship store by the Sahara Arena, east Vice City | $39 |\n| Glasses | **Oval Detail Shades** (Black & Purple) | Nola, Capri, Peacock Bay, Ocean Beach (2 branches) or Decor District | $619 |\n| Top | **Eris Origins Long Sleeve Top** (Dark Red) | Eris, Eris flagship store by the Sahara Arena, east Vice City | $55 |\n| Pants | **Eris Origins Shorts** (Dark Red & Black) | Eris, Eris flagship store by the Sahara Arena, east Vice City | $52 |\n| Accessories | **Sports socks** (Black) * | Wardrobe, Already in the wardrobe at home, nothing to buy | free |\n| Shoes | **Eris Basics Slides** (Black) | Eris, Eris flagship store by the Sahara Arena, east Vice City | $35 |\n\n\\* exact name not confirmed: look for the item that matches the picture.\n\n**Total:** $800\n\nSee it: https://www.youtube.com/watch?v=cdbGMdH_aNM&t=419s\n\n*As of 2026-12-04.*",
+   "after": 44
+  },
+  {
+   "id": "outfit-jason-beach-magnum",
+   "title": "Jason: Beach (Magnum P.I.)",
+   "category": "Outfits for Jason",
+   "body": "![Beach (Magnum P.I.)](img/gta6/gf-e81fc8-c673f419-8cee-48e2-8066-fcc28e2a0edb.jpg)\n\nBlack botanical Cuban shirt, light jeans and worn black boots.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Top | **Cuban Shirt** (Black Botanical) | De'Luge Swimwear, Ocean Beach | $415 |\n| Pants | **Straight Jeans** (Light Faded Indigo) | Slinger, Southside, Peacock Bay, Tequesta, Downtown, Decor District or Ocean Beach | $115 |\n| Shoes | **Old Leather Work Boots** (Distressed Black) | Nifty Threads Island Wear, Key Lento | $32 |\n| Watch | **Crowex Octane 'Orca'** (Steel & Black) | Unknown, A collectible watch, not sold in shops | ? |\n\n**Total:** $562 (1 piece(s) have no listed price, so the real total is higher)\n\nSee it: https://www.youtube.com/watch?v=nI65gzNjVC4&t=583s\n\n*As of 2026-12-04.*",
+   "after": 34
+  },
+  {
+   "id": "outfit-jason-vice-classic",
+   "title": "Jason: Classic Vice City (Tommy Vercetti)",
+   "category": "Outfits for Jason",
+   "body": "![Classic Vice City (Tommy Vercetti)](img/gta6/gf-601ea2-ecba8a2b-c638-471e-bc47-b9f14055452e.jpg)\n\nTeal palm Hawaiian shirt, dark jeans, white tennis shoes, gold chain and gold watch.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Top | **Hawaiian Shirt** (Teal Palms) | Wardrobe, Not sold in shops: free pickup, see the Tommy shirt entry under pickups | free |\n| Pants | **Slinger Regular Fit Jeans** (Dark Faded Indigo) | Slinger, Southside, Peacock Bay, Tequesta, Downtown, Decor District or Ocean Beach | $148 |\n| Shoes | **Classic Tennis Shoes** (White & Gray Heel Tab) | Podium Sports, Southside, Tequesta, Downtown, Ocean Beach (2 branches) or Waning Sands | $110 |\n| Accessories | **Classic Curb Chain** (Gold) | This / That, Decor District, Ocean Beach (2 branches) or Waning Sands | $240 |\n| Watch | **Triple Chronograph Watch** (Gold Chainlink) | Nola, Capri, Peacock Bay, Ocean Beach (2 branches) or Decor District | $1,889 |\n\n**Total:** $2,387\n\nSee it: https://www.youtube.com/watch?v=nI65gzNjVC4&t=280s\n\n*As of 2026-12-04.*",
+   "after": 44
+  },
+  {
+   "id": "outfit-jason-racer-driver",
+   "title": "Jason: The Driver",
+   "category": "Outfits for Jason",
+   "body": "![The Driver](img/gta6/gf-3c77ed-a2705efc-787b-4eaa-afa0-f96cac01e59a.jpg)\n\nWhite henley, slim black jeans, black brogues. Clean getaway-driver look.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Top | **Henley T-Shirt** (White) | This / That, Decor District, Ocean Beach (2 branches) or Waning Sands | $85 |\n| Pants | **Pre-Loved Slim Fit Jeans** (Dark Faded Black) | Nifty Threads Island Wear, Key Lento | $31 |\n| Shoes | **Wingtip Brogues** (Black Leather) | Callus, Capri, Decor District, Ocean Beach (2 branches) or Waning Sands | $450 |\n\n**Total:** $566\n\nFor a racing jacket on top: Weathered Racer Jacket (Black) at Dr Froogal.\n\nSee it: https://www.youtube.com/watch?v=nI65gzNjVC4&t=1338s\n\n*As of 2026-12-04.*",
+   "after": 34
+  },
+  {
+   "id": "outfit-jason-suit-grey-pinstripe",
+   "title": "Jason: Gray pinstripe heist suit",
+   "category": "Outfits for Jason",
+   "body": "![Gray pinstripe heist suit](img/gta6/gf-321e62-68ab2d16-7189-47bf-a007-29ffbc610f83.jpg)\n\nDeep gray pinstripe blazer, pewter pinstripe pants, white shirt, patent brogues.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Jacket | **Peaked Lapel Blazer** (Deep Gray Pinstripe) | This / That, Decor District, Ocean Beach (2 branches) or Waning Sands | $420 |\n| Top | **Slim Fit Long Sleeve Shirt** (White) | Nola, Capri, Peacock Bay, Ocean Beach (2 branches) or Decor District | $135 |\n| Pants | **Loose Linen Pants** (Pewter Pinstripe) | This / That, Decor District, Ocean Beach (2 branches) or Waning Sands | $395 |\n| Shoes | **Wingtip Brogues** (Black Patent Leather) | Ferruccio Tucci, Capri, Ocean Beach (2 branches), Decor District or Waning Sands | $940 |\n\n**Total:** $1,890\n\nSee it: https://www.youtube.com/watch?v=nI65gzNjVC4&t=1414s\n\n*As of 2026-12-04.*",
+   "after": 44
+  },
+  {
+   "id": "outfit-jason-luxury-tucci",
+   "title": "Jason: Ferruccio Tucci Finery",
+   "category": "Outfits for Jason",
+   "body": "![Ferruccio Tucci Finery](img/gta6/mw-036f64-c22h-clothes-ferruccio-tucci-finery.webp)\n\nThe most expensive ready-made look for Jason, bought as one set.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Top | **Ferruccio Tucci Finery (one set)** (Store set) | Ferruccio Tucci, Capri, Ocean Beach (2 branches), Decor District or Waning Sands | $2,899 |\n\n**Total:** $2,899\n\nOver $1,000, so it is paid from the bank account. The Nola Finery set ($2,229, gator shirt and linen pants) is the lighter alternative.\n\n*As of 2026-12-04.*",
+   "after": 34
+  },
+  {
+   "id": "outfit-jason-luxury-nola",
+   "title": "Jason: Nola Finery",
+   "category": "Outfits for Jason",
+   "body": "![Nola Finery](img/gta6/mw-8a7ce8-c03v-jason-nola-nola-finery-gator-shirt-linen-pants.webp)\n\nGator print shirt and linen pants, sold as one set. Rich and relaxed.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Top | **Nola Finery (one set: gator shirt and linen pants)** (Store set) | Nola, Capri, Peacock Bay, Ocean Beach (2 branches) or Decor District | $2,229 |\n\n**Total:** $2,229\n\n*As of 2026-12-04.*",
+   "after": 44
+  },
+  {
+   "id": "outfit-lucia-biker",
+   "title": "Lucia: Biker girl",
+   "category": "Outfits for Lucia",
+   "body": "![Biker girl](img/gta6/gf-68e932-00b7ca89-c6d8-4477-81b3-c0eed5037613.jpg)\n\n*Picture shows the same jacket with a blue Drip Drops crop top and cream studded jeans.*\n\nNagasaki racing jacket over a black crop tank with black cargos.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Glasses | **XL Square Shades** (Black) | Stock 305, Stockyard, Vice City (Ultimate Edition owners only) | $250 |\n| Jacket | **Nagasaki Racer Jacket** (Black, White & Blue) | Dr Froogal, Stockyard, Vice City | $136 |\n| Top | **Backlot City Crop Tank** (Black) * | Bargain World, Port Gellhorn | $35 |\n| Pants | **Loose Fit Utility Cargos** (Black Contrast Stitch) | Suburban, Downtown Vice City | $80 |\n| Shoes | **Classic Athletic Shoes** (White, Blue & Yellow) * | Bargain World, Port Gellhorn | $21 |\n\n\\* exact name not confirmed: look for the item that matches the picture.\n\n**Total:** $522\n\nThe shades are Ultimate Edition only; any black shades work. Dr Froogal also sells the Imorol Racer Jacket (Black, Orange & Yellow) at the same price.\n\nSee it: https://www.youtube.com/watch?v=nI65gzNjVC4&t=822s\n\n*As of 2026-12-04.*",
+   "after": 34
+  },
+  {
+   "id": "outfit-lucia-cowgirl",
+   "title": "Lucia: Cowgirl",
+   "category": "Outfits for Lucia",
+   "body": "![Cowgirl](img/gta6/gf-4796f0-aea0aca7-50ed-4ca0-ab8f-0e28cd0b962f.jpg)\n\n*Picture is a close variant with a white team tee and a sleeveless denim jacket.*\n\nLeather cowboy hat, white worn shirt, denim cutoffs and snakeskin cowboy boots.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Head | **Genuine Cowboy Hat** (Brown Leather) | Yard sale, Yard sale on the south side of Port Gellhorn | $35 |\n| Top | **Worn Casual Shirt** (White) | Hamlet Thrift, Hamlet | $32 |\n| Pants | **Short Cutoffs** (Medium Faded Indigo) * | Hamlet Thrift, Hamlet | ? |\n| Shoes | **Stitch Detail Cowboy Boots** (Snakeskin & Brown Leather) | Hamlet Thrift, Hamlet | $59 |\n| Accessories | **Braided Leather Bracelet** (Walnut) | Hamlet Thrift or Wonder Whale, Hamlet, or the Keys | $20 |\n\n\\* exact name not confirmed: look for the item that matches the picture.\n\n**Total:** $146 (1 piece(s) have no listed price, so the real total is higher)\n\nShortcut: the Hamlet Thrift Ensemble (cutoffs, tank and cowboy boots) is $113 as one buy.\n\nSee it: https://www.youtube.com/watch?v=nI65gzNjVC4&t=160s\n\n*As of 2026-12-04.*",
+   "after": 34
+  },
+  {
+   "id": "outfit-lucia-formal-trinity",
+   "title": "Lucia: All-black formal (Trinity)",
+   "category": "Outfits for Lucia",
+   "body": "![All-black formal (Trinity)](img/gta6/gf-127b94-a4bae5a4-9cf7-42bc-bc2f-5eb4a065b4a8.jpg)\n\n*Picture shows both characters.*\n\nBlack turtleneck bodysuit, pinstripe dress pants, patent court shoes and cat eye shades. The assassin look.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Glasses | **Edgy Cat Eye Shades** (Black) | Ferruccio Tucci, Capri, Ocean Beach (2 branches), Decor District or Waning Sands | $420 |\n| Top | **Sleeveless Turtleneck Bodysuit** (Black) | Ferruccio Tucci, Capri, Ocean Beach (2 branches), Decor District or Waning Sands | $565 |\n| Pants | **Wide Leg Dress Pants** (Black Pinstripe) | Ferruccio Tucci, Capri, Ocean Beach (2 branches), Decor District or Waning Sands | $740 |\n| Shoes | **Pointed Toe Court Shoes** (Black Patent Leather) | Ferruccio Tucci, Capri, Ocean Beach (2 branches), Decor District or Waning Sands | $1,310 |\n\n**Total:** $3,035\n\nAll four pieces come from one Ferruccio Tucci store.\n\nSee it: https://www.youtube.com/watch?v=nI65gzNjVC4&t=1094s\n\n*As of 2026-12-04.*",
+   "after": 34
+  },
+  {
+   "id": "outfit-lucia-nightlife-satin",
+   "title": "Lucia: Black satin night out",
+   "category": "Outfits for Lucia",
+   "body": "Black satin halter top and high split maxi skirt with gold jewellery.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Glasses | **Oval Shades** (Gold & Blue) | Nola, Capri, Peacock Bay, Ocean Beach (2 branches) or Decor District | $589 |\n| Top | **Cross Front Halter Bra Top** (Black Satin) | Nola, Capri, Peacock Bay, Ocean Beach (2 branches) or Decor District | $229 |\n| Pants | **High Split Maxi Skirt** (Black Satin) | Nola, Capri, Peacock Bay, Ocean Beach (2 branches) or Decor District | $539 |\n| Accessories | **Interlinked Hoop Earrings** (Gold) | Ferruccio Tucci, Capri, Ocean Beach (2 branches), Decor District or Waning Sands | $790 |\n| Accessories | **Bangle Set** (Gold) | Ferruccio Tucci, Capri, Ocean Beach (2 branches), Decor District or Waning Sands | $1,380 |\n| Shoes | **Side Zip Ankle Boots** (Black Suede) | We Have Shoes, Little Cuba, Downtown (2 branches), Ocean Beach or Port Gellhorn | $65 |\n\n**Total:** $3,592\n\nSee it: https://www.youtube.com/watch?v=QhthITgrG38&t=998s\n\n*As of 2026-12-04.*",
+   "after": 44
+  },
+  {
+   "id": "outfit-lucia-nightlife-fur",
+   "title": "Lucia: Vice City night out",
+   "category": "Outfits for Lucia",
+   "body": "![Vice City night out](img/gta6/gf-3fe4ae-b4c30c5a-fa11-48a1-bccf-38dcd048a30b.jpg)\n\nSnow leopard fur jacket over a glitter top, black pencil skirt, diamonds and black heels.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Glasses | **Edgy Cat Eye Shades** (Black) | Ferruccio Tucci, Capri, Ocean Beach (2 branches), Decor District or Waning Sands | $420 |\n| Jacket | **Cropped Thick Fur Jacket** (Snow Leopard) | Stock 305, Stockyard, Vice City (Ultimate Edition owners only) | $729 |\n| Top | **Ruched Strappy Top** (Pale Chartreuse Glitter) | Wardrobe, Not sold in shops; it comes from her wardrobe | free |\n| Pants | **Tailored Pencil Skirt** (Black) | Ferruccio Tucci, Capri, Ocean Beach (2 branches), Decor District or Waning Sands | $612 |\n| Accessories | **Drop Earrings** (Diamond) | Nola, Capri, Peacock Bay, Ocean Beach (2 branches) or Decor District | $779 |\n| Shoes | **Pointed Toe Court Shoes** (Black Patent Leather) | Ferruccio Tucci, Capri, Ocean Beach (2 branches), Decor District or Waning Sands | $1,310 |\n\n**Total:** $3,850\n\nThe fur jacket is Ultimate Edition only (Stock 305); the look still works without it.\n\n*As of 2026-12-04.*",
+   "after": 44
+  },
+  {
+   "id": "outfit-lucia-business-camel",
+   "title": "Lucia: Camel business suit",
+   "category": "Outfits for Lucia",
+   "body": "![Camel business suit](img/gta6/gf-4e8651-1138b114-2283-43d4-941c-39a63fdf5a9c.jpg)\n\nCamel blazer and linen pants over a white tee with champagne heels.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Glasses | **Round Shades** (Tortoiseshell & Brown) | Bargain World, Port Gellhorn | $9 |\n| Jacket | **Single Breasted Blazer** (Camel) | This / That, Decor District, Ocean Beach (2 branches) or Waning Sands | $360 |\n| Top | **Slim Crew Neck T-Shirt** (White) | Ferruccio Tucci, Capri, Ocean Beach (2 branches), Decor District or Waning Sands | $40 |\n| Pants | **Linen Dress Pants** (Camel) | This / That, Decor District, Ocean Beach (2 branches) or Waning Sands | ? |\n| Shoes | **Pointed Toe Court Shoes** (Champagne Satin) | Callus, Capri, Decor District, Ocean Beach (2 branches) or Waning Sands | $780 |\n\n**Total:** $1,189 (1 piece(s) have no listed price, so the real total is higher)\n\nSee it: https://www.youtube.com/watch?v=nI65gzNjVC4&t=1371s\n\n*As of 2026-12-04.*",
+   "after": 34
+  },
+  {
+   "id": "outfit-lucia-beach-boho",
+   "title": "Lucia: Boho beach",
+   "category": "Outfits for Lucia",
+   "body": "![Boho beach](img/gta6/gf-ef71c3-1d5c40bb-c77d-44b7-92d3-c9be5ae7230c.jpg)\n\n*Picture is a simpler beach boho look (black cutoffs, sandals, shell necklace), not this exact combination.*\n\nHead scarf, black bikini top, white lace shrug, ecru cutoffs and tall suede boots.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Head | **Silk Head Scarf** (Black & White Ornate) * | De'Luge Swimwear, Ocean Beach | $145 |\n| Top | **Ribbon Tie Bikini Top** (Black) | De'Luge Swimwear, Ocean Beach | $200 |\n| Jacket | **Long Sleeve Shrug** (White Lace) | MID, Ocean Beach (2 branches) or Waning Sands | $29 |\n| Pants | **Open Denim Cutoffs** (Ecru) | De'Luge Swimwear, Ocean Beach | $385 |\n| Accessories | **Large Hoop Earrings** (Silver) * | MID, Ocean Beach (2 branches) or Waning Sands | $45 |\n| Accessories | **Beaded Choker** (Walnut & Ivory) * | Wonder Whale, Mariana County (the Keys) | $29 |\n| Accessories | **Assorted Thrift Rings** (Silver) | Bargain World, Port Gellhorn | $15 |\n| Shoes | **SN Knee High Boots** (Brown Suede) | Callus, Capri, Decor District, Ocean Beach (2 branches) or Waning Sands | $1,720 |\n\n\\* exact name not confirmed: look for the item that matches the picture.\n\n**Total:** $2,568\n\nThe boots are most of the price; any brown boots keep the look for far less.\n\nSee it: https://www.youtube.com/watch?v=nI65gzNjVC4&t=328s\n\n*As of 2026-12-04.*",
+   "after": 34
+  },
+  {
+   "id": "outfit-lucia-old-money",
+   "title": "Lucia: Old money",
+   "category": "Outfits for Lucia",
+   "body": "![Old money](img/gta6/gf-f4a575-2cd16c57-9ae4-4ebb-8c93-937e9464a816.jpg)\n\nGlitter strappy top, ivory linen pants and black crocodile knee boots.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Top | **Ruched Strappy Top** (Pale Chartreuse Glitter) | Wardrobe, Not sold in shops; it comes from her wardrobe | free |\n| Pants | **Linen Dress Pants** (Ivory) | This / That, Decor District, Ocean Beach (2 branches) or Waning Sands | ? |\n| Shoes | **Knee High Leather Boots** (Black Patent Crocodile) | Nola, Capri, Peacock Bay, Ocean Beach (2 branches) or Decor District | $3,599 |\n\n**Total:** $3,599 (1 piece(s) have no listed price, so the real total is higher)\n\nSee it: https://www.youtube.com/watch?v=nI65gzNjVC4&t=1021s\n\n*As of 2026-12-04.*",
+   "after": 44
+  },
+  {
+   "id": "outfit-lucia-luxury-mafia-wife",
+   "title": "Lucia: Mafia wife",
+   "category": "Outfits for Lucia",
+   "body": "![Mafia wife](img/gta6/gf-a9c497-fd982ae8-ad82-431e-a1d2-3ab6eed2f359.jpg)\n\nPlaid corset and mini skirt, burgundy knee boots and a lot of gold and diamonds.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Glasses | **Oval Shades** (Gold & Blue) | Nola, Capri, Peacock Bay, Ocean Beach (2 branches) or Decor District | $589 |\n| Top | **Boned Corset** (Steel Gray Plaid) | MID, Ocean Beach (2 branches) or Waning Sands | ? |\n| Pants | **Pleated Mini Skirt** (Steel Gray Plaid) | MID, Ocean Beach (2 branches) or Waning Sands | ? |\n| Accessories | **Drop Earrings** (Diamond) | Nola, Capri, Peacock Bay, Ocean Beach (2 branches) or Decor District | $779 |\n| Accessories | **Dainty Charm Bracelet Set** (Gold) | Nola, Capri, Peacock Bay, Ocean Beach (2 branches) or Decor District | $999 |\n| Accessories | **Bangle Set** (Gold) | Ferruccio Tucci, Capri, Ocean Beach (2 branches), Decor District or Waning Sands | $1,380 |\n| Shoes | **Knee High Leather Boots** (Burgundy) | Callus, Capri, Decor District, Ocean Beach (2 branches) or Waning Sands | $1,100 |\n\n**Total:** $4,847 (2 piece(s) have no listed price, so the real total is higher)\n\nMID sells the corset in other colours at $50 to $55 and the mini skirt in plaid at $52.\n\n*As of 2026-12-04.*",
+   "after": 44
+  },
+  {
+   "id": "outfit-lucia-luxury-nola",
+   "title": "Lucia: Nola Finery",
+   "category": "Outfits for Lucia",
+   "body": "![Nola Finery](img/gta6/mw-aebab8-c23a-nola-finery-nola.webp)\n\nThe Nola dress and boots, sold as one set. Her most expensive ready-made look.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Top | **Nola Finery (one set)** (Store set) | Nola, Capri, Peacock Bay, Ocean Beach (2 branches) or Decor District | $4,249 |\n\n**Total:** $4,249\n\n*As of 2026-12-04.*",
+   "after": 44
+  },
+  {
+   "id": "outfit-lucia-gym",
+   "title": "Lucia: Gym day",
+   "category": "Outfits for Lucia",
+   "body": "![Gym day](img/gta6/gf-fdfae7-ca7dff94-d7ea-4df2-a2af-e7a873f808a5.jpg)\n\nWhite cross strap sports bra, teal training shorts and white trainers.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Top | **Eris Origins Cross Strap Bra** (White) | Eris, Eris flagship store by the Sahara Arena, east Vice City | $45 |\n| Pants | **Heat Training Shorts** (Dark Teal) | Alpha Sports, Downtown, Ocean Beach (4 branches) or Waning Sands | $49 |\n| Shoes | **Eris Strife 360 Origins** (White) | Eris, Eris flagship store by the Sahara Arena, east Vice City | $180 |\n| Accessories | **Dainty Charm Bracelet Set** (Gold) | Nola, Capri, Peacock Bay, Ocean Beach (2 branches) or Decor District | $999 |\n| Accessories | **Assorted Thrift Rings** (Gold) | Bargain World, Port Gellhorn | $18 |\n\n**Total:** $1,291\n\nWithout the bracelet set it costs under $300. One-buy alternative: Eris Basics Gear, $140.\n\nSee it: https://www.youtube.com/watch?v=nI65gzNjVC4&t=1289s\n\n*As of 2026-12-04.*",
+   "after": 44
+  },
+  {
+   "id": "outfit-lucia-streetwear-suburban",
+   "title": "Lucia: Suburban streetwear",
+   "category": "Outfits for Lucia",
+   "body": "![Suburban streetwear](img/gta6/mw-e4ae72-c27c-suburban-fit-lucia.webp)\n\n*Picture shows the store set; the video timestamp shows the white version.*\n\nBigness bra top and denim shorts, sold as one Suburban set.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Top | **Suburban Fit (one set: Bigness Bra Top & Denim Shorts)** (Store set) | Suburban, Downtown Vice City | $310 |\n\n**Total:** $310\n\nWhite version from the video (15:13): Bigness Bra Top (White, $145) with Bigness Popper Joggers (White & Black, $155) from Suburban and Eris Strife 90 (White & Black, $160). Tracksuit version: Bigness Zipped Track Jacket (Dark Blue & Cinnamon, $155) with matching joggers and Rimless Metal Shades (Silver & Brown, $185), all Suburban.\n\nSee it: https://www.youtube.com/watch?v=QhthITgrG38&t=913s\n\n*As of 2026-12-04.*",
+   "after": 34
+  },
+  {
+   "id": "outfit-lucia-y2k-pink",
+   "title": "Lucia: Y2K pink denim",
+   "category": "Outfits for Lucia",
+   "body": "![Y2K pink denim](img/gta6/gf-a401b8-68d3e4e3-0eae-4dc0-9a6b-687cfb2855fb.jpg)\n\nLight pink cropped denim jacket, blossom pink baggy jeans and white high tops.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Head | **Head Scarf** (Magenta Satin) * | Aline's Thrift Store, La Perle, Vice City | ? |\n| Glasses | **Oval Shades** (Gold & Blue) | Nola, Capri, Peacock Bay, Ocean Beach (2 branches) or Decor District | $589 |\n| Jacket | **Cropped Denim Jacket** (Light Pink) | MID, Ocean Beach (2 branches) or Waning Sands | $129 |\n| Top | **Thin Stretch Bandeau** (White) * | Stock 305, Stockyard, Vice City (Ultimate Edition owners only) | ? |\n| Pants | **Baggy Jeans** (Blossom Pink) | MID, Ocean Beach (2 branches) or Waning Sands | $69 |\n| Shoes | **Cushioned High Tops** (White Mono) | MID, Ocean Beach (2 branches) or Waning Sands | ? |\n\n\\* exact name not confirmed: look for the item that matches the picture.\n\n**Total:** $787 (3 piece(s) have no listed price, so the real total is higher)\n\nThe bandeau is Ultimate Edition only; any white crop top works.\n\nSee it: https://www.youtube.com/watch?v=nI65gzNjVC4&t=725s\n\n*As of 2026-12-04.*",
+   "after": 44
+  },
+  {
+   "id": "outfit-lucia-racer-orange",
+   "title": "Lucia: Orange racer",
+   "category": "Outfits for Lucia",
+   "body": "![Orange racer](img/gta6/gf-93bb21-0879572b-c0e2-406d-8150-83b2b2047034.jpg)\n\nRacing jacket over a neon orange crop top, black leather baggy jeans and orange trainers.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Glasses | **Round Rimless Shades** (Gold & Purple) | Unknown, Shop not confirmed | ? |\n| Jacket | **Nagasaki Racer Jacket** (Black, White & Blue) | Dr Froogal, Stockyard, Vice City | $136 |\n| Top | **777 Crop Top** (Neon Orange) | Unknown, Shop not confirmed | ? |\n| Pants | **Baggy Jeans** (Black Leather) | Stock 305, Stockyard, Vice City (Ultimate Edition owners only) | $620 |\n| Shoes | **Weathered Eris Strife 90** (Amber & Orange Speckled Sole) | Unknown, Shop not confirmed | ? |\n\n**Total:** $756 (3 piece(s) have no listed price, so the real total is higher)\n\nThe leather jeans are Ultimate Edition only; Dr Froogal sells used leather jeans.\n\n*As of 2026-12-04.*",
+   "after": 34
+  },
+  {
+   "id": "outfit-lucia-90s-slip",
+   "title": "Lucia: 90s slip dress",
+   "category": "Outfits for Lucia",
+   "body": "![90s slip dress](img/gta6/mw-e1cc35-lucia-bargain-satin-slip-dress.webp)\n\nGreen tartan satin slip dress with black pearl heels. One $22 dress does the whole look.\n\n| Slot | Piece | Where | Price |\n|---|---|---|---|\n| Top | **Satin Slip Dress** (Green Tartan Plaid) | Bargain World, Port Gellhorn | $22 |\n| Shoes | **Pearl Block Heel Sandals** (Black) | Nola, Capri, Peacock Bay, Ocean Beach (2 branches) or Decor District | $869 |\n\n**Total:** $891\n\nSee it: https://www.youtube.com/watch?v=lgNaPzgwnic&t=913s\n\n*As of 2026-12-04.*",
+   "after": 44
+  },
+  {
+   "id": "shops-clothes",
+   "title": "Every clothes shop",
+   "category": "Clothes shops",
+   "body": "On the map they sit under Style (T-shirt icon). Every branch of a brand has the same stock.\n\n| Shop | Where | Sells | Prices |\n|---|---|---|---|\n| **Slinger** | Southside, Peacock Bay, Tequesta, Downtown, Decor District or Ocean Beach | Denim and urban basics: jeans, trucker jackets, graphic tees. One-buy set Slinger Apparel ($320 Jason, $359 Lucia). | mid ($38 to $359) |\n| **Suburban** | Downtown Vice City | Streetwear: Bigness and Adorn pieces, Hinterland workwear, utility cargos, beanies, ski masks, bandanas, rimless shades. One-buy set Suburban Fit ($289 Jason, $310 Lucia). | mid to high ($40 to $599) |\n| **Urban Legendz** | Vice City (district not confirmed) | Street caps and tees. | mid ($43 to $79) |\n| **Drip Drops** | Vice City (district not confirmed) | Loud streetwear, script crop tops. | mid ($28 to $165) |\n| **Stock 305** | Stockyard, Vice City | Premium streetwear, fur jackets, leather baggy jeans, big shades, masks. One-buy set Stock 305 Fit ($1,400). | high ($55 to $1,600) |\n| **This / That** | Decor District, Ocean Beach (2 branches) or Waning Sands | Boutique casual: pinstripe blazers, linen pants, henleys, polos, Cuban shirts, chains. | mid to high ($72 to $420) |\n| **MID** | Ocean Beach (2 branches) or Waning Sands | Casual: hoodies, cargos, crop tops, skirts, cropped denim jackets, bikinis, cheap jewellery. | low to mid ($24 to $135) |\n| **Alpha Sports** | Downtown, Ocean Beach (4 branches) or Waning Sands | Team sportswear, caps, training shorts, sports bras. | low to mid ($22 to $360) |\n| **Endzone** | Downtown, Ocean Beach (2 branches) or Washington Beach | Football and basketball jerseys, team caps. One-buy set Wrath Football Merch ($415). | mid ($36 to $415) |\n| **Eris** | Eris flagship store by the Sahara Arena, east Vice City | Sportswear on two floors: Origins, Basics and Elite lines, trainers, slides. One-buy set Eris Basics Gear ($140). Two items there are locked rewards. | mid ($36 to $325) |\n| **Nola** | Capri, Peacock Bay, Ocean Beach (2 branches) or Decor District | Formal and resort luxury: blazers, satin shirts, dresses, heels, aviators, watches, jewellery. One-buy set Nola Finery ($2,229 Jason, $4,249 Lucia). | luxury ($70 to $4,249) |\n| **Ferruccio Tucci** | Capri, Ocean Beach (2 branches), Decor District or Waning Sands | Top formal wear: suits, evening jackets, bodysuits, jumpsuits, dress pants, patent shoes, watches. One-buy set Ferruccio Tucci Finery ($2,899). | luxury ($36 to $3,295) |\n| **De'Luge Swimwear** | Ocean Beach (two floors) | Designer swimwear and beach shirts: Cuban shirts, bikinis, sun hats, head scarves, denim cutoffs. | high ($105 to $8,400) |\n| **Nifty Threads Island Wear** | Key Lento | Thrift: Hawaiian shirts, flannels, jungle jackets, second-hand camo cargos, old boots. One-buy set Nifty Threads Ensemble ($55). | very low ($8 to $55) |\n| **Hamlet Thrift** | Hamlet | Thrift with a country feel: worn shirts, denim, cowboy boots, work boots, speedway caps. One-buy set Hamlet Thrift Ensemble ($109 Jason, $113 Lucia). | very low ($7 to $113) |\n| **Aline's Thrift Store** | La Perle, Vice City | Thrift, head scarves and the widest choice of 1 Hole Ski Masks ($115 to $140). One-buy set Aline's Thrift Ensemble ($159). | low ($13 to $159) |\n| **Dr Froogal** | Stockyard, Vice City | Vintage: racer jackets, biker jackets, leather jeans, logger boots, vintage glasses, gray camo cargos. One-buy set Dr Froogal Ensemble ($254). | low to mid ($31 to $335) |\n| **Bargain World** | Port Gellhorn | The cheapest shop: jeans, slip dresses, Hawaiian shirts, shades, thrift rings, hockey masks ($13 to $19). | very low ($5 to $46) |\n| **Leroy's** | Mariana County | Souvenir shop: tourist tees, caps, cheap shades, beachwear. | low ($21 to $46) |\n| **The Wonder Whale** | Mariana County | Souvenir shop: tourist tees, caps, cheap shades, beachwear. | low ($10 to $58) |\n| **Billie's Key Lento Gift Shop** | Key Lento | Souvenir shop: tourist tees, caps, cheap shades, beachwear. | low ($12 to $63) |\n| **Key Lento Kahuna** | Key Lento | Souvenir shop: tourist tees, caps, cheap shades, beachwear. | low ($10 to $58) |\n| **Lost Mines Souvenirs** | Mariana County | Souvenir shop: tourist tees, caps, cheap shades, beachwear. | low ($37 to $42) |\n| **Souvenir Shop** | Vice-Dale County | Souvenir shop: tourist tees, caps, cheap shades, beachwear. | low |\n| **Dollar Domain** | Vice-Dale County | Souvenir shop: tourist tees, caps, cheap shades, beachwear. | low |\n| **Little Cuba Souvenir Store** | Little Cuba, Vice City | Souvenir shop: tourist tees, caps, cheap shades, beachwear. | low ($32 to $67) |\n| **Telegraphe** | Vice-Dale County | Souvenir shop: tourist tees, caps, cheap shades, beachwear. | low ($21 to $36) |\n| **Sea Swell Gifts** | Vice-Dale County | Souvenir shop: tourist tees, caps, cheap shades, beachwear. | low |\n| **Starboard Souvenirs** | Vice-Dale County | Souvenir shop: tourist tees, caps, cheap shades, beachwear. | low |\n| **Vice Style** | Vice-Dale County | Souvenir shop: tourist tees, caps, cheap shades, beachwear. | low |\n| **Sunshine Sally's** | Vice-Dale County | Souvenir shop: tourist tees, caps, cheap shades, beachwear. | low |\n| **Dock Ring Souvenirs** | Vice-Dale County | Souvenir shop: tourist tees, caps, cheap shades, beachwear. | low |\n| **Coquina Box** | Vice-Dale County | Souvenir shop: tourist tees, caps, cheap shades, beachwear. | low |\n| **Knick Knack Paddle Shack** | Vice-Dale County | Souvenir shop: tourist tees, caps, cheap shades, beachwear. | low |\n| **Island Gifts** | Vice-Dale County | Souvenir shop: tourist tees, caps, cheap shades, beachwear. | low |\n| **Washed Ashore Souvenirs** | Vice-Dale County | Souvenir shop: tourist tees, caps, cheap shades, beachwear. | low (about $30) |\n| **Coastal Souvenirs** | Vice-Dale County | Souvenir shop: tourist tees, caps, cheap shades, beachwear. | low |\n| **Larry's Lagoon** | Vice-Dale County | Souvenir shop: tourist tees, caps, cheap shades, beachwear. | low |\n| **Waves** | Vice-Dale County | Souvenir shop: tourist tees, caps, cheap shades, beachwear. | low ($12 to $30) |\n| **Gifts A GoGo** | Vice-Dale County | Souvenir shop: tourist tees, caps, cheap shades, beachwear. | low |\n| **Beach Please** | Vice-Dale County | Souvenir shop: tourist tees, caps, cheap shades, beachwear. | low (about $30) |\n\n*As of 2026-12-04.*"
+  },
+  {
+   "id": "shops-masks",
+   "title": "Masks and tactical gear",
+   "category": "Clothes shops",
+   "body": "Where to buy masks, bandanas, gaiters and tactical pieces.\n\n| Shop | Where | Sells | Prices |\n|---|---|---|---|\n| **Phil's Ammu-Nation** | Southside, Vice City | Tactical clothes: Army Caps ($17), Kneepad and Cuffed Utility Cargos ($52), bandanas ($23), neck gaiters, flannel shirts, Body Armor ($250). | low |\n| **Iron & Oak** | Stockyard, Vice City | The main tactical shop: Quarter Zip Tactical Shirts ($45), Lightweight Tactical Boots ($165 to $180), Tactical Cargos ($60 to $65), Basic Jersey T-Shirts ($27), caps, Wrap Shades ($42), bandanas, Body Armor. | low to mid |\n| **Big Shots** | Hamlet | Big Shots Tactical Gear set ($96, often $86), Big Shots Workwear set ($53), neck gaiters ($35 to $40), Body Armor in black, green, brown and brown camo. | low |\n| **Chuck's Tackle & Shot** | Key Lento | The earliest face covering: Reel Neck Gaiter ($35). Also fishing shades, camo cargo shorts, army caps, tanks. | low |\n| **Quickscope** | Vice City (district not confirmed) | 3 Hole Ski Masks with gun patterns ($41), neck gaiters, Quickscope Cap ($29), army caps, Body Armor. | low |\n| **Gellhorn Outfitters** | Port Gellhorn | Hunting gear: Stronghold Cap in leafy camo ($42), hunting shades, neck gaiters ($40), army caps, Body Armor. | low ($16 to $59) |\n| **Suburban (mask counter)** | Downtown Vice City | 1 Hole Ski Masks ($115), Adorn Bandanas ($75), Bigness masks ($89 to $120), Hockey Mask ($89). | mid |\n| **Aline's Thrift Store (masks)** | La Perle, Vice City | The most ski mask designs in one place, $115 to $140. | mid |\n| **Bargain World (masks)** | Port Gellhorn | Cheapest masks in the game: hockey masks at $13 to $19. | very low |\n\n*As of 2026-12-04.*"
+  },
+  {
+   "id": "shops-hair-tattoo",
+   "title": "Barbers and tattoo studios",
+   "category": "Clothes shops",
+   "body": "| Shop | Where | Sells | Prices |\n|---|---|---|---|\n| **Barnacle Beauties** | Mariana County | Unisex salon. Haircuts ($30 to $220 Jason, $45 to $210 Lucia), hair colour ($31 to $40), beards; each salon has its own signature styles. Eight salons also do nails. | low to mid |\n| **Lori Scott Hair & Beauty** | Mariana County | Unisex salon. Haircuts ($30 to $220 Jason, $45 to $210 Lucia), hair colour ($31 to $40), beards; each salon has its own signature styles. Eight salons also do nails. | low to mid |\n| **Hair By Clair** | Capri, Mariana County | Beauty salon. Haircuts ($30 to $220 Jason, $45 to $210 Lucia), hair colour ($31 to $40), beards; each salon has its own signature styles. Eight salons also do nails. | low to mid |\n| **Kurt's Barber Shop** | Vice-Dale County | Barber. Haircuts ($30 to $220 Jason, $45 to $210 Lucia), hair colour ($31 to $40), beards; each salon has its own signature styles. Eight salons also do nails. | low to mid |\n| **Sara's Unisex Salon** | Vice-Dale County | Unisex salon, Ultimate Edition only. Haircuts ($30 to $220 Jason, $45 to $210 Lucia), hair colour ($31 to $40), beards; each salon has its own signature styles. Eight salons also do nails. | low to mid |\n| **AU Courant** | Vice-Dale County | Salon. Haircuts ($30 to $220 Jason, $45 to $210 Lucia), hair colour ($31 to $40), beards; each salon has its own signature styles. Eight salons also do nails. | low to mid |\n| **Salon Perez** | Vice-Dale County | Barber. Haircuts ($30 to $220 Jason, $45 to $210 Lucia), hair colour ($31 to $40), beards; each salon has its own signature styles. Eight salons also do nails. | low to mid |\n| **Bellissima Hair Salon** | Vice-Dale County | Hair salon. Haircuts ($30 to $220 Jason, $45 to $210 Lucia), hair colour ($31 to $40), beards; each salon has its own signature styles. Eight salons also do nails. | low to mid |\n| **Salon Belle** | Rockridge, Vice City | Salon. Haircuts ($30 to $220 Jason, $45 to $210 Lucia), hair colour ($31 to $40), beards; each salon has its own signature styles. Eight salons also do nails. | low to mid |\n| **Fabiola's Unisex Salon** | Vice-Dale County | Unisex salon. Haircuts ($30 to $220 Jason, $45 to $210 Lucia), hair colour ($31 to $40), beards; each salon has its own signature styles. Eight salons also do nails. | low to mid |\n| **Crosstown Cutz** | Crosstown, Vice City | Barber. Haircuts ($30 to $220 Jason, $45 to $210 Lucia), hair colour ($31 to $40), beards; each salon has its own signature styles. Eight salons also do nails. | low to mid |\n| **Clip & Fade** | Stockyard, Vice City | Barber; Shaved Close Mohawk here. Haircuts ($30 to $220 Jason, $45 to $210 Lucia), hair colour ($31 to $40), beards; each salon has its own signature styles. Eight salons also do nails. | low to mid |\n| **Onyx Salon** | Vice-Dale County | Salon. Haircuts ($30 to $220 Jason, $45 to $210 Lucia), hair colour ($31 to $40), beards; each salon has its own signature styles. Eight salons also do nails. | low to mid |\n| **Oomph!** | Vice-Dale County | Salon. Haircuts ($30 to $220 Jason, $45 to $210 Lucia), hair colour ($31 to $40), beards; each salon has its own signature styles. Eight salons also do nails. | low to mid |\n| **Gabriel Wexler** | Vice-Dale County | High-end salon. Haircuts ($30 to $220 Jason, $45 to $210 Lucia), hair colour ($31 to $40), beards; each salon has its own signature styles. Eight salons also do nails. | low to mid |\n| **A Better You** | Leonard County | Salon; Undercut Top Knot (Jason) and Straight Lob (Lucia) here. Haircuts ($30 to $220 Jason, $45 to $210 Lucia), hair colour ($31 to $40), beards; each salon has its own signature styles. Eight salons also do nails. | low to mid |\n| **Pearl House Hair Salon** | Port Gellhorn | Hair salon. Haircuts ($30 to $220 Jason, $45 to $210 Lucia), hair colour ($31 to $40), beards; each salon has its own signature styles. Eight salons also do nails. | low to mid |\n| **Captain Starlings Barber Shop** | Kelly County | Barber. Haircuts ($30 to $220 Jason, $45 to $210 Lucia), hair colour ($31 to $40), beards; each salon has its own signature styles. Eight salons also do nails. | low to mid |\n| **The Inked Mermaid** | Key Lento | American Traditional. Tattoo removal costs $250. | mid |\n| **Layin' Ink** | Vice City | Black & Gray; also grillz. Tattoo removal costs $250. | mid |\n| **Dominion Ink** | Vice City | Anime; also grillz. Tattoo removal costs $250. | mid |\n| **Hyper Ink** | Vice City | Illustrative; also grillz. Tattoo removal costs $250. | mid |\n| **Cross My Heart** | Vice City, north of Panos Plaza | New School. Tattoo removal costs $250. | mid |\n| **Inkomplete Tattoo Co.** | Vice City | Old School; also grillz. Tattoo removal costs $250. | mid |\n| **Twa Ponya Tattoo** | Vice City | Neo-Traditional. Tattoo removal costs $250. | mid |\n| **Electric Fang Tattoo** | Stockyard, Vice City | Ultimate Edition only. Tattoo removal costs $250. | mid |\n| **Black Spot Tattoo** | Ocean Beach | Geometric & Blackwork; also grillz. Tattoo removal costs $250. | mid |\n| **Blood Sugar Tattoo** | Kelly County | Lettering; also grillz. Tattoo removal costs $250. | mid |\n| **Freedom Tattoo** | Port Gellhorn | Stick & Poke; also piercings. Tattoo removal costs $250. | mid |\n\n*As of 2026-12-04.*"
+  },
+  {
+   "id": "shops-other",
+   "title": "Shoes, jewellery and other shops that sell clothes",
+   "category": "Clothes shops",
+   "body": "| Shop | Where | Sells | Prices |\n|---|---|---|---|\n| **Flip Flop House** | Key Lento | Footwear plus camo caps and wrap shades. | low ($22 to $70) |\n| **Callus** | Capri, Decor District, Ocean Beach (2 branches) or Waning Sands | Luxury footwear: brogues, loafers, work boots, court shoes, knee boots. | luxury ($310 to $1,720) |\n| **Podium Sports** | Southside, Tequesta, Downtown, Ocean Beach (2 branches) or Waning Sands | Sneakers and tennis shoes. | mid ($90 to $215) |\n| **We Have Shoes (WHS)** | Little Cuba, Downtown (2 branches), Ocean Beach or Port Gellhorn | Budget shoes: canvas low tops, skate shoes, ankle boots, logger boots. | low ($23 to $99) |\n| **Barrage Gun Supply** | Mariana County | Gun store. Those with a T-shirt icon on the map also sell clothes; most sell Body Armor ($250). | low |\n| **Guns Aplenty!** | Mariana County | Gun store. Those with a T-shirt icon on the map also sell clothes; most sell Body Armor ($250). | low |\n| **Richardson Hunting Supplies** | Mariana County | Gun store. Those with a T-shirt icon on the map also sell clothes; most sell Body Armor ($250). | low |\n| **Woodhatch** | Mariana County | Gun store. Those with a T-shirt icon on the map also sell clothes; most sell Body Armor ($250). Confirmed for neck gaiters and Body Armor. | low |\n| **Hamlet Traders** | Hamlet | Gun store. Those with a T-shirt icon on the map also sell clothes; most sell Body Armor ($250). | low |\n| **Tequesta Guns & Ammo** | Tequesta, Vice City | Gun store. Those with a T-shirt icon on the map also sell clothes; most sell Body Armor ($250). | low |\n| **Vice City Firearms** | Vice City | Gun store. Those with a T-shirt icon on the map also sell clothes; most sell Body Armor ($250). Confirmed for neck gaiters and Body Armor. | low |\n| **Martez Empenos** | Vice City | Gun store. Those with a T-shirt icon on the map also sell clothes; most sell Body Armor ($250). | low |\n| **Jackson Firearms** | Vice City | Gun store. Those with a T-shirt icon on the map also sell clothes; most sell Body Armor ($250). Confirmed for neck gaiters and Body Armor. | low |\n| **Vice City Gun & Pawn** | Vice City | Gun store. Those with a T-shirt icon on the map also sell clothes; most sell Body Armor ($250). | low |\n| **Pawn & Gun - Crosstown** | Crosstown, Vice City | Gun store. Those with a T-shirt icon on the map also sell clothes; most sell Body Armor ($250). | low |\n| **Black Eagle** | Vice City | Gun store. Those with a T-shirt icon on the map also sell clothes; most sell Body Armor ($250). | low |\n| **Zenon's Pawn Shop** | Vice City | Gun store. Those with a T-shirt icon on the map also sell clothes; most sell Body Armor ($250). | low |\n| **Prestige Firearms** | Vice City | Gun store. Those with a T-shirt icon on the map also sell clothes; most sell Body Armor ($250). | low |\n| **Tactical Outlet Guns** | Leonard County | Gun store. Those with a T-shirt icon on the map also sell clothes; most sell Body Armor ($250). | low |\n| **Pawn & Gun - Port Gellhorn** | Port Gellhorn | Gun store. Those with a T-shirt icon on the map also sell clothes; most sell Body Armor ($250). | low |\n| **Biff's Gun Supply** | Kelly County | Gun store. Those with a T-shirt icon on the map also sell clothes; most sell Body Armor ($250). | low |\n| **Rusty Willis Jr. Hunting Supplies** | Lummox County | Gun store. Those with a T-shirt icon on the map also sell clothes; most sell Body Armor ($250). | low |\n| **Electronics stores (15)** | All over the map | Headphones, earbuds and phone cases. Headphones let you listen to music on foot. | mid |\n| **Ron gas stations and 24/7 shops** | All over the map | Cheap shades at the counter, for example Rectangle Shades at $34. | very low |\n| **The Siren's Chest** | Key Lento | Jewellery. | mid |\n| **Thrillbilly Mud Club shop** | Thrillbilly Mud Club grounds | Shooting Glasses ($40) and club merchandise. | low |\n\n*As of 2026-12-04.*"
+  },
+  {
+   "id": "how-clothes",
+   "title": "Clothes: wardrobe, saved outfits, buying",
+   "category": "How it works",
+   "body": "## Where you change clothes\n- **Wardrobe at home** (every safehouse): tabs Outfits, Tops, Bottoms, Footwear, Accessories. This is where you build and save looks.\n- **Shop changing room**: anything you buy can be worn at once (Buy & Wear) or sent to the wardrobe (Buy).\n- **Car trunk**: from the wardrobe choose Add to Trunk; up to 5 saved outfits travel with the car.\n- **Item wheel** (hold L1 / LB, then R1 / RB to Items): hats, glasses and masks go on and off anywhere. On the Neckwear / Masks slot, D-pad Up changes the wear style, which pulls a gaiter or bandana over the face.\n- Gym locker rooms also let you change.\n\n## Saving outfits\n- Save the current look from the wardrobe's Outfits tab, then rename it from a fixed list of names (Combat Ready is one of them).\n- Sources disagree on the number of slots: 10 saved outfits plus the current one, or 15. Keep one slot free if you want the gloves.\n- In the wardrobe, D-pad Up / Down opens or closes a jacket; belts and socks have their own toggle.\n\n## Buying\n- Look at an item on the rack to preview it on the character before paying. In gun stores press Triangle / Y to preview with body armor on.\n- Under $1,000 is paid in cash; above that you need the bank account.\n- Every branch of a brand has the same stock, and shops run sales (crossed-out prices).\n- Shops are under Style on the map (T-shirt icon). Gun stores and mod shops with a T-shirt icon also sell clothes.\n- One-buy sets (Finery, Fit, Ensemble, Gear) give a full matching look in one purchase.\n\n## Do clothes matter?\n- **No stats.** Clothes give no bonus, and gloves change nothing.\n- **Body Armor** is the exception: $250 at gun stores, it adds a blue bar above health and is visible on the character. It shares its loadout slot with the parachute.\n- **Police description.** When wanted, the police log your outfit (clothes hanger icon under the stars) and can recognise your face. Put a mask on before the crime, break line of sight, then take it off. Buying and wearing new clothes removes outfit heat; a hat or glasses only change the face description.\n- **Free change:** aim at a shop cashier and take the outfit from the marked rack to drop outfit heat without paying.\n\n## Jason and Lucia\n- Each has a separate wardrobe and separate purchases. A set with the same name is a different outfit for each of them.\n- Tactical pieces from gun stores (armor, gaiters, tactical shirts, boots, cargos) exist for both. The Big Shots Tactical Gear set is Jason's.\n- Clothes Jason buys in the first chapter do not carry over, so save the big purchases for later.\n- Ultimate Edition adds one shop (Stock 305), one salon and one tattoo studio that other players cannot enter.\n\n*As of 2026-12-04.*"
+  },
+  {
    "id": "settings-driving",
    "title": "Best settings: driving",
    "category": "Best settings",
@@ -9046,6 +10400,198 @@
    "category": "Tips",
    "body": "At the Vice City goods buyers you can park nearby with the bags in your trunk and press the hand-over button inside; someone fetches them. A van holds 10 bags.",
    "after": 51
+  },
+  {
+   "id": "rob-bank-vaults",
+   "title": "Bank vault robberies (the 8 big banks)",
+   "category": "Robberies",
+   "body": "![Bank vault robberies (the 8 big banks)](img/gta6/mw-f02dc4-robbery-vault.webp)\n\n8 large banks in Vice City: Downtown, Tequesta, the airport and Ocean Beach. The vault only opens while a security van is delivering.\n\n**Take:** $65,000-205,000 take per vault on the map card. Clean stealth runs bank about $100,000-150,000. One bag holds about $41,400 in marked bills; two characters carry $165,600.\n\n## Bring\n- Both characters, with no bags on either (4 bags in total, 2 each)\n- Suppressed pistol on both\n- Snap gun and dye pack jammer (both arrive earlier in the story)\n- Sticky bombs (2-3) for the deposit boxes\n- Mask, plus hat and sunglasses to put on after\n- A spare saved outfit in the trunk, or a throwaway outfit\n- Your own registered car or van, engine left running (double-tap Triangle / Y when getting out), trunk opened before you go in\n- Full Focus bar: coffee, a vape or a cigarette on the way; adrenaline as a refill\n- $10,000 in the bank for the van tip\n\n## Quiet way, step by step\n1. Finish the fence's optional cafe job once. It teaches vaults and opens the tips.\n2. Call Yasmani or talk to him in his shop. Buy the security van tip for $10,000. A pink van marker appears.\n3. No tip on offer? It is on cooldown. Drive away and ask again about two minutes later.\n4. Follow the van. Use Focus: it leaves speed trails you can see a block away.\n5. If it stops at a bank you do not like, wait. The guard comes back out and the van goes to the next bank.\n6. When it pulls over, open the map. Find the alley and the side or back door. Park in an alley that is not a dead end, engine running, trunk open.\n7. Let the guard walk in. Wait 10-15 seconds after he is out of sight so the vault is open.\n8. Mask on only now. Crouch. Walk to the side door: sprinting or pressing reload at a door bursts it open.\n9. Use Focus to check nobody stands behind the door. Open it with the snap gun.\n10. Guards show blue in Focus and cannot be threatened. Knock them out from behind, or shoot a knee with the suppressed pistol.\n11. Whistle while aiming at one guard to pull only him to you.\n12. Read the safe code in the security room (sticky note or computer). Codes change every run.\n13. Open the office safe BEFORE the vault. The safe sets off no alarm.\n14. Step into the vault. Drop the guard inside. The alarm starts about 3 seconds after you enter and cannot be stopped.\n15. Grab the marked bills on the cart first. Hold the loot button instead of tapping.\n16. When the blue bag icon (top right) is full, switch to your partner and fill her bags too. Switching is safer than handing bags over.\n17. Leave now for a clean run: cart plus safe is about 3-4 bags, roughly $100,000-130,000 in under a minute.\n18. Go out the way you came in. At the trunk: change outfit, mask off, long gun in the trunk. Stars turn hollow: you are incognito.\n19. Drive off at normal speed.\n\nWatch it done: https://www.youtube.com/watch?v=xl1lDZLenDc&t=120s\n\n## If it goes loud\n- Want everything? After the cart is empty, drop a sticky bomb in the middle of the vault and detonate: all deposit boxes open at once. Pick up the bills first, the blast destroys loose ones.\n- No explosives: Focus highlights the full boxes in white; shoot them. This drains Focus fast.\n- Do not use grenades with the guard knocked out inside: it kills him and adds stars.\n- Plant a sticky bomb on the van's rear doors before you go in. Detonate as you drop the vault guard: the van cannot leave and gives one more bag on the way out.\n- Put fresh body armor on before walking out. A vest refill usually hangs in the bank's back rooms.\n- Front cash drawers come last, and only if you accept 4-5 stars.\n\n## Getting away\n- Clean: outfit change at the trunk, mask off, guns away, then drive normally. In the car your clothes are hidden.\n- Tell your partner to 'distract the law' or split up right outside: the 'together' clue drops. Once you lose the cops, so does she. Wait for her text and meet her.\n- Partner trick: switch to the character with fewer bags, send the other to the car ('drive'), switch back when their blue icon is outside. You are in the car at once.\n- Parking garage: Shorefront Ocean Beach has one next door; Downtown has one near both banks. Drive in, change clothes, swap car, drive out the front.\n- Park the getaway car next to a Pay 'n' Spray when the bank has one close by.\n- Chased: break line of sight first, go under a highway or into a multi-storey garage to lose the helicopter, then change clothes and car.\n- Helicopter getaway: land in the street by the bank after the guard goes in, take off and climb at once, fly out of the red zone. Worked 4 times out of 4 for FaZe Sway.\n- At 4 stars police box the car in and it burns with the bags inside. Do not let it get there.\n\n## Selling the take\nYasmani's smoke shop in Little Cuba (best rate for marked bills and jewelry). Park the loaded car in the marked spot beside the shop and talk to him: every bag in the trunk sells without unloading.\n\n**Again when:** Each bank needs a new van delivery and has its own cooldown (no exact time published). The tip also has a cooldown, about 2 minutes in one test. Hitting the same vault again soon lowers the take.\n\n## Mistakes to avoid\n- Going in before the guard has opened the vault\n- Running into the vault first: the safe must come before it\n- Wasting time on bank cameras: they upload to the cloud and cannot be wiped\n- Blowing the office safe: the blast trips the alarm at once\n- Staying for a third wall of deposit boxes and the tellers\n- Leaving in a car the police saw, or keeping every bag in one car\n- Carrying a bag in when you enter: you lose a slot\n- Sending your partner to sell alone: lower price and a long wait\n\n## Where\n| Place | Where |\n|---|---|\n| **Lombank - Downtown** | Downtown Vice City. Take $135,000-205,000. Side entrance and alley. |\n| **Lombank - Ocean Beach (large)** | Ocean Beach. Take $135,000-205,000. Back entrance. |\n| **Fleeca - VCIA** | At the international airport. Take $100,000-150,000. |\n| **Fleeca - Downtown** | Downtown Vice City. Take $100,000-150,000. Side entrance, quiet back rooms. |\n| **Shorefront - Ocean Beach** | Ocean Beach waterfront, next to a parking garage. Take $95,000-140,000. |\n| **Fleeca - Ocean Beach** | Ocean Beach. Take $75,000-135,000. |\n| **Lombank - Ocean Beach (second vault branch)** | Ocean Beach. Take $75,000-135,000. Check the map card: several Lombanks sit close together. |\n| **Fleeca - Tequesta** | Tequesta. Take $65,000-110,000, the lowest vault. A jewelry store sits upstairs. |\n\n*As of 2026-12-04.*",
+   "after": 103
+  },
+  {
+   "id": "rob-vault-shorefront-ocean-beach",
+   "title": "Shorefront Ocean Beach vault: the parking-garage bank",
+   "category": "Robberies",
+   "body": "Ocean Beach waterfront. A parking garage sits right next to the bank.\n\n**Take:** $95,000-140,000 take. One clean run shown: $76,000 on one character plus $49,000 on the other.\n\n## Bring\n- Same kit as any vault run\n- About 8 suppressed pistol rounds are enough for a safe-and-vault run\n\n## Quiet way, step by step\n1. Park on the garage ramp beside the bank.\n2. Enter by the side door, not the front.\n3. Entrance room: 4 guards stand to the left. One hides behind a pillar, so you only see 3.\n4. Then one officer down the corridor, one in the vault, one near the safe, plus one employee.\n5. With the van present, skip the front counter: do safe, then vault.\n6. Leave by the side door.\n\nWatch it done: https://www.youtube.com/watch?v=xl1lDZLenDc&t=1412s\n\n## If it goes loud\n- If traffic blocks the van outside, nudge the cars away gently. Angry drivers can ruin the run.\n\n## Getting away\n- Drive straight up the ramp into the garage.\n- Change clothes and take another car inside.\n- Drive out the front of the garage.\n\n## Selling the take\nYasmani's smoke shop in Little Cuba (best rate for marked bills and jewelry). Park the loaded car in the marked spot beside the shop and talk to him: every bag in the trunk sells without unloading.\n\n**Again when:** Per-bank cooldown plus a new van delivery.\n\n## Mistakes to avoid\n- Missing the guard behind the pillar\n- Doing the front counter on a vault run\n\n*As of 2026-12-04.*",
+   "after": 102
+  },
+  {
+   "id": "rob-vault-lombank-ocean-beach",
+   "title": "Lombank Ocean Beach: the repeatable back-door route",
+   "category": "Robberies",
+   "body": "Ocean Beach, just south of the Shorefront bank. Back entrance from the alley.\n\n**Take:** $135,000-205,000 (large branch) or $75,000-135,000 (second branch) with the vault; the safe alone is one bag.\n\n## Bring\n- Snap gun\n- Suppressed pistol\n- Mask\n- Car in the alley, engine running\n\n## Quiet way, step by step\n1. Enter by the back door.\n2. Walk up and knock out the first guard.\n3. Take cover behind the wall. Hold the aim button on the next guard and whistle: he walks to you. Grab him and knock him out.\n4. Sneak to the last guard and take him out.\n5. Security room on one side: read the safe code. Office with the safe on the other side.\n6. Take the safe and leave, or go on to the vault when the van is there.\n7. Do not enter the front through the door behind the clerk: no view. Use the side room, take cover, line up: one officer left, two right.\n8. Then check the front for anyone left, or they call the police.\n\nWatch it done: https://www.youtube.com/watch?v=RYeZyophzsY&t=93s\n\n## If it goes loud\n- Front cash drawers are optional and bring stars.\n\n## Getting away\n- Out the back door to the car in the alley.\n\n## Selling the take\nYasmani's smoke shop in Little Cuba (best rate for marked bills and jewelry). Park the loaded car in the marked spot beside the shop and talk to him: every bag in the trunk sells without unloading.\n\n**Again when:** Per-bank cooldown.\n\n## Mistakes to avoid\n- Mixing up the three Ocean Beach Lombanks\n\n*As of 2026-12-04.*",
+   "after": 62
+  },
+  {
+   "id": "rob-vault-downtown-fleeca-lombank",
+   "title": "Downtown Fleeca and Lombank: two banks, one garage",
+   "category": "Robberies",
+   "body": "Downtown Vice City. Both banks have a side entrance and an alley. A parking garage sits nearby.\n\n**Take:** Fleeca $100,000-150,000 and Lombank $135,000-205,000 with the vault. Safe-only runs fill about one bag.\n\n## Bring\n- Snap gun\n- Suppressed pistol\n- Mask\n- Full Focus bar\n- Car idling round the back\n\n## Quiet way, step by step\n1. Fleeca: walk round the outside first. Shoot any outside camera that would catch you leaving.\n2. Snap gun on the back door.\n3. Use Focus to follow staff routes. Grab from behind (R2), choke out (Square), pick up (Triangle) and pile bodies out of sight.\n4. Find the safe code on a sticky note or a computer. Do not threaten staff for it on a no-star run.\n5. Open the safe in the back. Walk out to the idling car.\n6. No-star rule: take the safe OR the cash drawers, not both.\n7. Lombank: slip in by the side entrance, take the safe, leave before anyone notices. Then drive to Fleeca and take everything there.\n\nWatch it done: https://www.youtube.com/watch?v=B8T0lsVPXG8&t=288s\n\n## If it goes loud\n- Take Fleeca's drawers and, with a van, the vault. Then head for the garage.\n\n## Getting away\n- Drive to the nearby parking garage. Change clothes, swap cars, leave.\n\n## Selling the take\nYasmani's smoke shop in Little Cuba (best rate for marked bills and jewelry). Park the loaded car in the marked spot beside the shop and talk to him: every bag in the trunk sells without unloading.\n\n**Again when:** Per-bank cooldown. Move between Ocean Beach and Downtown while they reset.\n\n## Mistakes to avoid\n- Leaving unconscious staff where others walk\n- Trying for safe and drawers on a no-star run\n\n## Where\n| Place | Where |\n|---|---|\n| **Fleeca - Downtown** | Downtown; high security but light, easy back rooms |\n| **Lombank - Downtown** | Downtown; the richest vault |\n\n*As of 2026-12-04.*",
+   "after": 62
+  },
+  {
+   "id": "rob-vault-fleeca-tequesta",
+   "title": "Fleeca Tequesta: bank below, jewelry store above",
+   "category": "Robberies",
+   "body": "Tequesta. The bank has a jewelry store upstairs. Park behind.\n\n**Take:** $65,000-110,000 with the vault, plus the jewelry store upstairs.\n\n## Bring\n- Binoculars\n- Snap gun\n- Suppressed pistol\n- Mask\n- Spare outfit\n\n## Quiet way, step by step\n1. From outside the front, zoom in with binoculars and read the safe code before entering.\n2. Go in from the back, take the safe.\n3. Go upstairs to the jewelry store: the code is at the front desk. Shoot its two cameras (they store locally). One officer inside.\n4. The jewelry alarm goes off anyway and some stores drop shutters. Be quick.\n5. Leave through the back.\n\nWatch it done: https://www.youtube.com/watch?v=xl1lDZLenDc&t=552s\n\n## Getting away\n- Mask off. Run into the clothing store nearby and change outfit.\n- Do not follow the GPS line blindly on the way out.\n\n## Selling the take\nYasmani's smoke shop in Little Cuba (best rate for marked bills and jewelry). Park the loaded car in the marked spot beside the shop and talk to him: every bag in the trunk sells without unloading.\n\n**Again when:** Per-bank cooldown.\n\n## Mistakes to avoid\n- Leaving by the front\n\n*As of 2026-12-04.*",
+   "after": 62
+  },
+  {
+   "id": "rob-small-banks",
+   "title": "Small bank jobs (14 banks)",
+   "category": "Robberies",
+   "body": "![Small bank jobs (14 banks)](img/gta6/mw-7ca7b5-robbery-bank-card.webp)\n\nMap > Robberies > Bank Jobs. Green bank icons; dark green = not done, bright green = done.\n\n**Take:** $5,000-45,000 take per bank. One quiet safe-and-drawers run: $17,000-19,000.\n\n## Bring\n- Dye pack jammer (works by itself once you own it)\n- Snap gun\n- Suppressed pistol\n- Mask\n- Both characters\n- Binoculars to read the code from outside\n- Car idling at the back\n\n## Quiet way, step by step\n1. Save first.\n2. Walk in unmasked once and open the map: it shows whether there is a back door.\n3. Go in by the back or side door with the snap gun, masked.\n4. No guards in the first rooms of the safe-only banks. The safe code is in a room inside, on a note or a computer.\n5. Open the safe: one bag. Walk out. No stars.\n6. The job only counts for completion once both the safe and the cash drawer are looted. Come back later for the drawer if you want it clean.\n\nWatch it done: https://www.youtube.com/watch?v=VWDg89fttyU&t=1876s\n\n## If it goes loud\n- Front counter: about 4 officers. Drop the one who notices first, knee shots for the rest.\n- Aim at the tellers. If they are slow, go behind the counter and take the cash yourself.\n- Shoot the ATMs inside for a little extra cash.\n- Expect police at once: bank alarms cannot be switched off.\n\n## Getting away\n- Split up at the door, mask off, hat and glasses on.\n- Change outfit at the car. Stars go hollow.\n- Avoid the dark red zone on the map; light red is safer.\n\n## Selling the take\nYasmani's smoke shop in Little Cuba (best rate for marked bills and jewelry). Park the loaded car in the marked spot beside the shop and talk to him: every bag in the trunk sells without unloading.\n\n**Again when:** Closed for a while after a robbery, then reopens (no exact time published). NPC robbers can hit a bank first: it is then closed even if the map says open.\n\n## Mistakes to avoid\n- Robbing banks before you own the dye pack jammer: the dye marks you\n- Trusting a code from a video: codes are random per save\n- Taking only cash: it does not complete the job\n- Picking a small bank over a pawn shop for quick money: FaZe Sway says small banks have too much security for the take\n\n## Where\n| Place | Where |\n|---|---|\n| **Lombank - Bayside** | Vice City. $15,000-45,000. Best early pick. |\n| **Lombank - Ocean Beach (small)** | Vice City. $15,000-45,000 |\n| **Druthers State Bank** | Leonard County. $15,000-45,000 |\n| **Gibson Brothers Bank** | Mariana County. $10,000-30,000 |\n| **Fleeca - Washington Beach** | Vice City. $10,000-30,000 |\n| **Fleeca - Key Lento** | Mariana County. $5,000-20,000 |\n| **Shorefront - Watson Bay** | Mariana County. $5,000-20,000 |\n| **Lombank - Peacock Bay** | Vice City. $5,000-20,000 |\n| **Fleeca - Peacock Bay** | Vice City. $5,000-20,000 |\n| **Shorefront - Rockridge** | Vice City. $5,000-20,000 |\n| **Shorefront - Downtown** | Vice City. $5,000-15,000 |\n| **Fleeca - Ocean Beach (small)** | Vice City. $5,000-15,000 |\n| **Shorefront - Ocean Beach (small)** | Vice City. $5,000-15,000 |\n| **Shorefront - Ambrosia** | Kelly County. $5,000-15,000 |\n\n*As of 2026-12-04.*",
+   "after": 62
+  },
+  {
+   "id": "rob-security-vans",
+   "title": "Security vans (armored trucks)",
+   "category": "Robberies",
+   "body": "![Security vans (armored trucks)](img/gta6/mw-9e25da-robbery-armored-van.webp)\n\nTwo vans loop between the big banks: one around Ocean Beach (4 banks in a line, most predictable), one around Downtown, Salton and Tequesta.\n\n**Take:** About one bag of marked bills. No guide gives an exact figure.\n\n## Bring\n- Sticky bombs\n- Body armor\n- A fast car with free bag slots\n- Mask\n\n## Quiet way, step by step\n1. No quiet way. Make it short.\n2. Find a van without paying: drive the loops, use Focus to spot its speed trails.\n3. None around? Sleep or work out to pass about two days, or reload a save.\n4. Drive up behind slowly. Throw a sticky bomb on the rear doors.\n5. Detonate when it slows or stops at a light. Stand back: the blast can kill you.\n6. Shoot open the cases inside. Grab the marked bills. Leave.\n\nWatch it done: https://www.youtube.com/watch?v=RYeZyophzsY&t=368s\n\n## If it goes loud\n- Block it with your car if it will not stop.\n\n## Getting away\n- Expect about 3 stars. Break line of sight, change outfit and car.\n\n## Selling the take\nYasmani's smoke shop in Little Cuba (best rate for marked bills and jewelry). Park the loaded car in the marked spot beside the shop and talk to him: every bag in the trunk sells without unloading.\n\n**Again when:** Vans respawn on their loops; no time published.\n\n## Mistakes to avoid\n- Following vans around before vaults are open: the vault part does nothing yet\n- Standing next to the doors when the bomb goes off\n\n## Where\n| Place | Where |\n|---|---|\n| **Ocean Beach loop** | Patrol the Ocean Beach bank strip |\n| **City loop** | Downtown, Salton, Tequesta; wider and less regular |\n\n*As of 2026-12-04.*",
+   "after": 102
+  },
+  {
+   "id": "rob-jewelry-stores",
+   "title": "Jewelry store jobs (20 stores)",
+   "category": "Robberies",
+   "body": "Map > Robberies > Smash 'n' Grabs. Most are in Vice City; three sit close together in the Decor District.\n\n**Take:** $1,000-25,000 take by tier; the top stores max out near $25,000. A clean run shows 'Clean Getaway'.\n\n## Bring\n- Snap gun\n- Suppressed pistol on both characters\n- Mask, hat, glasses\n- Both characters (looting the cases is slow)\n- Car parked a short walk away, engine running\n\n## Quiet way, step by step\n1. Save first. Go at night: few or no customers.\n2. Scout outside. Find the guards.\n3. Talk to customers and Provoke once, then wait. They leave. Do not spam it.\n4. Mask on. Snap gun on the back door.\n5. Back office: switch off the alarm panel (Focus shows it). Then destroy the footage at the monitors (Triangle / Y).\n6. Break no glass and no door before those two are done.\n7. Choke or knock out the clerk and guards. Shoot knees or elbows if you must. More guards can come from the back room.\n8. Safe code: sticky note by the register or in the back office. Or threaten the clerk for it.\n9. Open the safe. Then smash or shoot the cases. Hold the loot button. Switch character when your bags are full.\n10. Walk out the back. With everyone down and the footage gone, police have no description of you or the car.\n\nWatch it done: https://www.youtube.com/watch?v=VWDg89fttyU&t=578s\n\n## If it goes loud\n- Alarm tripped by accident? Break the office door and switch it off. A few seconds of alarm brings nobody.\n- After a full alarm the police wait outside a while before coming in.\n- Blow the safe last if you have no code.\n\n## Getting away\n- Mask off, gun away, walk to the car.\n- Chain the next store: the three Decor District stores are almost door to door.\n\n## Selling the take\nYasmani in Little Cuba pays the most for jewelry.\n\n**Again when:** The store closes for a while after a robbery, then reopens (no exact time published).\n\n## Mistakes to avoid\n- Smashing cases first\n- Using explosives on the safe early\n- Killing civilians: it drags the criminal profile down\n- Leaving a customer inside who phones the police\n\n## Where\n| Place | Where |\n|---|---|\n| **Donovan Banks & Co.** | Peacock Bay. $14,000-25,000 |\n| **Icegem Diamonds & Watches** | Downtown. $14,000-25,000 |\n| **Blanc & Giroux** | Decor District. $14,000-25,000 |\n| **Covgari** | Decor District. $14,000-25,000 |\n| **Roval Jewelry** | Decor District. $14,000-25,000 |\n| **Akoya Jewelers** | Ocean Beach. $14,000-25,000 |\n| **Legendary Custom Jewelry** | Ocean Beach. $14,000-25,000 |\n| **Rococo Rich** | Ocean Beach. $14,000-25,000 |\n| **Kowalski** | Leonard County. $14,000-25,000 |\n| **Skala** | Leonard County. $14,000-25,000 |\n| **Victoria Lee Jeweler** | Mariana County. $9,000-20,000 |\n| **Plush** | Vice City. $9,000-20,000 |\n| **All That Glitters** | Vice City. $9,000-20,000 |\n| **Peacock** | Vice City. $9,000-20,000 |\n| **Marshal's** | Vice City. $9,000-20,000 |\n| **Brilliant Cuts** | Leonard County. $9,000-20,000 |\n| **Richardson Jewelry & Diamonds** | Vice City. $4,500-12,000 |\n| **The Siren's Chest** | Mariana County. $1,000-10,000 |\n| **The Jewelry Place** | Vice City. $1,000-10,000 |\n| **Crown Jewels** | Vice City. $1,000-10,000 |\n\n*As of 2026-12-04.*",
+   "after": 55
+  },
+  {
+   "id": "rob-pawn-shops",
+   "title": "Pawn shop smash 'n' grabs (15 shops)",
+   "category": "Robberies",
+   "body": "Map > Robberies > Smash 'n' Grabs. The card shows the take range; pick the higher ones.\n\n**Take:** $1,000-12,000 on the card; good runs gave $12,000-20,000 (one: $7,000 cash plus $13,000 jewelry).\n\n## Bring\n- Suppressed pistol\n- Mask\n- A car or van parked at the front for the bags\n- Second character for carrying\n\n## Quiet way, step by step\n1. Pick a shop with one guard and few people around.\n2. Provoke the customers once so they walk out.\n3. Do the security footage and the alarm panel first.\n4. Threaten the clerk for the safe code. Keep the gun on the last clerk so she does not call.\n5. Open the safe, then smash everything.\n6. Mask off outside. Put the bags in the car.\n\nWatch it done: https://www.youtube.com/watch?v=YF_Wv7TRMhM&t=430s\n\n## If it goes loud\n- Two guards in some shops: knee shots.\n- No code: blow the safe last.\n\n## Getting away\n- Leave by car before anyone reports it. With footage destroyed the police do not know who it was.\n\n## Selling the take\nJewelry to Yasmani (best). Cash from the safe is yours at once: bank it.\n\n**Again when:** Closed for a while after a robbery, then reopens.\n\n## Mistakes to avoid\n- Provoking a guard who stands outside to lure her in: she called backup\n- Skipping the back-room safe: the job then does not count as complete\n\n## Where\n| Place | Where |\n|---|---|\n| **Avery Pawn** | Kelly County. $1,000-10,000 |\n| **Buck's Jewelry & Pawn** | Kelly County. $1,000-10,000 |\n| **Florence & Co.** | Kelly County. $4,500-12,000 |\n| **Timeless Peculiars** | Mariana County. $4,500-12,000 |\n| **Hamlet Pawn** | Vice-Dale County. $4,500-12,000 |\n| **Joyeria Empenos** | Vice-Dale. $4,500-12,000 |\n| **Ernesto's Pawn** | Vice-Dale. $4,500-12,000 |\n| **Dorado Pawn Shop** | Vice-Dale. $4,500-12,000 |\n| **White Sands Jewelry Pawn** | Vice-Dale. $4,500-12,000 |\n| **Vice City Pawn** | Vice-Dale. $4,500-12,000 |\n| **Pawn Stash** | Vice-Dale. $4,500-12,000 |\n| **Casa De Empeno** | Vice-Dale. $4,500-12,000 |\n| **Pawn City** | Vice-Dale. $1,000-10,000 |\n| **Fast Cash** | Vice-Dale. $1,000-10,000 |\n| **Down Town Pawn** | Vice-Dale. $1,000-10,000 |\n\n*As of 2026-12-04.*",
+   "after": 40
+  },
+  {
+   "id": "rob-payday-loans",
+   "title": "Payday loan stores (7 stores)",
+   "category": "Robberies",
+   "body": "Map > Robberies > Payday Loans. Green hand icons.\n\n**Take:** $2,000-25,000 take. One fenced stash from Rockridge: $18,000. Missing the back room leaves you with about $8,000-12,000.\n\n## Bring\n- Dye pack jammer\n- Suppressed pistol\n- Mask\n- Sticky bomb in case there is no code\n\n## Quiet way, step by step\n1. No fully quiet way: the alarm cannot be switched off and police come at once.\n2. Mask on. Aim at the teller and threaten. Take the cash from the counter.\n3. Go to the back room. Get the code from staff or a note. Open the safe.\n4. Little Cuba: go downstairs to the code-locked room. That is where the money is.\n5. Out and away within a minute.\n\nWatch it done: https://www.youtube.com/watch?v=VWDg89fttyU&t=413s\n\n## If it goes loud\n- Blow the safe if the code takes too long.\n\n## Getting away\n- Split up, mask off, outfit change, different car.\n\n## Selling the take\nYasmani's smoke shop in Little Cuba (best rate for marked bills and jewelry). Park the loaded car in the marked spot beside the shop and talk to him: every bag in the trunk sells without unloading.\n\n**Again when:** Closed for a while after a robbery, then reopens.\n\n## Mistakes to avoid\n- Leaving without the back-room safe: lower take and no completion\n- Expecting a stealth bonus here\n\n## Where\n| Place | Where |\n|---|---|\n| **Payday Loans Store - Little Cuba** | Vice City. $15,000-25,000, the best one. A code-locked room downstairs holds most of it. |\n| **Quick Buck - Hamlet** | Vice-Dale County. $5,000-15,000 |\n| **Payline Loans 247** | Vice-Dale County. $5,000-15,000 |\n| **Payday Loans Store - Southside** | Vice City. $5,000-15,000 |\n| **Payday Loans Store - Rockridge** | Vice City. $5,000-15,000 |\n| **Quick Buck - La Perle** | Vice City. $5,000-15,000 |\n| **Cash Flow** | Kelly County. $2,000-10,000 |\n\n*As of 2026-12-04.*",
+   "after": 62
+  },
+  {
+   "id": "rob-store-stickups",
+   "title": "Store stick-ups",
+   "category": "Robberies",
+   "body": "Map > Robberies > Stick Ups. Convenience stores, liquor stores, a few restaurants. The list grows as you explore (45-63 seen).\n\n**Take:** $50-3,000 per store by card. Cash goes straight to your pocket.\n\n## Bring\n- Any gun\n- Hat or bandana from the item wheel\n- A car outside\n\n## Quiet way, step by step\n1. Go at night.\n2. Aim at the clerk and press Threaten. Keep the gun on them.\n3. Take the register cash.\n4. Ask about the safe: staff may know the code, or it is written in the back room. Focus shows who knows.\n5. Destroy the recorder if the camera icon shows local storage (small monitor on a filing cabinet).\n6. In clothing stores, take an outfit off the rack: it is a throwaway disguise.\n7. Leave by the back door.\n\n## If it goes loud\n- Break the safe open with an explosive if there is no code.\n\n## Getting away\n- Drive off before it is reported. Take the throwaway outfit off from the inventory.\n\n## Selling the take\nNothing to fence: it is cash. Deposit it at an ATM.\n\n**Again when:** Store shows 'Currently closed' for a while. The 30 November update fixed stores staying closed too long.\n\n## Mistakes to avoid\n- Shooting the clerk: profile damage for a few hundred dollars\n- Carrying the cash around: pocket money is lost when wasted or busted\n\n## Where\n| Place | Where |\n|---|---|\n| **Tucker's Citrus Farms** | $1,000-3,000 card |\n| **Pollo Diablo** | Ocean Beach. $1,000-3,000; one run gave $2,343 with the back room |\n| **Hamlet, Capri, La Perle, Washington Beach food marts** | $500-2,000 cards |\n\n*As of 2026-12-04.*"
+  },
+  {
+   "id": "rob-atms",
+   "title": "ATMs: rip them out with a winch",
+   "category": "Robberies",
+   "body": "![ATMs: rip them out with a winch](img/gta6/bm-d0d4e9-atm-winch-alignment-1057fa20477e9393.jpg)\n\nOnly outdoor ATMs marked as towable (green marker). The fence also phones with 'full for a day' ATM jobs at a casino and a megamart.\n\n**Take:** About $11,000 per tipped ATM in one player's report. Indoor ATMs shot open give about $185-195 each.\n\n## Bring\n- Pickup with a winch\n- Dye pack jammer\n- A gun to open the cash boxes\n- Sticky bomb if you want it fast\n\n## Quiet way, step by step\n1. Pick an ATM with open road in front.\n2. Reverse slowly until the cable hooks by itself. Do not hit the machine.\n3. Accelerate to rip it out. The alarm sounds: stay at the wheel.\n4. Tow it until the black cash boxes fall out. Stop where you have room.\n5. Shoot each box once. Pick up the marked bills. Drive off.\n\n## If it goes loud\n- Faster: sticky bomb next to the pulled machine.\n\n## Getting away\n- Keep driving until the search ends. Do not drag the ATM through tight streets.\n\n## Selling the take\nYasmani's smoke shop in Little Cuba (best rate for marked bills and jewelry). Park the loaded car in the marked spot beside the shop and talk to him: every bag in the trunk sells without unloading.\n\n**Again when:** A tipped ATM is 'full for a day'.\n\n## Mistakes to avoid\n- Trying indoor ATMs with the winch\n- Looking for the money in the machine: it is in the boxes that fall out\n\n## Where\n| Place | Where |\n|---|---|\n| **Winch truck behind the fence's shop** | Little Cuba: alley beside the restaurant just before Yasmani's shop, pickup with a winch under the tailgate |\n| **Fit your own** | Any mod shop: Bodywork > Towing > winch, $1,595, on a 4x4 pickup |\n\n*As of 2026-12-04.*",
+   "after": 62
+  },
+  {
+   "id": "rob-gang-operations",
+   "title": "Gang operations (39 sites)",
+   "category": "Robberies",
+   "body": "![Gang operations (39 sites)](img/gta6/mw-d86cdc-robbery-fishing-shacks.webp)\n\nMap > Robberies > Illegal Operations. Yellow icons; unvisited ones read 'Robbery Opportunity'. Hover for security level, take and key valuables.\n\n**Take:** $900-37,000 take per site. Eight sites in one stealth session: about $110,000.\n\n## Bring\n- Suppressed pistol (keep it, ignore guns lying around)\n- Body armor\n- Full Focus bar\n- Sticky bomb for a safe without a code\n- Mask in your pocket\n- Your own car parked by a side fence, not the front\n\n## Quiet way, step by step\n1. Look for the way up: every site has roof access.\n2. Crouch and walk. Jogging is heard.\n3. Tag guards while aiming: they show as white dots.\n4. Wait for a full Focus bar before a group. One bar reliably drops three.\n5. Whistle while aiming to pull one guard away.\n6. Tag two guards standing together and shoot one: your partner shoots the other.\n7. Hide bodies in the larger sites. A found body brings gang backup, not police.\n8. Look for the safe code on fridges, computers, notes and walls. Fixed codes are listed per site here.\n9. Take every key valuable on the card (unique gun, watch, vehicle), then the safe.\n10. Use Focus to see which vehicle is the objective. Drive it out.\n11. Mask on only if police get called. Holster before you leave.\n\nWatch it done: https://www.youtube.com/watch?v=78KEbemEHE0&t=123s\n\n## If it goes loud\n- Blow up a car on the far side with a sticky bomb: most guards go to look while you take the safe.\n- Blow the safe last.\n- Police arrive about 1.5-2 minutes after a long loud fight. One or two shots do not call them.\n\n## Getting away\n- Leave the way you came, to your own car.\n- Mask off, long guns off your back, small guns holstered.\n- 'Clean getaway' or 'Undetected' shows on the right after you drive off.\n\n## Selling the take\nNarcotics: the La Perle fence pays the most. Jewelry and marked bills: Yasmani. Before the city: the Port Gellhorn fence (low rates). Cash is yours at once.\n\n**Again when:** Greyed out for a while, then refills. Hitting it again early gives less.\n\n## Mistakes to avoid\n- Using the same hole in the fence twice: gangs patch it\n- Firing while a guard's yellow meter is filling\n- Swapping the suppressed pistol for a loud gun\n- Putting only one bag in the trunk: load both\n\n## Where\n| Place | Where |\n|---|---|\n| **Carter Mining Boathouse** | Highest take: $18,000-37,000 |\n| **Mill Station Radar Base** | $8,900-22,800 |\n| **M7 Weed Grow** | $9,400-19,800 |\n| **Sunrise RV Park** | South of Hamlet. $10,700-17,900. Dockhouse safe 6769 |\n| **Janjak's Garage** | $11,300-16,800. Front door shut: use the roof. Safe 4444 (written on the fridge). Drive the car at the gate: it opens. |\n| **Gas Station Meth Front** | Low security, $8,100-14,400: best effort for the money |\n| **Vespucci Mansion** | Vespucci Island. $5,200-13,600, a unique rifle inside, and an unlocked supercar with no tracker |\n| **La Cascara Motel** | Port Gellhorn. $11,600-13,600. Back-room safe 6969 |\n| **Palmer Fishing Warehouse** | $7,400-13,200. Safe 1886 (on the computers downstairs). Take the side with one guard, climb up top. |\n| **Farm Fix Meth Lab** | $7,200-12,600. Safe 2121 |\n| **M7 Compound (junkyard)** | A carrier walks with a stash bag on her back: wait until she is alone. Many guards outside; the objective car is in a garage you open yourself. |\n| **Biker Hideout** | $10,100-11,100. Two at the entrance, one inside with a shotgun. Knock out the man on the right for the code. Safe 1982. Ride the bike out through the garage. |\n| **Watson Bay Safehouse** | $6,200-9,600. Safe 1819 |\n| **Casa Guardia** | Little Cuba. Safe 1965. Pet the dog to quiet it. Go round the back, up top, drop down. Four at the table: one full Focus bar. |\n| **Brooks Boatworks** | Port Gellhorn. $5,300-7,900. Keypad safe 6823 (on the wall map) |\n| **Kingpin Bowling** | Port Gellhorn. $5,100-7,100. Back door is open. Safe 0300 |\n| **Fishing Shacks** | The Keys. $2,400-7,200. One guard at the gate. Go right, not left. Stay off the water edge: alligators. Over $20,000 seen with both safes. |\n| **Southside Trap House / community center crew** | One man inside carries the valuable watch. About $7,600 cash. |\n| **Leonida Carrier Warehouse** | Safe 9256 |\n| **Chatfield Storage & Logistics** | Waxman Island dock. Office safe 5800; a rare supercar sat in the yard |\n| **Saber Shipping Facility / Yard** | Office safes 1122 and 8046 |\n| **Backroom Weed Front** | Low security, $3,800-6,300 |\n\n*As of 2026-12-04.*"
+  },
+  {
+   "id": "rob-apollo-warehouse",
+   "title": "Empty-compound warehouse loot (Apollo Aggregates)",
+   "category": "Robberies",
+   "body": "![Empty-compound warehouse loot (Apollo Aggregates)](img/gta6/mw-ae1062-apollo-exterior.webp)\n\nRed warehouse east of Hamlet by the three pools, in the lower right of the south county. Ringed by blue squares on the minimap. No enemies.\n\n**Take:** About $10,000-12,000 the first time, $4,000-8,600 on repeats.\n\n## Bring\n- Your own registered pickup (4 bags) or take the white van on site (10 bags)\n- Nothing else: no fight, no stars\n\n## Quiet way, step by step\n1. Loot both teddy-bear vans out front.\n2. Red building: search the bodies ($50-100 each). Take the SMG, the rifle and the stash bag on the table (over $6,000).\n3. Office with the teddy bears: take the bricks on the tables ($400 each).\n4. Next room: crack the corner safe with the stick mini-game. Cash, bricks and a collectible card.\n5. Put every bag in your own car's trunk.\n\nWatch it done: https://www.youtube.com/watch?v=5ap9-onXybw&t=598s\n\n## Getting away\n- Just drive away.\n\n## Selling the take\nNarcotics fence: the early Keys buyer at first, later the La Perle fence for the best price.\n\n**Again when:** Loot came back after a save and reload, or after driving half a mile away and back. Worked on 21 November; untested since the 30 November update.\n\n## Mistakes to avoid\n- Leaving bags on the ground or in a stolen car before reloading: they vanish\n\n*As of 2026-12-04.*"
+  },
+  {
+   "id": "rob-scoop-containers",
+   "title": "SCOOP containers",
+   "category": "Robberies",
+   "body": "Orange SCOOP containers at ports and docks. Some hold loot, unique guns or hidden cars.\n\n**Take:** Varies by container; no list of values published.\n\n## Bring\n- Cut-off tool\n- Free bag slots\n\n## Quiet way, step by step\n1. Walk up and use the cut-off tool.\n2. Press R2 in time with the moving bar: the cut goes faster.\n3. Take what is inside.\n\n## Getting away\n- Usually nobody notices. Leave before a patrol does.\n\n## Selling the take\nBy loot type: narcotics to the La Perle fence, the rest to Yasmani.\n\n**Again when:** Not published.\n\n## Mistakes to avoid\n- Skipping locked crates in early secret spots: come back once you own the tool\n\n*As of 2026-12-04.*",
+   "after": 46
+  },
+  {
+   "id": "rob-car-trunks",
+   "title": "Cash in parked car trunks",
+   "category": "Robberies",
+   "body": "Parking lots and wealthy streets. Works best as Lucia.\n\n**Take:** Called 'thousands in no time' by the source; no exact figure.\n\n## Bring\n- Slim jim, later the key cloner\n- Lucia\n\n## Quiet way, step by step\n1. Switch to Lucia. Turn on Focus.\n2. Trunks glow green for money, red for guns.\n3. Open only the green ones.\n4. Move on after two or three: doing a whole row in front of people gets reported.\n\nWatch it done: https://www.youtube.com/watch?v=eOMbST9pga4&t=30s\n\n## Getting away\n- Walk away. No alarm if nobody watches.\n\n## Selling the take\nCash: deposit it.\n\n**Again when:** None known.\n\n## Mistakes to avoid\n- Trying it as Jason: the source says the glow does not show for him\n\n*From one source only: try it before counting on it.*\n\n*As of 2026-12-04.*",
+   "after": 32
+  },
+  {
+   "id": "money-tip-stage-city-banks",
+   "title": "Best money, once banks open",
+   "category": "Robberies",
+   "body": "Safe-only stealth runs on small banks (one bag, no stars), Lombank Bayside first ($15,000-45,000). Add the Little Cuba payday loan store ($15,000-25,000) and supercar deliveries ($30,000+ each). Loop Ocean Beach and Downtown while banks cool down.\n\n*As of 2026-12-04.*",
+   "after": 62
+  },
+  {
+   "id": "money-tip-stage-vaults",
+   "title": "Best money in the game: van vaults",
+   "category": "Robberies",
+   "body": "About $130,000 in 5-6 minutes per vault. Measured 30-minute sessions: $299,164 and $341,142 (FaZe Sway), about $400,000 (LuckyChamu). Sway's estimate: $2 million takes 6-7 hours.\n\n*As of 2026-12-04.*",
+   "after": 102
+  },
+  {
+   "id": "money-tip-van-tip-worth-it",
+   "title": "The $10,000 van tip pays for itself",
+   "category": "Robberies",
+   "body": "Buy it. It marks a live van and returns $100,000+. Finding vans by luck is slow. One creator calls the tip a waste and patrols the two loops instead; do that only while the tip is on cooldown.\n\n*As of 2026-12-04.*",
+   "after": 102
+  },
+  {
+   "id": "money-tip-van-tip-refresh",
+   "title": "Refresh the van tip",
+   "category": "Robberies",
+   "body": "Fence says 'not at the moment'? Drive off and ask again after about two minutes. Faster: take a ride far away with skip journey, ride back with skip journey, ask again. It did not always work.\n\n*As of 2026-12-04.*",
+   "after": 102
+  },
+  {
+   "id": "money-tip-van-route",
+   "title": "The van runs a fixed loop",
+   "category": "Robberies",
+   "body": "Learn the order of banks on a loop and park ahead at the next one. If it stops at a bank with a bad layout, let it move on. The tip can point to the lowest-paying vault: you may wait for another.\n\n*As of 2026-12-04.*",
+   "after": 102
+  },
+  {
+   "id": "money-tip-marked-bills-first",
+   "title": "Fill bags with marked bills, not jewelry",
+   "category": "Robberies",
+   "body": "A bag of marked bills is worth about $41,400. Jewelry and deposit-box loot fill the same space for much less. Cart first, boxes only if bags are left.\n\n*As of 2026-12-04.*",
+   "after": 62
+  },
+  {
+   "id": "money-tip-best-fence",
+   "title": "Right fence for each loot",
+   "category": "Robberies",
+   "body": "Marked bills and jewelry: Yasmani, Little Cuba (High). Narcotics: the La Perle fence (High). The Port Gellhorn fence pays Low or Very Low for everything. The box in your garage lists every fence's offer for a bag: compare there.\n\n*As of 2026-12-04.*",
+   "after": 54
+  },
+  {
+   "id": "money-tip-sell-from-trunk",
+   "title": "Sell without unloading",
+   "category": "Robberies",
+   "body": "Park the loaded car in the marked spot next to the fence and talk to him. Every bag in the trunk sells at once. Put all bags in the trunk first: a bag left on your back may not be counted.\n\n*As of 2026-12-04.*",
+   "after": 54
+  },
+  {
+   "id": "money-tip-free-sticky-bombs",
+   "title": "Free sticky bombs at the fence",
+   "category": "Robberies",
+   "body": "Once you have done enough of Yasmani's jobs: go through his shop's back room into the garage. Sticky bombs lie on the table. Restock every time you sell.\n\n*As of 2026-12-04.*",
+   "after": 55
+  },
+  {
+   "id": "money-tip-winch-investment",
+   "title": "Skip the winch as an investment",
+   "category": "Robberies",
+   "body": "A winch costs $1,595 and a free winch truck sits behind the fence's shop anyway. ATMs pay about $11,000 each: fine once, poor per hour.\n\n*As of 2026-12-04.*",
+   "after": 62
+  },
+  {
+   "id": "money-tip-money-cheat",
+   "title": "The $250,000 cheat is not a shortcut",
+   "category": "Robberies",
+   "body": "It only appears after the credits and after you have fenced $250,000 of goods. Any cheat switches off saving and trophies for that session. The 'D-pad money glitch' online is this cheat.\n\n*As of 2026-12-04.*",
+   "after": 114
+  },
+  {
+   "id": "money-tips",
+   "title": "Money tips",
+   "category": "Robberies",
+   "body": "## Best money, early city\nPawn shops with the footage-and-alarm method ($12,000-20,000 each), city gang sites, and car sales. Then jewelry stores as soon as the snap gun arrives: three top-tier stores sit side by side in the Decor District ($14,000-25,000 each). Sell everything to Yasmani.\n\n## The card shows the take, not your pay\nThe fence's rate decides what you bank. A $205,000 card does not mean you should stay for it: $130,000 in two minutes beats $150,000 with four stars.\n\n## Register a car with a big trunk\nBags stay in the car you put them in. Trunks hold 2, 4 or 6 bags; a van holds 10. A registered car also lets you change clothes at the trunk. More registered cars means more storage.\n\n## Go car to car\nWhen a trunk is full, order the next car with the Scooter Bros app and leave the full one parked outside the red zone. If a run fails, the money in the parked car is safe. Rename your cars in the app's settings.\n\n## Never chase with all the money aboard\nAt 4 stars police box you in, the car burns and every bag inside is gone. FaZe Sway lost about $150,000 this way. A car left at the scene can be impounded.\n\n## Do not let your partner sell alone\nThe 'fence loot' order works, but the game warns the price may be lower, creators say she picks the wrong fence, and you wait for her to come back. One rumor puts her price at 80%. Answer her text and meet her instead.\n\n## Pocket cash stops at $20,000 each\nLoose cash from safes goes to your pocket, not the bag. When one character is full, switch to the other to keep picking up. Deposit at an ATM right after: pocket cash is lost when wasted or busted.\n\n## Hold the loot button\nHolding it sweeps a whole shelf, cart or row of boxes. Tapping is slower. Shoot display cases to open them faster.\n\n## Rotate targets\nHitting the same vault or gang site again before it restocks gives less (one vault dropped to about $60,000). Loop Ocean Beach, then Downtown, then something else.\n\n## Non-lethal pays\nKnee and elbow shots, chokes and threats keep the criminal profile at Professional. Police then recognise you more slowly, and non-lethal hits refill Focus. A violent profile gets you spotted with no clues; at the worst level police shoot on sight, and it can stick for the whole save.\n\n## Save before every big robbery\nA manual save lets you retry with the guard and camera layout known. Guard spawns vary a little per visit.\n\n## Small things that sell\nSpare collectible cards sell at pawn shops for a few thousand in total. Meteorite pieces sell at pawn shops or to the dive contact. Keep one of each card if you want the sets.\n\n## Buy guns as bundles\nAsk gun-shop staff for 'Weapons and Mods': up to three pre-modded bundles cost less than the parts. The golden gun icon on the minimap marks a shop's unique variant; it cannot be modded.\n\n## Avoid the big repair bill\nCar on fire or wrecked? Call Scooter Bros: they take it away and you skip the repair cost. Small repairs: gas stations do them.\n\n## Unlocked supercars with no tracker\nSome mansion driveways and garages on Vespucci Island and Starfish Island hold supercars. One was unlocked with no tracker; one sold for $36,000 to the city car buyer. The buyer refuses some models: register those instead.\n\n## Never waste money on\nExtra deposit-box walls and teller drawers on a vault run. Carrying cash around. Stolen cars as getaway storage (they run out of fuel and are not saved). Paying for a safe you could open with a code. Grenades for vaults: sticky bombs do it better.\n\n## Fencing counts toward 100%\nThe checklist wants $250,000 of marked bills, $100,000 of jewelry and $100,000 of narcotics fenced, plus 22 bank jobs, 8 vaults, 7 payday loans, 34 smash 'n' grabs, 50 stick-ups and 39 gang sites. Normal robbing covers it.\n\n*As of 2026-12-04.*"
   }
  ]
 }
