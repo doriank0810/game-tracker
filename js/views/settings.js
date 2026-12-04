@@ -1,10 +1,43 @@
 // Settings: backup (export / import), reset one game, content check, about.
 import * as data from '../data.js';
 import * as store from '../store.js';
+import * as sync from '../sync.js';
 import { esc, relTime, plural } from '../util.js';
 import { topBar, toast, largeTitle } from '../ui.js';
 import { resetGameUI, resetAllUI } from '../state.js';
 import { icons } from '../icons.js';
+
+/** The Sync card: sign in once per device, then everything follows. */
+function syncHTML(st) {
+  if (!st.signedIn) {
+    return `<h2 class="set-h">Sync</h2>
+      <p class="muted">Sign in on your iPhone, Mac and Windows PC and your progress follows you: what you tick on one shows up on the others.</p>
+      ${st.error ? `<p class="sync-error" role="alert">${esc(st.error)}</p>` : ''}
+      <form class="sync-form" novalidate>
+        <input class="sync-in" type="email" name="email" placeholder="Email" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="email" required aria-label="Email">
+        <input class="sync-in" type="password" name="password" placeholder="Password" autocomplete="current-password" required aria-label="Password">
+        <p class="sync-error" role="alert" hidden></p>
+        <div class="btn-row"><button type="submit" class="btn primary">Sign in</button></div>
+      </form>`;
+  }
+  const line =
+    st.state === 'syncing'
+      ? 'Syncing…'
+      : st.state === 'offline'
+      ? "You're offline. Changes are saved here and sent when you're back online"
+      : st.state === 'error'
+      ? `Couldn't sync: ${st.error}`
+      : st.lastSync
+      ? `Synced ${relTime(st.lastSync)}`
+      : 'Not synced yet';
+  return `<h2 class="set-h">Sync</h2>
+    <p class="muted">Signed in as ${esc(st.email)}. Your progress syncs between every device signed in to this account.</p>
+    <p class="muted small sync-line${st.state === 'error' ? ' is-error' : ''}" aria-live="polite">${esc(line)}</p>
+    <div class="btn-row">
+      <button type="button" class="btn" data-act="sync-now"${st.state === 'syncing' ? ' disabled' : ''}>${icons.refresh}<span>Sync now</span></button>
+      <button type="button" class="btn" data-act="sync-out">Sign out</button>
+    </div>`;
+}
 
 function localDate() {
   const d = new Date();
@@ -117,9 +150,10 @@ export async function render(ctx) {
       ${largeTitle('Settings')}
       ${store.isAvailable() ? '' : `<div class="notice">This browser isn't letting the app save anything (private browsing?). Your ticks will be lost when you close it.</div>`}
       ${store.loadProblem() ? `<div class="notice">${esc(store.loadProblem())}</div>` : ''}
+      <section class="card-block sync-card">${syncHTML(sync.status())}</section>
       <section class="card-block">
         <h2 class="set-h">Backup</h2>
-        <p class="muted">Your progress is saved in this browser, on this device only. Export a backup now and then, and to move to another phone or computer.</p>
+        <p class="muted">A file with all your progress, to keep a copy or restore it later.</p>
         <p class="muted small last-export">${meta.lastExport ? `Last backup ${relTime(meta.lastExport)}` : 'No backup made yet'}</p>
         <div class="btn-row">
           <button type="button" class="btn primary" data-act="export">${icons.download}<span>Export backup</span></button>
@@ -145,6 +179,39 @@ export async function render(ctx) {
     </main>`);
   document.title = 'Settings · Game Tracker';
   const main = ctx.root.querySelector('main');
+
+  // Sync card: redrawn when the sync state changes, but not under someone typing in it.
+  const syncCard = main.querySelector('.sync-card');
+  const drawSync = (st) => {
+    if (st.signedIn || !syncCard.querySelector('.sync-form') || st.error) syncCard.innerHTML = syncHTML(st);
+  };
+  const offSync = sync.onStatus(drawSync);
+  syncCard.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const err = form.querySelector('.sync-error');
+    const btn = form.querySelector('button[type="submit"]');
+    const email = form.email.value.trim();
+    const password = form.password.value;
+    err.hidden = true;
+    if (!email || !password) {
+      err.textContent = 'Enter your email and password';
+      err.hidden = false;
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Signing in…';
+    try {
+      await sync.signIn(email, password);
+      toast('Signed in. Your progress now syncs');
+    } catch (ex) {
+      if (!form.isConnected) return;
+      err.textContent = ex.message;
+      err.hidden = false;
+      btn.disabled = false;
+      btn.textContent = 'Sign in';
+    }
+  });
 
   const fillReport = async () => {
     const idx = data.peekIndex() || index;
@@ -205,6 +272,13 @@ export async function render(ctx) {
         toast(`Progress for ${title} was reset`);
         break;
       }
+      case 'sync-now':
+        sync.syncNow();
+        break;
+      case 'sync-out':
+        if (!confirm('Sign out on this device?\n\nYour progress stays here, but stops syncing until you sign in again.')) return;
+        sync.signOut();
+        break;
       case 'refresh': {
         if (navigator.onLine === false) {
           toast("You're offline. Try again when you're connected");
@@ -245,5 +319,5 @@ export async function render(ctx) {
     resetAllUI();
     toast('Backup restored');
   });
-  return null;
+  return offSync;
 }

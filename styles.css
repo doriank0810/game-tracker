@@ -1447,6 +1447,17 @@ html[data-vt="fade"]::view-transition-new(root) { animation: vt-fade-in 220ms va
 }
 .card-block .btn-row .btn { flex: 1 1 150px; }
 
+/* Settings: sync sign-in */
+.sync-form { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; max-width: 420px; }
+.sync-in {
+  display: block; width: 100%; height: 48px; padding: 0 14px; border: 0; border-radius: var(--r-md);
+  background: var(--surface-3); color: var(--text); font: var(--f-body)/1.4 var(--font);
+}
+.sync-in::placeholder { color: var(--muted); }
+.sync-in:focus { outline: none; box-shadow: inset 0 0 0 1.5px rgba(var(--accent-rgb), .6); }
+.card-block p.sync-error, .card-block p.sync-line.is-error { color: var(--danger); }
+.sync-form .btn-row { margin-top: 8px; }
+
 /* Sidebar: hidden on a phone, shown by the desktop layout below. */
 .sidebar { display: none; }
 

@@ -16,7 +16,8 @@
 //     "lastSection": "<sectionId>" | null, "lastGuide": "<guideId>" | null,
 //     "stage": { "n": 23 | null, "pct": 42.5 | null, "typed": "…", "at": <time> } | null,   (open world)
 //     "prefs": { "<activityId>": "love" | "no" | "ok" },
-//     "skipped": { "<itemId>": <time "not for me"> } } } }
+//     "skipped": { "<itemId>": <time "not for me"> },
+//     "at": <time this game's progress last changed> (sync: the newer copy of a game wins) } } }
 // Everything after "status" is an optional addition: older saves without it
 // load fine, so the schema number stays 1.
 import { normStatus } from './content.js';
@@ -41,6 +42,7 @@ const EMPTY_GAME = Object.freeze({
   stage: null,
   prefs: Object.freeze({}),
   skipped: Object.freeze({}),
+  at: null,
 });
 
 let state = emptyState();
@@ -68,6 +70,7 @@ function emptyGame() {
     stage: null,
     prefs: {},
     skipped: {},
+    at: null,
   };
 }
 
@@ -134,6 +137,7 @@ function cleanGame(raw) {
   g.stage = cleanStage(raw.stage);
   if (isObj(raw.prefs)) for (const [k, v] of Object.entries(raw.prefs)) if (v === 'love' || v === 'no' || v === 'ok') g.prefs[k] = v;
   if (isObj(raw.skipped)) for (const [k, v] of Object.entries(raw.skipped)) if (v) g.skipped[k] = stamp(v);
+  g.at = time(raw.at);
   return g;
 }
 
@@ -205,6 +209,7 @@ function save() {
 }
 
 function commit(gameId) {
+  if (state.games[gameId]) state.games[gameId].at = Date.now();
   save();
   emit({ type: 'change', gameId });
 }
@@ -217,8 +222,12 @@ export function game(gameId) {
   return state.games[gameId] || EMPTY_GAME;
 }
 
+const EMPTY_JSON = JSON.stringify({ ...emptyGame(), at: null });
+/** Nothing saved for this game (a reset game stays as an empty record, so the reset reaches other devices). */
+const isBlank = (g) => JSON.stringify({ ...g, at: null }) === EMPTY_JSON;
+
 export function savedGameIds() {
-  return Object.keys(state.games);
+  return Object.keys(state.games).filter((id) => !isBlank(state.games[id]));
 }
 
 function mut(gameId) {
@@ -365,7 +374,7 @@ export function setSkipped(gameId, itemId, on) {
 }
 
 export function resetGame(gameId) {
-  delete state.games[gameId];
+  state.games[gameId] = emptyGame();
   commit(gameId);
 }
 
@@ -396,9 +405,47 @@ export function parseBackup(obj) {
 }
 
 export function replaceAll(cleanedState) {
+  // A restored backup is the newest word on every game, also for sync:
+  // games the backup doesn't have are emptied rather than left to come back.
+  const now = Date.now();
+  for (const id of Object.keys(state.games)) if (!cleanedState.games[id]) cleanedState.games[id] = emptyGame();
+  for (const g of Object.values(cleanedState.games)) g.at = now;
   state = cleanedState;
   save();
   emit({ type: 'import' });
+}
+
+// Sync (js/sync.js) -------------------------------------------------------------
+
+/** All saved progress, as sent to the sync server. */
+export const allGames = () => state.games;
+
+// Saves from before sync existed carry no "at": their last activity stands in.
+const freshness = (g) => g.at || Math.max(g.lastPlayed || 0, g.noteAt || 0);
+
+/**
+ * Merge the server's copy into this device, game by game: whichever copy of
+ * a game changed last wins. → { changed: this device took something,
+ * needsPush: this device has something the server lacks }.
+ */
+export function mergeRemote(remoteGames) {
+  const remote = cleanState({ games: remoteGames }).games;
+  let changed = false;
+  let needsPush = false;
+  for (const id of new Set([...Object.keys(state.games), ...Object.keys(remote)])) {
+    const l = state.games[id];
+    const r = remote[id];
+    if (!r) needsPush = true;
+    else if (!l || freshness(r) > freshness(l)) {
+      state.games[id] = r;
+      changed = true;
+    } else if (freshness(l) > freshness(r)) needsPush = true;
+  }
+  if (changed) {
+    save();
+    emit({ type: 'sync' });
+  }
+  return { changed, needsPush };
 }
 
 // Small app metadata (not part of backups) ----------------------------------

@@ -5,6 +5,7 @@ import * as store from './store.js';
 import * as data from './data.js';
 import * as tabs from './tabs.js';
 import * as sidebar from './sidebar.js';
+import * as sync from './sync.js';
 import { accentStyle } from './util.js';
 import { topBar, toast, hideToast, emptyBox, openLightbox, closeLightbox, lightboxOpen, closeSheet, sheetOpen } from './ui.js';
 import { initClips } from './clip.js';
@@ -271,6 +272,12 @@ data.onUpdate(() => {
     toast('Loaded the newest game content');
   }
 });
+// Progress that arrived from another device: redraw, but never under someone typing.
+store.onChange((e) => {
+  if (e.type !== 'sync') return;
+  if (isTyping() || sheetOpen()) contentPending = true;
+  else router.rerender();
+});
 const flushPending = () => {
   setTimeout(() => {
     if (contentPending && !isTyping() && !sheetOpen()) {
@@ -286,6 +293,7 @@ document.addEventListener('visibilitychange', () => {
 });
 
 router.init(render);
+sync.init();
 
 // Service worker (offline support). Needs https:// or localhost.
 if ('serviceWorker' in navigator && window.isSecureContext) {

@@ -42,6 +42,7 @@ const SHELL_FILES = [
   'js/ladder.js',
   'js/tabs.js',
   'js/sidebar.js',
+  'js/sync.js',
   'js/views/home.js',
   'js/views/game.js',
   'js/views/hubs.js',
