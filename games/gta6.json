@@ -1747,7 +1747,7 @@
        "id": "veh-cheetah-1010",
        "title": "Cheetah 1010 (hidden quest)",
        "tip": "Phone · Snapmatic · the @1010 post, then 5 murals in Vice City",
-       "detail": "Grotti Cheetah '95 · Supercars\n\nNo map marker: open **Snapmatic** on the phone and view the @1010 post \"NEW 1010xGROTTI COLLAB\". Photograph the five murals with the phone camera, then open the prize garage in Salton (SW 6th St, Southside Storage) with code **1010**. The garage becomes yours too. Photos taken before opening the post do not count.\n\nThe post disappears after a while and never comes back: do it now.\n\n**Keep it:** Register it (about $32,750) at Moses or a Pay 'n' Spray with a free garage slot; unregistered, it respawns here after a while.\n\n[See the exact spot](https://www.youtube.com/watch?v=U-_xJamRv64&t=35s&end=490)",
+       "detail": "Grotti Cheetah '95 · Supercars\n\nNo map marker: open **Snapmatic** on the phone and view the @1010 post \"NEW 1010xGROTTI COLLAB\". Photograph the five murals with the phone camera: from the roof of **Parlor Apartments** (Northbrook Dr, Rockridge), from the antenna on the **Piker Financial Center** (Downtown), from the roof of **New Quay Plaza** (Catalan Blvd, Downtown), on **NE 2nd Ave** by the Mule City Line station (Crosstown) and on **Barlow St** by Effluvia (Ocean Beach). Then open the prize garage in Salton (SW 6th St, just north of Slator Towing Inc) with code **1010**. Open the guide for a zoomed map, a picture and a clip of each place. The garage becomes yours too. Photos taken before opening the post do not count.\n\nThe post disappears after a while and never comes back: do it now.\n\n**Keep it:** Register it (about $32,750) at Moses or a Pay 'n' Spray with a free garage slot; unregistered, it respawns here after a while.\n\n[See the exact spot](https://www.youtube.com/watch?v=U-_xJamRv64&t=35s&end=490)",
        "tags": [
         "Don't skip"
        ],
@@ -9930,61 +9930,74 @@
    "title": "Cheetah 1010: the five murals",
    "category": "Hidden quests",
    "kind": "walkthrough",
-   "intro": "A free custom Grotti Cheetah and a garage. The post that starts it disappears after a while, so do this now.",
+   "intro": "A free custom Grotti Cheetah and a garage. The post that starts it disappears after a while, so do this now. Every step has the zoomed map first, then the place itself, and a short clip. Tap a picture to zoom.",
    "steps": [
     {
      "id": "post",
-     "title": "Open the @1010 post",
-     "where": "Phone · Snapmatic",
-     "text": "View the post \"NEW 1010xGROTTI COLLAB\". Photos taken before this do not count."
+     "title": "Open the @1010 post first",
+     "where": "Phone · Snapmatic · Home tab",
+     "text": "Open the phone, start **Snapmatic**, stay on the Home tab and scroll to the post from **@1010** called \"NEW 1010xGROTTI COLLAB\". Open it and read the caption. Photos taken before this do not count.\n\nIf the post sets a marker on your map, **do not follow it**: it is not one of the murals. Go to the five places below, in any order. At each one, look for a black-and-white swirl painted on the ground (the controller vibrates when you stand on it), open the phone **Camera**, frame the whole artwork and shoot.",
+     "image": "img/gta6/1010/m24.jpg"
     },
     {
      "id": "mural-1",
-     "title": "Loophole Architecture",
-     "where": "Vice City · Rockridge · Parlor Apartments rooftop (lift from lobby)",
-     "text": "Photograph the round structure on the west side of the roof.",
-     "image": "https://www.powerpyx.com/wp-content/uploads/gta6-1010-mural-location-9.jpg"
+     "title": "1. Loophole Architecture",
+     "where": "Vice City · Rockridge · Parlor Apartments, on Northbrook Dr",
+     "text": "**Building:** Parlor Apartments, the tall L-shaped block on **Northbrook Dr** in Rockridge (north-west part of the city). It is also a robbery spot, so there can be a gang inside the first time: clear them or walk past.\n\n**Go:** in through the lobby, lift to the roof.\n\n**Stand:** on the swirl at the **west edge** of the roof.\n\n**Shoot:** the round rainbow building across the street, below you.\n\n![Where to stand and what to shoot](img/gta6/1010/m12.jpg)\n\n![Wider map](img/gta6/1010/m10.jpg)\n\n![Where it is in the city](img/gta6/1010/m9.jpg)",
+     "image": "img/gta6/1010/m11.jpg",
+     "video": "https://www.youtube.com/watch?v=mu_VCQKeXvM&t=0s",
+     "videoEnd": 74
     },
     {
      "id": "mural-2",
-     "title": "Compliance Theater",
-     "where": "Vice City · Downtown · Compliance Theater rooftop (lift or helicopter, guarded)",
-     "text": "Climb the south antenna and photograph the roof below.",
-     "image": "https://www.powerpyx.com/wp-content/uploads/gta6-1010-mural-location-1.jpg"
+     "title": "2. Compliance Theater",
+     "where": "Vice City · Downtown · Piker Financial Center, Mariner's Hwy and SE 2nd Ave",
+     "text": "**Building:** the **Piker Financial Center** tower in Downtown, near Mariner's Highway and SE 2nd Ave (the tall one with a radio tower on top, next to a roof with a helipad H).\n\n**Go:** use the **side entrance** and open it quietly (kicking it sets off the alarm), then the lift to the roof. Security guards are inside. Or land a helicopter on the roof.\n\n**Stand:** climb the **south antenna** to the very top; the swirl is up there.\n\n**Shoot:** straight down at the painted roof below.\n\nIf you get stars, lose them before the next mural.\n\n![The view from the top of the antenna](img/gta6/1010/m4.jpg)\n\n![The tower in 3D view](img/gta6/1010/m3.jpg)\n\n![Where it is in the city](img/gta6/1010/m1.jpg)",
+     "image": "img/gta6/1010/m2.jpg",
+     "video": "https://www.youtube.com/watch?v=mu_VCQKeXvM&t=74s",
+     "videoEnd": 180
     },
     {
      "id": "mural-3",
-     "title": "Extraction Service",
-     "where": "Vice City · Downtown · Extraction Service building rooftop (lift from lobby, no guards)",
-     "text": "From the north-west corner photograph the roof to the west.",
-     "image": "https://www.powerpyx.com/wp-content/uploads/gta6-1010-mural-location-5.jpg"
-    },
-    {
-     "id": "mural-4",
-     "title": "Privatized Pains Socialized Gains",
-     "where": "Vice Beach · Effluvia Bar · pavement just north-west of the bar",
-     "text": "Photograph the underside of the parking garage to the south-east.",
-     "image": "https://www.powerpyx.com/wp-content/uploads/gta6-1010-mural-location-16.jpg"
+     "title": "3. Extraction Service",
+     "where": "Vice City · Downtown · New Quay Plaza, Catalan Blvd",
+     "text": "**Building:** **New Quay Plaza** on Catalan Boulevard, the tower directly **north** of the Piker Financial Center from the last step.\n\n**Go:** lobby lift to the roof. Nobody bothers you here.\n\n**Stand:** on the swirl at the **north-west corner** of the roof.\n\n**Shoot:** the painted roof of the lower building to the west.\n\n![Where to stand and what to shoot](img/gta6/1010/m8.jpg)\n\n![The tower in 3D view](img/gta6/1010/m7.jpg)\n\n![Where it is in the city](img/gta6/1010/m5.jpg)",
+     "image": "img/gta6/1010/m6.jpg",
+     "video": "https://www.youtube.com/watch?v=mu_VCQKeXvM&t=180s",
+     "videoEnd": 264
     },
     {
      "id": "mural-5",
-     "title": "You Signed the Terms & Conditions",
-     "where": "Vice City · Crosstown · pavement just south of the Crosstown Mule City Line station",
-     "text": "Shoot the painted train only while it is stopped.",
-     "image": "https://www.powerpyx.com/wp-content/uploads/gta6-1010-mural-location-13.jpg"
+     "title": "4. You Signed the Terms & Conditions",
+     "where": "Vice City · Crosstown · NE 2nd Ave, by the Mule City Line station",
+     "text": "**Place:** street level on **NE 2nd Ave** in Crosstown, on the pavement just **south** of the raised Mule City Line station (south-west of the city apartment).\n\n**Stand:** on the swirl on the pavement, facing the station.\n\n**Shoot:** wait for the **painted train** and take the picture only while it is **stopped** at the station. A photo without the train does not count; just wait for the next one.\n\n![The painted train stopped at the station](img/gta6/1010/m15.jpg)\n\n![Where it is in the city](img/gta6/1010/m13.jpg)",
+     "image": "img/gta6/1010/m14.jpg",
+     "video": "https://www.youtube.com/watch?v=mu_VCQKeXvM&t=264s",
+     "videoEnd": 302
+    },
+    {
+     "id": "mural-4",
+     "title": "5. Privatized Pains Socialized Gains",
+     "where": "Vice Beach · Ocean Beach · Barlow St, next to Effluvia",
+     "text": "**Place:** street level on **Barlow Street** in Ocean Beach, on the pavement just **north-west** of Effluvia (the upmarket bar and restaurant by the water).\n\n**Stand:** on the swirl on the pavement by the small parking area.\n\n**Shoot:** look **south-east** and up at the underside of the multi-storey parking garage.\n\n![What to shoot](img/gta6/1010/m18.jpg)\n\n![Where it is in the city](img/gta6/1010/m16.jpg)",
+     "image": "img/gta6/1010/m17.jpg",
+     "video": "https://www.youtube.com/watch?v=mu_VCQKeXvM&t=302s",
+     "videoEnd": 332
     },
     {
      "id": "mural-6",
-     "title": "Prize: 1010 Cheetah garage",
-     "where": "Salton · southern tip, just north of Slator Towing Inc · keypad garage, code 1010 (Southside Storage)",
-     "text": "Car must be registered to keep, or sold.",
-     "image": "https://www.powerpyx.com/wp-content/uploads/gta6-1010-mural-location-19.jpg"
+     "title": "Prize: the garage with the car",
+     "where": "Salton · south tip · SW 6th St, just north of Slator Towing Inc",
+     "text": "After the fifth photo you get a hint. The prize is in **Salton** (south-west of the city, south of the airport), at the southern tip, on **SW 6th St**: a plain garage with a metal shutter, directly **north of Slator Towing Inc**.\n\nWalk to the **keypad** beside the shutter and type **1010**. The door opens, the car is inside, and the garage (Southside Storage) is now yours.\n\n![The garage door](img/gta6/1010/m21.jpg)\n\n![The keypad](img/gta6/1010/m22.jpg)\n\n![The car inside](img/gta6/1010/m23.jpg)\n\n![Where it is on the map](img/gta6/1010/m19.jpg)",
+     "image": "img/gta6/1010/m20.jpg",
+     "video": "https://www.youtube.com/watch?v=mu_VCQKeXvM&t=332s",
+     "videoEnd": 395
     },
     {
      "id": "register",
      "title": "Register the car",
      "where": "Moses or a Pay 'n' Spray",
-     "text": "Register it so it is yours for good."
+     "text": "The car is not yours until it is registered: about **$32,750**. Drive it to Moses or a Pay 'n' Spray and register it. If you would rather have the money, it sells for about $16,775."
     }
    ],
    "after": 45
