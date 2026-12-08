@@ -231,6 +231,20 @@ export function prefOf(game, gp, activityId) {
 }
 
 /**
+ * Its walkthrough is finished and it ticks itself from it ("autoComplete",
+ * the default): as good as done, even when the tick itself never landed
+ * (the last steps were ticked on another device and arrived by sync).
+ */
+export function walkFinished(game, gp, item) {
+  if (!item.guide || item.type !== 'check' || item.autoComplete === false) return false;
+  const g = (game.full || game).guideById?.get(item.guide);
+  return !!g && isWalk(g) && guideTally(gp, g).done === g.steps.length;
+}
+
+/** Done, or as good as done (walkFinished): never suggested, never offered as "already done". */
+export const isSettled = (game, gp, item) => isDone(gp, item) || walkFinished(game, gp, item);
+
+/**
  * What could be suggested now: unlocked, not expired, not done, not skipped
  * ("not for me"), activity not set to "no"; with a focus, only that activity.
  * Never "inStory" pickups (see storyHints).
@@ -242,7 +256,7 @@ export function suggestionPool(game, gp, { focus = null } = {}) {
       !it.inStory &&
       unlockedAt(s, it) &&
       !expiredAt(s, it) &&
-      !isDone(gp, it) &&
+      !isSettled(game, gp, it) &&
       !gp.skipped?.[it.id] &&
       prefOf(game, gp, it.activity) !== 'no' &&
       (!focus || it.activity === focus)
@@ -308,7 +322,7 @@ export function suggestions(game, gp, { focus = null, max = VARIETY_SLOTS } = {}
 export function storyHints(game, gp) {
   const full = game.full || game;
   const s = stageOf(full, gp);
-  return full.items.filter((it) => it.inStory && unlockedAt(s, it) && !expiredAt(s, it) && !isDone(gp, it) && !gp.skipped?.[it.id]);
+  return full.items.filter((it) => it.inStory && unlockedAt(s, it) && !expiredAt(s, it) && !isSettled(full, gp, it) && !gp.skipped?.[it.id]);
 }
 
 /** Items ticked since he last set his stage (or moved the story on). */

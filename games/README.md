@@ -381,6 +381,7 @@ opens).
   "layout": { "type": "openworld", "checklist": "Collect" },
   "story": {
     "pctHint": "Pause menu › Stats › Story",
+    "scan": { "help": ["Pause the game: the map screen shows your story %.", "Add your Progress page to tick what you already did."] },
     "missions": [
       { "h": "qqm0t9sktl", "pct": 4 },
       { "h": ["2g8jqv1yy8f", "27qjxfn7fw0"], "pct": 9 },
@@ -399,6 +400,7 @@ opens).
 |-------|---------|
 | `story.missions` | The main story missions **in play order**. `h`: the mission's hash, or an array of hashes (other names the game shows for it). `pct`: the story % once it is done (optional: missing ones are worked out from their neighbours, the last mission being 100). Make the array with the tool below, never by hand. |
 | `story.pctHint` | One line under the % field telling where the game shows the story % (optional). |
+| `story.scan` | Turns on **set up from pictures** (optional). `{ "help": [ … ] }`: up to 6 short lines (200 characters each) shown above the picture button, saying which screens to photograph. `true` = on, with no help lines. Without it, setting up is typing only. |
 | `activities` | `[{ "id", "title", "pref" }]`: kinds of things to do. The player can say Love / OK / Never to each one in "What I like", and filter Play by one. `pref` (optional, `"love"` or `"no"`) is the starting choice, used until he picks one himself: his own pick, going back to OK included, always wins and is what gets saved. |
 
 Extra fields for **items**:
@@ -444,6 +446,28 @@ hash is cyrb53 (seed 0) of the cleaned-up name, in base 36 (`missionHash` in
 
 How the Play tab works:
 
+- **Setting up** (games with `story.scan`): with no stage yet, Play leads with
+  **Take a picture of your screen**: 1 to 6 photos of the TV or screenshots
+  (pause menu, map, progress pages). They are shrunk on the phone (longest
+  side 1568 px, JPEG) and sent to the `game-tracker-read` function (see
+  `supabase/functions/game-tracker-read/`), which only returns what is
+  written on them: story %, mission titles, names of things marked done,
+  counters like "12/50". Everything is matched on the phone: a mission title
+  only through the hashes (so only his own mission is ever shown, in his own
+  words from the picture), done names only against what is open at the stage
+  read (same name, or one inside the other for names of 8+ letters; a name
+  that fits more than 3 things is ignored). Nothing gated can be matched or
+  shown. He checks the result (the %, the mission with "I'm still playing this
+  one", a pre-ticked **Looks already done** list) and nothing is saved before
+  **Save** (Undo after). **Type it in instead** is always one tap away, and
+  the stage row offers **Update from a picture** later.
+- **Tick what you already did**: right after the first setup, and any time from
+  the quiet row at the bottom of Play, a list of everything open at his stage
+  that isn't done (by section and closed group, with a search box and "Tick
+  all"), so he can mark in one pass what he did before he started tracking.
+  One Save, Undo after. Ticks saved this way (and from pictures) are dated
+  just before the stage was set, so they never count as "done since the last
+  stage update". Gated and `inStory` things never appear.
 - **Stage**: a story % (decimals are fine) and/or the name of the last story
   mission he finished. A name that matches sets the position (and the % if he
   left it empty); a name that doesn't match is never corrected or completed:
@@ -459,6 +483,9 @@ How the Play tab works:
   (nearest first), then file order. Without a filter, at most 2 from the
   same group among the first 6 (pinned, Leaving soon, `first` and those
   don't-miss items count but are never pushed down).
+- **Done means done**: a ticked item never comes back, on any device. An item
+  whose walkthrough has every step ticked counts as done too (unless
+  `autoComplete` is false), even when the steps were ticked on another device.
 - **"Good time to move the story on"** shows when nothing open is leaving soon
   and either no don't-miss item is open, or he ticked 3 things since his last
   stage update, or there's nothing left to suggest. `inStory` pickups are
@@ -641,7 +668,13 @@ Settings → Export backup file has the same shape:
       "lastSection": "der-eisendrache", "lastGuide": "de-bow-guide",
       "stage": { "n": 3, "pct": 14, "typed": "Harbor Lights", "at": 1731664800000 },
       "prefs": { "races": "love", "fishing": "no" },
-      "skipped": { "job-taxi": 1731664800000 }
+      "skipped": { "job-taxi": 1731664800000 },
+      "off": { "checked": { "ch2-boss": 1731664900000 }, "pinned": {}, "skipped": {}, "starred": {}, "steps": {} },
+      "countsAt": { "grind-slimes": 1731664800000 },
+      "prefsAt": { "races": 1731664800000 },
+      "stageAt": 1731664800000,
+      "base": null,
+      "at": 1731664900000
     }
   }
 }
@@ -658,6 +691,20 @@ most 120 characters; `at` when he set it), `prefs` (activity → `"love"` or
 `"no"`, or `"ok"` when he went back to OK himself; no entry = not chosen,
 so the game file's `pref` applies) and `skipped` (items set aside with "Not
 for me").
+
+**Sync bookkeeping** (also optional, also schema 1): `off` holds when
+something was unticked, unpinned, un-skipped or un-starred (and per
+walkthrough step), `countsAt` / `prefsAt` when each counter or preference last
+changed, `stageAt` when the stage was set, `base` when the game was reset or
+restored from a backup, and `at` when anything last changed. When two devices
+meet (sync), the copies are merged **entry by entry**, not game by game: for
+every tick, pin, skip, star and step the newest change wins (a tick against an
+untick, by their times), counters and preferences by their own change time,
+the stage and the note by the one set last, and anything older than a reset
+or a restore is dropped. So a tick made on one device is never lost because
+the other device changed something else later, and an untick doesn't come
+back from an older copy. Saves without these fields merge as before they
+existed (ticks from both copies are kept).
 
 The last tab opened in each game is kept separately, in `gameTracker.meta`
 (`"tabs": { "<gameId>": "<tab>" }`, with the last backup date). It is not

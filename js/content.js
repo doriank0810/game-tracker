@@ -157,7 +157,36 @@ function gateFields(raw, at, warnings) {
 const HASH_RE = /^[0-9a-z]{1,12}$/;
 
 /**
- * "story": { pctHint, missions: [{ h: hash | [hashes], pct }] } → { pctHint,
+ * "story.scan": the game can be set up from pictures of the player's screen
+ * (js/scan.js). true, or { help: ["one short line", …] }: what to photograph,
+ * shown above the picture button (at most 6 lines of 200 characters).
+ * → { help: [lines] } or null (no picture reading).
+ */
+function normalizeScan(raw, warnings) {
+  if (raw == null || raw === false) return null;
+  if (raw === true) return { help: [] };
+  if (!isObj(raw)) {
+    warnings.push('"story.scan" should be true or { "help": ["…"] }; ignored.');
+    return null;
+  }
+  for (const k of Object.keys(raw)) if (k !== 'help') warnings.push(`"story.scan.${k}" is not a known option; ignored.`);
+  let help = [];
+  if (typeof raw.help === 'string') help = [raw.help];
+  else if (Array.isArray(raw.help)) help = raw.help;
+  else if (raw.help != null) warnings.push('"story.scan.help" should be a list of short lines; ignored.');
+  const lines = [];
+  help.forEach((h, i) => {
+    const line = typeof h === 'string' ? h.trim() : '';
+    if (!line) return warnings.push(`"story.scan.help" line #${i + 1} is not text; skipped.`);
+    if (line.length > 200) warnings.push(`"story.scan.help" line #${i + 1} is longer than 200 characters; cut.`);
+    lines.push(line.slice(0, 200));
+  });
+  if (lines.length > 6) warnings.push(`"story.scan.help" has ${lines.length} lines; only the first 6 are shown.`);
+  return { help: lines.slice(0, 6) };
+}
+
+/**
+ * "story": { pctHint, scan, missions: [{ h: hash | [hashes], pct }] } → { pctHint, scan,
  * missions: [{ h: [hashes], pct, given }], byHash: Map(hash → position, 1-based) }.
  * A missing pct is spread evenly between its neighbours (0 before the first
  * mission, 100 after the last), so with none given mission n of N is n/N*100.
@@ -169,6 +198,7 @@ function normalizeStory(raw, warnings) {
     return null;
   }
   const pctHint = lineField(raw.pctHint, 'pctHint', '"story"', warnings);
+  const scan = normalizeScan(raw.scan, warnings);
   const missions = [];
   list(raw.missions, '"story.missions"', warnings).forEach((m, i) => {
     const at = `Story mission #${i + 1}`;
@@ -199,7 +229,7 @@ function normalizeStory(raw, warnings) {
       else byHash.set(h, i + 1);
     }
   });
-  return { pctHint, missions, byHash };
+  return { pctHint, scan, missions, byHash };
 }
 
 /** "activities": [{ id, title, pref }] → { activities, activityById }. pref: "love" / "no", used until the player picks his own. */
@@ -648,7 +678,7 @@ export function normalizeGame(raw, expectedId = '') {
       groupByKey,
       guides,
       guideById,
-      story: story || { pctHint: '', missions: [], byHash: new Map() },
+      story: story || { pctHint: '', scan: null, missions: [], byHash: new Map() },
       activities,
       activityById,
       builds: buildsMeta(raw.builds, warnings),

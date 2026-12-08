@@ -10,8 +10,13 @@
 // exception: "inStory" pickups (found only inside an upcoming story mission),
 // which only show behind the closed "Hints for upcoming story missions" row.
 // Also: the item sheet used by the open-world checklist pages.
+//
+// Setting up: a game whose file has "story.scan" leads with "Take a picture
+// of your screen" (js/scan.js); typing the % and the mission name stays one
+// tap away. "Tick what you already did" lists everything open at his stage
+// so he can mark, in one pass, what he did before he started tracking.
 import * as store from '../store.js';
-import { esc, plural } from '../util.js';
+import { esc, plural, fold, searchTerms, matchesAll } from '../util.js';
 import { renderInline } from '../markdown.js';
 import {
   stageOf,
@@ -30,8 +35,12 @@ import {
   guideTally,
   firstOpenStep,
   prefOf,
+  isSettled,
+  visibleGame,
+  expiredAt,
   VARIETY_SLOTS,
 } from '../progress.js';
+import { canScan, openScanSheet } from '../scan.js';
 import { gamePage, openSheet, closeSheet, toast, md, mdCtx, emptyBox, laterHTML, picHTML, buzz, guideHref, followHref, followLabel, bindItems } from '../ui.js';
 import { icons } from '../icons.js';
 import { initials } from '../ladder.js';
@@ -205,6 +214,11 @@ export function openStageSheet(game, { typed = '' } = {}) {
   const body = openSheet({
     title: 'Where you are in the story',
     html: `<form class="ow-form" novalidate>
+      ${
+        canScan(full)
+          ? `<button type="button" class="row-link solo ow-form-scan" data-act="form-scan"><span class="row-icon">${icons.camera}</span><span class="row-main"><span class="row-title">Take a picture of your screen instead</span></span><span class="row-chev">${icons.chevron}</span></button>`
+          : ''
+      }
       <label class="field-label" for="ow-pct">Story %</label>
       <div class="ow-pct"><input id="ow-pct" class="ow-input" type="text" inputmode="decimal" autocomplete="off" placeholder="${
         s.set ? esc(fmtPct(s.pct)) : '0 to 100'
@@ -231,6 +245,10 @@ export function openStageSheet(game, { typed = '' } = {}) {
       nameIn.focus();
     }
   });
+  body.querySelector('[data-act="form-scan"]')?.addEventListener('click', () => {
+    closeSheet();
+    scanSheet(game);
+  });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const raw = pctIn.value.trim().replace(',', '.').replace(/\s*%$/, '');
@@ -256,6 +274,18 @@ export function openStageSheet(game, { typed = '' } = {}) {
         onAction: () => openStageSheet(game, { typed: name }),
       });
     } else toast(gained ? `${plural(gained, 'new thing')} to do` : 'Saved');
+    // First time he says where he is: straight on to what he already did
+    // (not when the name didn't match: the toast's Edit must stay reachable;
+    // the row on Play offers it once he's sorted that out).
+    if (!before && !r.unknownName) openCatchUp(game, { first: true });
+  });
+}
+
+/** The picture flow, wired to the typed sheet and, the first time, to "Tick what you already did". */
+function scanSheet(game) {
+  openScanSheet(game, {
+    onManual: () => openStageSheet(game),
+    onSaved: ({ first }) => first && openCatchUp(game, { first: true }),
   });
 }
 
@@ -322,10 +352,155 @@ function openLikesSheet(game, onDone) {
   });
 }
 
+// Tick what you already did ------------------------------------------------------------
+
+/**
+ * Everything open at his stage that he hasn't done, by section and group
+ * (closed groups with a count, a search box, compact rows with a tick box),
+ * so he can mark in one pass what he did before he started tracking. One
+ * Save; nothing changes before it. Only what he can already see is listed.
+ */
+export function openCatchUp(game, { first = false, onDone = () => rerender() } = {}) {
+  const full = game.full || game;
+  const id = full.id || game.id;
+  const gp = store.game(id);
+  const view = visibleGame(full, gp);
+  const groups = [];
+  for (const sec of view.sections) {
+    for (const g of sec.groups) {
+      const items = g.items.filter((it) => !it.inStory && !it.expired && !isSettled(view, gp, it));
+      if (items.length) groups.push({ sec, g, items });
+    }
+  }
+  const byId = new Map(groups.flatMap((x) => x.items.map((it) => [it.id, it])));
+  let html;
+  if (!groups.length) html = emptyBox('Nothing left to tick at this point in the story');
+  else {
+    let lastSec = null;
+    html = `<p class="menu-meta cu-intro">${
+      first ? 'One more thing: tick everything you did before you started using this, so it isn’t suggested.' : 'Tick everything you’ve already done. It won’t be suggested again.'
+    }</p>
+      <input type="search" class="ow-input cu-q" placeholder="Find by name" aria-label="Find by name" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+      <div class="cu-list">`;
+    for (const { sec, g, items } of groups) {
+      if (sec !== lastSec) {
+        html += `<h3 class="cu-sec">${esc(sec.title)}</h3>`;
+        lastSec = sec;
+      }
+      html += `<details class="cu-group" data-key="${esc(g.key)}"><summary class="cu-sum"><span class="cu-sum-title">${esc(g.title)}</span><span class="cu-n" data-n="${items.length}">${items.length}</span><span class="row-chev">${icons.chevronDown}</span></summary>
+        <div class="cu-rows">${items
+          .map(
+            (it) => `<label class="scan-row cu-row" data-s="${esc(fold(it.title))}"><input type="checkbox" class="sr-only" data-id="${esc(it.id)}"><span class="box" aria-hidden="true">${icons.check}</span><span class="scan-row-main"><span class="scan-row-title">${esc(
+              it.title
+            )}</span>${it.type === 'counter' ? `<span class="scan-row-sub">${countValue(gp, it)} of ${it.target}</span>` : ''}</span></label>`
+          )
+          .join('')}
+        ${items.length > 1 ? `<button type="button" class="text-btn cu-all" data-act="cu-all">Tick all ${items.length}</button>` : ''}</div>
+      </details>`;
+    }
+    html += `</div><p class="cu-none muted small" hidden>Nothing with that name</p>
+      <div class="cu-foot"><button type="button" class="btn primary big cu-save" data-act="cu-save" disabled>Tick what you did first</button></div>`;
+  }
+  const body = openSheet({ title: 'Tick what you already did', cls: 'sheet-tall sheet-catchup', html });
+  if (!groups.length) return;
+  const save = body.querySelector('.cu-save');
+  const ticked = () => [...body.querySelectorAll('.cu-rows input:checked')].map((x) => byId.get(x.dataset.id)).filter(Boolean);
+  const refresh = (group) => {
+    const groupsToDo = group ? [group] : body.querySelectorAll('.cu-group');
+    for (const gEl of groupsToDo) {
+      const all = gEl.querySelectorAll('.cu-rows input');
+      const on = gEl.querySelectorAll('.cu-rows input:checked').length;
+      const n = gEl.querySelector('.cu-n');
+      n.textContent = on ? `${on} of ${all.length}` : String(all.length);
+      n.classList.toggle('is-on', on > 0);
+      const allBtn = gEl.querySelector('.cu-all');
+      if (allBtn) allBtn.textContent = on === all.length ? 'Untick all' : `Tick all ${all.length}`;
+    }
+    const k = ticked().length;
+    save.disabled = !k;
+    save.textContent = k ? `Mark ${plural(k, 'thing')} as done` : 'Tick what you did first';
+  };
+  body.addEventListener('change', (e) => {
+    if (e.target.matches('.cu-rows input')) refresh(e.target.closest('.cu-group'));
+  });
+  body.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act^="cu-"]');
+    if (!b) return;
+    if (b.dataset.act === 'cu-all') {
+      const gEl = b.closest('.cu-group');
+      const boxes = [...gEl.querySelectorAll('.cu-rows input')];
+      const on = !boxes.every((x) => x.checked);
+      for (const x of boxes) x.checked = on;
+      refresh(gEl);
+      return;
+    }
+    if (b.dataset.act === 'cu-save') {
+      const items = ticked();
+      if (!items.length) return;
+      const snap = store.snapshotItems(id, items.map((it) => it.id));
+      // Done before he started tracking: they don't count as done this session.
+      store.markDone(id, items, { at: (store.game(id).stage?.at || Date.now()) - 1 });
+      buzz();
+      closeSheet({ animate: true });
+      onDone();
+      toast(`${plural(items.length, 'thing')} marked done`, {
+        action: 'Undo',
+        onAction: () => {
+          store.restoreItems(id, snap);
+          onDone();
+        },
+      });
+    }
+  });
+  // Search: only the rows that match, in open groups; clearing it puts the groups back as they were.
+  const q = body.querySelector('.cu-q');
+  const none = body.querySelector('.cu-none');
+  let openBefore = null;
+  q.addEventListener('input', () => {
+    const terms = searchTerms(q.value);
+    const gEls = [...body.querySelectorAll('.cu-group')];
+    if (terms.length && !openBefore) openBefore = new Set(gEls.filter((x) => x.open));
+    let shown = 0;
+    for (const gEl of gEls) {
+      let hits = 0;
+      for (const row of gEl.querySelectorAll('.cu-row')) {
+        const hit = !terms.length || matchesAll(row.dataset.s, terms);
+        row.hidden = !hit;
+        if (hit) hits++;
+      }
+      gEl.hidden = !hits;
+      if (terms.length) gEl.open = hits > 0;
+      shown += hits;
+    }
+    for (const h of body.querySelectorAll('.cu-sec')) {
+      let el = h.nextElementSibling;
+      let any = false;
+      while (el && !el.matches('.cu-sec')) {
+        if (!el.hidden) any = true;
+        el = el.nextElementSibling;
+      }
+      h.hidden = !any;
+    }
+    none.hidden = shown > 0;
+    if (!terms.length && openBefore) {
+      for (const gEl of gEls) gEl.open = openBefore.has(gEl);
+      openBefore = null;
+    }
+  });
+}
+
 // The Play tab ----------------------------------------------------------------------
 
 function stageHTML(game) {
   const s = game.stage;
+  if (!s.set && canScan(game)) {
+    return `<section class="cont ow-setup is-scan">
+      <span class="cont-title">Where are you in the story?</span>
+      <span class="ow-setup-sub">Take a picture of your screen: the pause menu with your story %, and your progress pages if you like. Suggestions follow from there.</span>
+      <button type="button" class="btn primary big cont-go" data-act="scan">${icons.camera}<span>Take a picture of your screen</span></button>
+      <button type="button" class="text-btn ow-setup-manual" data-act="stage">Type it in instead</button>
+    </section>`;
+  }
   if (!s.set) {
     return `<button type="button" class="cont ow-setup" data-act="stage">
       <span class="cont-title">Where are you in the story?</span>
@@ -340,6 +515,7 @@ function stageHTML(game) {
       <button type="button" class="pill-btn" data-act="stage">Update</button>
     </div>
     <span class="strip strip-bar" aria-hidden="true"><span style="width:${Math.min(100, Math.max(0, s.pct))}%"></span></span>
+    ${canScan(game) ? `<button type="button" class="text-btn ow-stage-scan" data-act="scan">${icons.camera}<span>Update from a picture</span></button>` : ''}
   </section>`;
 }
 
@@ -384,7 +560,13 @@ function sideHTML(game, item) {
 
 /** A walkthrough he started and hasn't finished: one row on top of Play (the one followed last). */
 function progressHTML(game, gp) {
-  const started = game.guides.filter((g) => guideState(gp, g) === 'started');
+  // A walkthrough whose things are all done (or gone for good) is nothing to continue.
+  const full = game.full || game;
+  const stillOpen = (g) => {
+    const linked = full.items.filter((it) => it.guide === g.id && !it.inStory);
+    return !linked.length || linked.some((it) => !isDone(gp, it) && !expiredAt(game.stage, it));
+  };
+  const started = game.guides.filter((g) => guideState(gp, g) === 'started' && stillOpen(g));
   const g = started.find((x) => x.id === gp.lastGuide) || started[0];
   if (!g) return '';
   const t = guideTally(gp, g);
@@ -442,6 +624,9 @@ export function renderPlay(ctx, entry) {
     else if (!ready) html += `<div class="all-done ow-list">${icons.check}<span>${s.finished ? 'Everything is done' : 'Nothing left to suggest right now'}</span></div>`;
     if (all.length > shown.length) html += `<button type="button" class="more-btn solo ow-more" data-act="more">More ideas</button>`;
     if (!ready) html += storyHTML(game, false) + hints;
+    if (s.set) {
+      html += `<button type="button" class="row-link solo ow-catchup-btn" data-act="catchup" aria-haspopup="dialog"><span class="row-icon">${icons.listChecks}</span><span class="row-main"><span class="row-title">Tick what you already did</span><span class="row-sub">Things you did before you started using this</span></span><span class="row-chev">${icons.chevron}</span></button>`;
+    }
     if (game.activities.length) {
       html += `<button type="button" class="row-link solo ow-likes-btn" data-act="likes" aria-haspopup="dialog"><span class="row-icon">${icons.settings}</span><span class="row-main"><span class="row-title">What I like</span></span><span class="row-chev">${icons.chevron}</span></button>`;
     }
@@ -458,6 +643,8 @@ export function renderPlay(ctx, entry) {
     const game = entry.game;
     const act = el.dataset.act;
     if (act === 'stage') return openStageSheet(game);
+    if (act === 'scan') return scanSheet(game);
+    if (act === 'catchup') return openCatchUp(game, { onDone: draw });
     if (act === 'did-it') return didIt(game);
     if (act === 'likes') return openLikesSheet(game, draw);
     if (act === 'hints') {

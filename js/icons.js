@@ -5,6 +5,7 @@ const svg = (paths, extra = '') =>
 
 export const icons = {
   back: svg('<path d="M14.5 5.5 8 12l6.5 6.5"/>', ' stroke-width="2.25"'),
+  camera: svg('<path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.4-2h5.8l1.4 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.5"/>'),
   close: svg('<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>', ' stroke-width="2"'),
   search: svg('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/>'),
   settings: svg(

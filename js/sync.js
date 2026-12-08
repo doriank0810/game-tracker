@@ -10,8 +10,9 @@
 // only lets a signed-in user read and write their own row.
 import * as store from './store.js';
 
-const API = 'https://wnobpkuumyvxobeumbya.supabase.co';
-const KEY = 'sb_publishable_yA4Etzs7xfNl34P-mrW6Jg_Jtmi0ACE';
+// Also used by js/scan.js to reach the picture-reading function.
+export const API = 'https://wnobpkuumyvxobeumbya.supabase.co';
+export const KEY = 'sb_publishable_yA4Etzs7xfNl34P-mrW6Jg_Jtmi0ACE';
 const TABLE = `${API}/rest/v1/game_tracker_progress`;
 const SESSION_KEY = 'gameTracker.sync';
 const PUSH_DELAY = 1200;

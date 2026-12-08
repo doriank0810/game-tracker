@@ -4,6 +4,7 @@
   "layout": { "type": "openworld", "checklist": "Collect" },
   "story": {
     "pctHint": "Pause menu › Stats › Story. Made-up game: 12 story missions.",
+    "scan": { "help": ["Pause the game: the Stats page shows your story %.", "Add the Collect page to tick what you already did."] },
     "missions": [
       { "h": "qqm0t9sktl", "pct": 4 },
       { "h": ["2g8jqv1yy8f", "v75b2tuov4", "27qjxfn7fw0"], "pct": 9 },

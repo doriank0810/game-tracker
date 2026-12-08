@@ -13,7 +13,8 @@
 // [text](guide:id) links point at real guides, and that YouTube links in
 // text can be played in the app. Open-world games ("layout": "openworld"):
 // story hashes, gates, "before", "first" (true or false), activities (and
-// their starting "pref": "love" or "no"), and
+// their starting "pref": "love" or "no"), "story.scan" (set up from pictures
+// of the screen: true or { "help": [lines] }), and
 // links whose text shows before the guide they point at opens. Loadouts
 // games: weapon builds (range, attachments, source link, tier).
 // Exit code 1 when something would be skipped by the app.
@@ -135,6 +136,8 @@ function checkOpenWorld(game, warnings) {
     }
     if (it.inStory && it.first) warnings.push(`Item "${it.id}": "first" does nothing on an "inStory" pickup (never suggested).`);
   }
+  const scan = game.story.scan;
+  if (scan && !scan.help.length) warnings.push('"story.scan" has no "help" lines: the picture screen won\'t say what to photograph.');
   const normal = game.items.filter((it) => !it.inStory);
   const later = normal.filter((it) => { const g = gateOf(it); return g.n || g.pct; }).length;
   const expiring = normal.filter((it) => it.before != null).length;
@@ -144,7 +147,9 @@ function checkOpenWorld(game, warnings) {
   const prefs = game.activities.filter((a) => a.pref).map((a) => `${a.id} ${a.pref}`);
   return `  open world: ${game.story.missions.length} story missions, ${game.activities.length} activities${prefs.length ? ` (starting prefs: ${prefs.join(', ')})` : ''}, ${later} items open later, ${expiring} expire${
     noAct ? `, ${noAct} without an activity` : ''
-  }${inStory ? `, ${inStory} story pickups (inStory)` : ''}${firsts ? `, ${firsts} to do first` : ''}`;
+  }${inStory ? `, ${inStory} story pickups (inStory)` : ''}${firsts ? `, ${firsts} to do first` : ''}${
+    scan ? `, set up from pictures (${scan.help.length} help line${scan.help.length === 1 ? '' : 's'})` : ''
+  }`;
 }
 
 async function checkFile(file, id) {
